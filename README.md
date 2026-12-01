@@ -33,5 +33,7 @@ The browser portal calls a FastAPI backend that handles documents, comparisons, 
 
 - [Testing inventory and recorded results](https://github.com/shah-hussain-bangash/ai-testing-prompts/blob/main/projects/nawa-document-intelligence/README.md)
 - [Security and governance review](https://github.com/shah-hussain-bangash/ai-security-governance/blob/main/projects/nawa-document-intelligence/README.md)
+- [Deployment and operations](https://github.com/shah-hussain-bangash/ai-cloud-mlops/blob/main/projects/nawa-document-intelligence/README.md)
+- [Architecture and design decisions](https://github.com/shah-hussain-bangash/ai-system-design/blob/main/projects/nawa-document-intelligence/README.md)
 
 The full application source is in a private repository.

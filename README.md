@@ -1,0 +1,26 @@
+# NAWA Document Intelligence
+
+NAWA helps procurement teams review Arabic and English supplier quotations. The portal connects document extraction and comparison to source pages and supports a separate reviewer decision.
+
+## Live portal demo
+
+[Open the NAWA sign-in page](https://nawa-document-intelligence-demo.onrender.com/)
+
+- **Demo username** `nawa-demo`
+- **Demo password** `NawaDemo2026!`
+
+Use the bundled [English quotation](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-en.pdf) and [Arabic quotation](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-ar.pdf). The first visit can take a minute while the free instance wakes up. This is a shared workspace with synthetic data and temporary storage. Keep personal or confidential information out of the demo.
+
+## What to try
+
+1. Sign in as an analyst and open a sample quotation in the evidence library.
+2. Compare the extracted fields with the original pages. Flag unclear or missing values for review.
+3. Create a comparison and use a separate demo reviewer role to inspect the evidence and record a simulated decision.
+
+Extraction depends on scan quality and layout. The preview can leave fields unresolved, particularly in Arabic scans. Check the source pages before relying on extracted values.
+
+## How it works
+
+The browser portal calls a FastAPI backend that handles documents, comparisons, and review. The public preview runs OCR in a single Render web service and stores demo records in temporary SQLite storage. The separately tested local deployment uses a database, a worker, and an identity provider. The portal, Python demonstration, and Windows desktop application are separate project components.
+
+This repository contains public portfolio material. Full application source is distributed through a separate repository.

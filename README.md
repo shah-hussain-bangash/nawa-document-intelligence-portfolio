@@ -29,4 +29,9 @@ Captured on 26 November 2026 from the local NAWA v0.6.6 portal with synthetic da
 
 The browser portal calls a FastAPI backend that handles documents, comparisons, and review. The public preview runs OCR in a single Render web service and stores demo records in temporary SQLite storage. The separately tested local deployment uses a database, a worker, and an identity provider. The portal, Python demonstration, and Windows desktop application are separate project components.
 
-This repository contains public portfolio material. Full application source is distributed through a separate repository.
+## Project evidence
+
+- [Testing inventory and recorded results](https://github.com/shah-hussain-bangash/ai-testing-prompts/blob/main/projects/nawa-document-intelligence/README.md)
+- [Security and governance review](https://github.com/shah-hussain-bangash/ai-security-governance/blob/main/projects/nawa-document-intelligence/README.md)
+
+The full application source is in a private repository.

@@ -19,6 +19,12 @@ Use the bundled [English quotation](https://nawa-document-intelligence-demo.onre
 
 Extraction depends on scan quality and layout. The preview can leave fields unresolved, particularly in Arabic scans. Check the source pages before relying on extracted values.
 
+## Dashboard preview
+
+![NAWA dashboard showing the evidence library, procurement cases, and review queue](images/nawa-portal-overview.webp)
+
+Captured on 26 November 2026 from the local NAWA v0.6.6 portal with synthetic data.
+
 ## How it works
 
 The browser portal calls a FastAPI backend that handles documents, comparisons, and review. The public preview runs OCR in a single Render web service and stores demo records in temporary SQLite storage. The separately tested local deployment uses a database, a worker, and an identity provider. The portal, Python demonstration, and Windows desktop application are separate project components.

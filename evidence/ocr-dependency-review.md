@@ -22,3 +22,11 @@ The larger raster recovered one 13% rate on a clear Arabic quotation with Wester
 ## GitHub evidence and integration
 
 The [PR #17 portal reference check](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/47289252411), [Docker smoke check](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/47289252371), and [synthetic demo checks](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/47289252375) all completed successfully for the reviewed head. The [PR #21 portal reference check](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/47315123562) applies to the downstream revision. The local comparison above is separate from those GitHub runs. No branches were merged or retargeted, and no deployment was made. The independent reviewer pilot remains pending.
+
+## Local integration rehearsal — 4 December 2026
+
+A disposable checkout fetched the portal base, both PR heads, and GitHub’s generated merge refs. The pinned portal base was `83de9c4eeef19d70a9063777f48a6d10aa7de896`. Giving PR #17 and then PR #21 a merge commit produced tree `af7ea7275cc7f93581562dfccb6ac26166de5269`, identical to the already tested PR #21 tree and GitHub’s generated PR #21 merge tree. Git reported no content differences or migration edits. This was a Git integration rehearsal and reused the existing runtime verification for the identical tested tree.
+
+Squashing PR #17 first preserved its files but did not preserve its commit as an ancestor. Merging PR #21 directly after that squash conflicted in four portal files: the quotation extractor, OCR renderer, scanned browser rehearsal, and extraction tests. Rebasing only the PR #21 range onto the simulated squash produced the same tested tree. A direct squash-and-merge path needs that extra work.
+
+For the actual integration, preserve PR #17’s ancestry with a merge commit and verify the PR #21 comparison again before promotion. If repository policy requires squash, prepare a rebased candidate, review its diff, and rerun required checks. Neither GitHub branch was changed during this rehearsal.

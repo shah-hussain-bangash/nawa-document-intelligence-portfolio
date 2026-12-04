@@ -1,0 +1,25 @@
+# Quotation extraction quality and local workload
+
+Measured 4 December 2026 (Asia/Dubai) on the NAWA Portal v0.6.6 using synthetic data. This report covers the web portal. The Python demo, desktop application, and public live demo have separate revisions.
+
+## Evaluation
+
+Four fixtures were used for development. The frozen held-out set used nine fresh fixtures and three previously seen scan controls. Eleven documents were parseable and one malformed input was rejected by the parser on each revision. English, Arabic, and mixed-language cases included explicitly labeled text columns, an unlabeled table, ambiguous amounts and currencies, and difficult scans. The scoring protocol recorded 49 expected field values and 17 expected blanks.
+
+| Revision | Exact | Incorrect | Abstentions | Complete documents | Verified emitted citations |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Accepted portal `83de9c4` | 31 | 1 | 34 | 3 / 11 | 32 / 32 |
+| Prior OCR preview `3d8de74` | 35 | 1 | 30 | 4 / 11 | 36 / 36 |
+| Candidate `768a00a` | 48 | 0 | 18 | 6 / 11 | 48 / 48 |
+
+The candidate blanked unresolved financial values and supported explicit two-column label/value rows. On the nine fresh fixtures, exact matches rose from 18 to 31. The sole missed supported value was a faded Arabic tax percentage. The citations check verified original page text and document hashes. Review is still required before extracted values can be applied. The focused regression run reported 37 passing tests.
+
+## Local workload and recovery
+
+A separate Compose deployment processed 12 one-page scans with four concurrent clients in 12.844 seconds (0.934 documents/second). Upload HTTP p50/p95 was 16/2062 ms. Upload-to-ready p50/p95 was 6593/12828 ms. The oldest sampled job was six seconds and the sampled queue peaked at nine. The one-CPU worker reached 99.52% sampled CPU and 88.48 MiB sampled memory. In a separate check, the web service stayed ready while the worker stopped and the queued scan reached ready 3.062 seconds after the worker restarted. These measurements cover one run on one host under fixed limits.
+
+## Remaining validation
+
+Arbitrary visual tables, degraded scans, longer documents, and workloads above the fixed rehearsal need broader evaluation. The comparative reviewer study is designed and unexecuted. The versioned NEXUS reviewed-evidence proposal awaits cross-project agreement.
+
+[Reproduction commands, protocol and full scoring report (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/348c0959cacac2dd932b436f06a0eff249b78987/portal/QUOTATION-QUALITY-MILESTONE.md) · [Historical testing inventory](https://github.com/shah-hussain-bangash/ai-testing-prompts/tree/HEAD/projects/nawa-document-intelligence)

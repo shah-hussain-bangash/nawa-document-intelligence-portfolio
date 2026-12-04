@@ -66,6 +66,10 @@ Verified application revision [`ad1d2f5`](https://github.com/shah-hussain-bangas
 
 Draft [PR #21](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/21) targets the OCR branch from [PR #17](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/17), which remains open. The existing local portal stayed online. The independent reviewer pilot still awaits participants.
 
+## OCR dependency review — 4 December 2026
+
+PR #21 builds on the exact PR #17 head. A paired development comparison measured 279 ms median OCR processing at the smaller raster versus 405 ms at the former size. The smaller raster missed one additional Arabic tax rate. Both profiles made the same two incorrect tax prefills from one conflicting document, so the downstream manual-tax safeguard remains part of the proposed integration. [Review, measurements, and CI links](https://github.com/shah-hussain-bangash/nawa-document-intelligence-portfolio/blob/main/evidence/ocr-dependency-review.md)
+
 ## Remaining validation
 
 Arbitrary visual tables, degraded scans, longer documents, and workloads above the fixed rehearsal need broader evaluation. The comparative reviewer study is designed and unexecuted. The versioned NEXUS reviewed-evidence proposal awaits cross-project agreement.

@@ -29,6 +29,10 @@ Captured on 26 November 2026 from the local NAWA v0.6.6 portal with synthetic da
 
 The browser portal calls a FastAPI backend that handles documents, comparisons, and review. The public preview runs OCR in a single Render web service and stores demo records in temporary SQLite storage. The separately tested local deployment uses a database, a worker, and an identity provider. The portal, Python demonstration, and Windows desktop application are separate project components.
 
+## RTX 3080 evidence rehearsal
+
+The development API retained all six source-backed fields on each of two synthetic text quotations, one English and one Arabic, through a local GPU gateway. The model could select only evidence IDs associated with the same field. Unsupported proposals were withheld and still required human review. The rehearsal recorded inference request IDs and the serving revision. This local result is separate from the hosted demo and workplace measurements.
+
 ## Project evidence
 
 - [Public preview acceptance and reproduction steps](https://github.com/shah-hussain-bangash/ai-testing-prompts/blob/main/projects/nawa-document-intelligence/public-preview-acceptance.md)

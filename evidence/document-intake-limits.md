@@ -1,0 +1,24 @@
+# NAWA document intake and drafting limits
+
+Measured 4 December 2026 in Dubai on [NAWA Portal v0.6.6 candidate `ad1d2f5`](https://github.com/shah-hussain-bangash/nawa-document-intelligence/commit/ad1d2f54e7bf8e39475b1820673e0341345d126d). This isolated API rehearsal used the already built candidate image, test sign-in and a temporary synthetic SQLite database. The container used one CPU, 1 GiB of memory and no network. Worker ingestion ran inline for the test. The previously frozen evaluation datasets were outside this check.
+
+## Observations
+
+| Synthetic fixture | Final processing state | Draft request | Observed result |
+| --- | --- | --- | --- |
+| 60 text pages | Ready | 200 | A 9% tax rate and validity date on page 60 were extracted. |
+| 61 text pages | Failed | 409 | The API accepted the upload for processing with 202, then the document failed validation. |
+| Six scanned pages | Ready | 200 | OCR processed all six pages. The draft required manual tax entry. |
+| Seven scanned pages | Needs OCR | 409 | OCR processed six pages. Page seven remained blank and prevented a draft. |
+| Six scanned pages plus one text appendix | Ready | 200 | All seven pages were saved. The text appendix did not use an OCR attempt. |
+| Unlabeled spatial table | Ready | 200 | No quotation fields were prefilled, including amount, currency and tax. |
+| Explicit two-column text rows | Ready | 200 | The draft recorded 815.00 AED and 7% tax from explicit labels. |
+| Faded Arabic page plus a text appendix | Ready | 200 | The supplier remained blank and tax required manual entry. The draft retained the amount, currency, delivery and validity. |
+
+The six- and seven-scan fixtures repeated a bundled synthetic scanned page to exercise the attempt budget. They did not represent six independently designed pages. The faded Arabic fixture used a 70 DPI grayscale rendition of the bundled synthetic quotation. Its processing state and coverage were observational. All prespecified checks matched the results. Synthetic fixture manifest SHA-256 was `256b41b5c33c8c52fcb2cf8077375963a1e5fca3183b370f132e41915ce27cdd`.
+
+## Release implications
+
+A ready document can have unfilled critical fields. Label support and source review still determine whether the draft can be used. Support for the tested text-PDF boundary does not extend to all 60-page documents. This is a functional boundary check, with no concurrency or performance claim. The 61-page upload returned a generic failed processing state. Exposing the known page-limit reason would give the user a more actionable result. [Pinned parser limits](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ad1d2f54e7bf8e39475b1820673e0341345d126d/portal/backend/src/uae_ai/rag/parser.py) · [Pinned draft readiness rule](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ad1d2f54e7bf8e39475b1820673e0341345d126d/portal/backend/src/uae_ai/api/workspace.py)
+
+The rehearsal did not change the application candidate or the pending GitHub merge.

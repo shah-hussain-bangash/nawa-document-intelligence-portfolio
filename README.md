@@ -35,6 +35,8 @@ The development API retained all six source-backed fields on each of two synthet
 
 ## Project evidence
 
+- [Quotation quality, regression tests, and workload results](evidence/quotation-quality-milestone.md) · 4 December 2026
+
 - [Combined portal integration rehearsal](evidence/combined-portal-rehearsal.md)
 - [Public preview acceptance and reproduction steps](https://github.com/shah-hussain-bangash/ai-testing-prompts/blob/main/projects/nawa-document-intelligence/public-preview-acceptance.md)
 - [Dashboard narrow-screen and keyboard checks](evidence/mobile-keyboard-dashboard.md)

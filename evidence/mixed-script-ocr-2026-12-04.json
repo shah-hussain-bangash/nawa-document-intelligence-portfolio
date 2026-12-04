@@ -1,0 +1,109 @@
+{
+  "baseline": [
+    {
+      "fixture": "English_valid",
+      "fields_correct": 6,
+      "ocr_page_refs": 6,
+      "vat_outcome": "correct",
+      "seconds": 0.52
+    },
+    {
+      "fixture": "English_wrong_vat",
+      "fields_correct": 6,
+      "ocr_page_refs": 6,
+      "vat_outcome": "correct",
+      "seconds": 0.37
+    },
+    {
+      "fixture": "Arabic_valid",
+      "fields_correct": 0,
+      "ocr_page_refs": 0,
+      "vat_outcome": "not reached",
+      "seconds": 0.45,
+      "error": "PDF Arabic_valid.pdf: Missing required fields: vat_amount, vat_rate"
+    },
+    {
+      "fixture": "Arabic_wrong_vat",
+      "fields_correct": 0,
+      "ocr_page_refs": 0,
+      "vat_outcome": "not reached",
+      "seconds": 0.49,
+      "error": "PDF Arabic_wrong_vat.pdf: Missing required fields: vat_amount, vat_rate"
+    },
+    {
+      "fixture": "Mixed_valid",
+      "fields_correct": 0,
+      "ocr_page_refs": 0,
+      "vat_outcome": "not reached",
+      "seconds": 0.47,
+      "error": "PDF Mixed_valid.pdf: Missing required fields: subtotal, total, vat_amount, vat_rate"
+    },
+    {
+      "fixture": "Mixed_wrong_vat",
+      "fields_correct": 0,
+      "ocr_page_refs": 0,
+      "vat_outcome": "not reached",
+      "seconds": 0.43,
+      "error": "PDF Mixed_wrong_vat.pdf: Missing required fields: subtotal, total, vat_amount, vat_rate"
+    }
+  ],
+  "candidate": [
+    {
+      "fixture": "English_valid",
+      "fields_correct": 6,
+      "ocr_page_refs": 6,
+      "vat_outcome": "correct",
+      "seconds": 0.47
+    },
+    {
+      "fixture": "English_wrong_vat",
+      "fields_correct": 6,
+      "ocr_page_refs": 6,
+      "vat_outcome": "correct",
+      "seconds": 0.34
+    },
+    {
+      "fixture": "Arabic_valid",
+      "fields_correct": 0,
+      "ocr_page_refs": 0,
+      "vat_outcome": "not reached",
+      "seconds": 0.44,
+      "error": "PDF Arabic_valid.pdf: Missing required fields: vat_amount, vat_rate"
+    },
+    {
+      "fixture": "Arabic_wrong_vat",
+      "fields_correct": 0,
+      "ocr_page_refs": 0,
+      "vat_outcome": "not reached",
+      "seconds": 0.5,
+      "error": "PDF Arabic_wrong_vat.pdf: Missing required fields: vat_amount, vat_rate"
+    },
+    {
+      "fixture": "Mixed_valid",
+      "fields_correct": 6,
+      "ocr_page_refs": 6,
+      "vat_outcome": "correct",
+      "seconds": 0.49
+    },
+    {
+      "fixture": "Mixed_wrong_vat",
+      "fields_correct": 6,
+      "ocr_page_refs": 6,
+      "vat_outcome": "correct",
+      "seconds": 0.44
+    }
+  ],
+  "model_sha256": {
+    "ara.traineddata": "e7d6494e2ef249ee97ad151eb01e0e6ae3aaf429256442ad6af534862a2a8c0f",
+    "eng.traineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  },
+  "font_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+  "fixture_scope": "six generated image-only quotations, two per layout",
+  "runtime": {
+    "tesseract": "5.5.0",
+    "pymupdf": "1.26.6",
+    "arabic_model_source": "@tesseract.js-data/ara 1.0.0, 4.0.0_best_int"
+  },
+  "git_revision": "d50ea88c5a910abcb3a5b3ae46fd2df8b847a59a",
+  "unit_test_count": 7
+}

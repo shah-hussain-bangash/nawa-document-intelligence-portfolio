@@ -26,6 +26,14 @@ A separately frozen tax evaluation used six new Arabic documents, each rendered 
 
 [Follow-up protocol and per-case results (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/706b2fe91fe6f8309189f9d7ea3d76c5984aa9eb/portal/evals/arabic-tax-v1/README.md)
 
+## Arabic VAT label regression — 4 December 2026
+
+The v5 candidate recognizes the explicit Arabic VAT label `ضريبة القيمة المضافة`. In the regression case, v4 ignored this label and prefilled a separate, conflicting percentage. V5 keeps the field blank when the rates conflict. All six new cases passed on v5, and the focused extraction and history run reported 43 passing tests.
+
+The original frozen evaluation remained at 48 exact and zero incorrect values. In the separate Arabic tax benchmark, all 12 expected tax rates still abstained and no wrong rates were returned. On fresh synthetic development scans, the OCR transcript omitted valid Arabic tax lines, even when the label was already supported. A separate OCR investigation is needed to improve scan coverage.
+
+[Regression evidence and reproduction steps (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/5f90addc596fec12116d4f121e73ea5b7ce85e02/portal/evals/arabic-tax-v1/VAT-ALIAS-REGRESSION.md)
+
 ## Remaining validation
 
 Arbitrary visual tables, degraded scans, longer documents, and workloads above the fixed rehearsal need broader evaluation. The comparative reviewer study is designed and unexecuted. The versioned NEXUS reviewed-evidence proposal awaits cross-project agreement.

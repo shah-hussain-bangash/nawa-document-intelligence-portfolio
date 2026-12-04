@@ -18,9 +18,15 @@ The candidate blanked unresolved financial values and supported explicit two-col
 
 A separate Compose deployment processed 12 one-page scans with four concurrent clients in 12.844 seconds (0.934 documents/second). Upload HTTP p50/p95 was 16/2062 ms. Upload-to-ready p50/p95 was 6593/12828 ms. The oldest sampled job was six seconds and the sampled queue peaked at nine. The one-CPU worker reached 99.52% sampled CPU and 88.48 MiB sampled memory. In a separate check, the web service stayed ready while the worker stopped and the queued scan reached ready 3.062 seconds after the worker restarted. These measurements cover one run on one host under fixed limits.
 
-## Remaining validation
+## Follow-up verification — 4 December 2026
 
-The final browser walkthrough was prepared. A local Playwright driver failure blocked fresh browser verification of this revision. The results above come from the parser, integration tests, and the isolated HTTP workload.
+Running the Playwright driver with the installed Node runtime resolved the earlier local driver failure. The browser rehearsal verified English and Arabic uploads, OCR, source review, comparison, independent simulation approval, and both original source hashes in the printable report after a source replacement. The local run used separate demo analyst and reviewer identities.
+
+A separately frozen tax evaluation used six new Arabic documents, each rendered as a clear 150 DPI scan, a faded 100 DPI scan, and a faded 50 DPI scan. The candidate missed all 12 expected tax rates across those renditions, including four clear-scan cases. It left all six unsupported cases blank and returned zero incorrect rates. Every draft still required human review. These tax-specific results measure a new fixture set and keep the original milestone totals intact. The test did not isolate OCR from label matching.
+
+[Follow-up protocol and per-case results (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/706b2fe91fe6f8309189f9d7ea3d76c5984aa9eb/portal/evals/arabic-tax-v1/README.md)
+
+## Remaining validation
 
 Arbitrary visual tables, degraded scans, longer documents, and workloads above the fixed rehearsal need broader evaluation. The comparative reviewer study is designed and unexecuted. The versioned NEXUS reviewed-evidence proposal awaits cross-project agreement.
 

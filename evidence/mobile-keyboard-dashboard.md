@@ -24,3 +24,16 @@ The search field took 27 Tab presses after using the main-content skip link in E
 - The Documents route kept its standard navigation without the dashboard-only link. The public sign-in regression check also passed.
 
 This closes the long tab sequence for the tested dashboard. It does not extend the earlier evidence to spoken screen-reader output or physical mobile devices.
+
+## Accessibility tree follow-up
+
+**Run date** 4 December 2026, Asia/Dubai. Playwright inspected the live preview at 390 CSS pixels in Chrome with standard colors and Edge with browser-emulated forced colors. Both browser checks used Chromium on Windows and were repeated in English and Arabic.
+
+| Check | Observed result in both languages |
+| --- | --- |
+| Skip link and search | The accessibility tree exposed the translated link and the named searchbox. Activating the link moved focus to the searchbox. |
+| Result-count semantics | The status node exposed a polite, atomic live region. The accessible result text updated when a query returned one match, when a query returned none, and when clearing restored 38. |
+| Focus indicator | The focused searchbox retained a solid 3 px outline in both runs, including Edge forced-colors emulation. |
+| Related-area labels | All five section links showed the same generic wording in each language. Their names should identify their section or destination for people scanning links out of context. |
+
+This run measures browser accessibility semantics and simulated forced colors. It does not establish audible screen-reader announcements, pronunciation, or results with a non-Chromium engine. The earlier NVDA report used an older dashboard and a silent synthesizer.

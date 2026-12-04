@@ -52,6 +52,10 @@ NAWA compared its bundled Arabic `tessdata_fast` weights with official `tessdata
 
 The quotation review dialog now displays the pinned original PDF page alongside draft fields and extracted passages. A synthetic browser check showed the source's competing 16% rate alongside an OCR draft that contained only 4%. The check verified both source pages, exact original download bytes, guest denial, cancellation without a review, and an Arabic mobile layout with a download fallback. The build succeeded and 51 focused tests passed. This is a browser workflow verification. The comparative study with independent reviewers remains unexecuted. [Review evidence and screenshots (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/62f4fe519ad20dd25f62a34cfe627114f5ab8416/portal/evals/source-review-v1/README.md)
 
+## Reviewer pilot prepared — 4 December 2026
+
+The pilot compares a side-by-side view with opening the identical original in another tab. Four counterbalanced assignments use matched synthetic quotations with conflicting, correct, and missing tax rates. The browser dry run covered all four assignments and 24 scripted tasks, including timeout handling and rejection of invalid submissions. No independent reviewers have completed the pilot, so it has no participant accuracy, speed, or usefulness results. [Facilitator kit and dry-run receipt (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/264f2a4b25ee46e373aff89c7752ef3d46b0ca61/portal/evals/reviewer-study-v1/README.md)
+
 ## Remaining validation
 
 Arbitrary visual tables, degraded scans, longer documents, and workloads above the fixed rehearsal need broader evaluation. The comparative reviewer study is designed and unexecuted. The versioned NEXUS reviewed-evidence proposal awaits cross-project agreement.

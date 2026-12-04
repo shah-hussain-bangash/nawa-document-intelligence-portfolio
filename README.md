@@ -34,6 +34,7 @@ The browser portal calls a FastAPI backend that handles documents, comparisons, 
 - [Public preview acceptance and reproduction steps](https://github.com/shah-hussain-bangash/ai-testing-prompts/blob/main/projects/nawa-document-intelligence/public-preview-acceptance.md)
 - [Dashboard narrow-screen and keyboard checks](evidence/mobile-keyboard-dashboard.md)
 - [Document processing failure and retry](evidence/document-processing-retry.md)
+- [Bilingual quotation OCR benchmark](evidence/quotation-ocr-benchmark.md)
 - [Arabic quotation validity-date verification](evidence/arabic-quotation-validity.md)
 - [Saved quotation correction and source version](evidence/quotation-correction-history.md)
 - [38-item dashboard capability review](https://github.com/shah-hussain-bangash/ai-testing-prompts/blob/main/projects/nawa-document-intelligence/dashboard-capability-review.md)

@@ -1,0 +1,54 @@
+name: Public NAWA evidence check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/evidence-check.yml'
+      - 'evidence/mixed-script-ocr-2026-12-04.json'
+  pull_request:
+    paths:
+      - '.github/workflows/evidence-check.yml'
+      - 'evidence/mixed-script-ocr-2026-12-04.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify the synthetic OCR regression claims against the published record
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          record = json.loads(Path("evidence/mixed-script-ocr-2026-12-04.json").read_text())
+          assert record["fixture_scope"] == "six generated image-only quotations, two per layout"
+          assert re.fullmatch("[a-f0-9]{40}", record["git_revision"])
+          assert all(re.fullmatch("[a-f0-9]{64}", digest) for digest in (
+              record["font_sha256"], *record["model_sha256"].values(),
+          ))
+          for stage, expected in (
+              ("baseline", {"English": 6, "Arabic": 0, "Mixed": 0}),
+              ("candidate", {"English": 6, "Arabic": 0, "Mixed": 6}),
+          ):
+              rows = record[stage]
+              assert len(rows) == 6
+              assert {row["fixture"] for row in rows} == {
+                  f"{language}_{label}" for language in expected for label in ("valid", "wrong_vat")
+              }
+              for row in rows:
+                  exact = expected[row["fixture"].split("_")[0]]
+                  assert row["fields_correct"] == row["ocr_page_refs"] == exact
+                  assert row["vat_outcome"] == ("correct" if exact else "not reached")
+          print("Public claims match all six before/after fixture records.")
+          PY

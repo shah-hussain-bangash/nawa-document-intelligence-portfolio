@@ -60,6 +60,12 @@ The pilot compares a side-by-side view with opening the identical original in an
 
 In the candidate portal, tax starts blank for drafts backed by an OCR-processed page. The reviewer enters the rate from the pinned original, and the review API rejects blank scan tax submissions. The earlier incorrect OCR suggestion stays in evidence history. Browser rehearsals verified cancellation on the conflicting 4%/16% scan and successful manual entry using English and Arabic numerals on valid scans. The build and 53 focused tests passed. This is a workflow safeguard. The OCR model is unchanged and the independent reviewer pilot remains unexecuted. [Verification report (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ad1d2f54e7bf8e39475b1820673e0341345d126d/portal/evals/manual-tax-review-v1/README.md)
 
+## Full portal verification — 4 December 2026
+
+Verified application revision [`ad1d2f5`](https://github.com/shah-hussain-bangash/nawa-document-intelligence/commit/ad1d2f54e7bf8e39475b1820673e0341345d126d). The network-disabled Linux suite reported 269 passed and one platform skip. The skipped native Windows process-cleanup check passed separately on Windows. The first local attempt omitted Node.js from its test image. Adding the pinned Node 22 runtime resolved that environment failure without changing the application. [Portal reference checks](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/47315123562) also completed successfully for the same revision, including the disposable migration check, frontend build, and container smoke test. The synthetic demo and Phase 10 Docker checks succeeded independently.
+
+Draft [PR #21](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/21) targets the OCR branch from [PR #17](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/17), which remains open. The existing local portal stayed online. The independent reviewer pilot still awaits participants.
+
 ## Remaining validation
 
 Arbitrary visual tables, degraded scans, longer documents, and workloads above the fixed rehearsal need broader evaluation. The comparative reviewer study is designed and unexecuted. The versioned NEXUS reviewed-evidence proposal awaits cross-project agreement.

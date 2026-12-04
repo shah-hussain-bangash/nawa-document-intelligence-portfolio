@@ -20,6 +20,8 @@ A separate Compose deployment processed 12 one-page scans with four concurrent c
 
 ## Remaining validation
 
+The final browser walkthrough was prepared. A local Playwright driver failure blocked fresh browser verification of this revision. The results above come from the parser, integration tests, and the isolated HTTP workload.
+
 Arbitrary visual tables, degraded scans, longer documents, and workloads above the fixed rehearsal need broader evaluation. The comparative reviewer study is designed and unexecuted. The versioned NEXUS reviewed-evidence proposal awaits cross-project agreement.
 
 [Reproduction commands, protocol and full scoring report (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/348c0959cacac2dd932b436f06a0eff249b78987/portal/QUOTATION-QUALITY-MILESTONE.md) · [Historical testing inventory](https://github.com/shah-hussain-bangash/ai-testing-prompts/tree/HEAD/projects/nawa-document-intelligence)

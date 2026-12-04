@@ -70,6 +70,10 @@ Draft [PR #21](https://github.com/shah-hussain-bangash/nawa-document-intelligenc
 
 PR #21 builds on the exact PR #17 head. A paired development comparison measured 279 ms median OCR processing at the smaller raster versus 405 ms at the former size. The smaller raster missed one additional Arabic tax rate. Both profiles made the same two incorrect tax prefills from one conflicting document, so the downstream manual-tax safeguard remains part of the proposed integration. [Review, measurements, and CI links](https://github.com/shah-hussain-bangash/nawa-document-intelligence-portfolio/blob/main/evidence/ocr-dependency-review.md)
 
+## PDF intake and OCR budget boundaries — 4 December 2026
+
+An isolated synthetic API check verified that 60 text pages reached ready and 61 failed during processing. Six scanned pages could produce a draft, while seven scanned pages reached the OCR attempt limit and blocked drafting. Six scanned pages plus a text appendix reached ready. A spatial table left financial fields blank, while explicitly labeled two-column text extracted the expected values. [Boundary results and release implications](document-intake-limits.md)
+
 ## Remaining validation
 
 Arbitrary visual tables, degraded scans, longer documents, and workloads above the fixed rehearsal need broader evaluation. The comparative reviewer study is designed and unexecuted. The versioned NEXUS reviewed-evidence proposal awaits cross-project agreement.

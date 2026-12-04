@@ -45,3 +45,11 @@ This run measures browser accessibility semantics and simulated forced colors. I
 The five register links now show their destinations. Each accessible name includes its visible destination and the section heading, so the three links to Security center can be distinguished by their register section. English and Arabic use directional arrows that are hidden from the accessibility tree.
 
 The browser exposed five distinct names and the expected paths in each language. The register rendered all 38 entries without horizontal overflow. Activating the search shortcut, entering the matching bilingual query, and pressing Tab then Enter opened Procurement in both languages. Audible announcements were outside this browser run.
+
+## Portal source integration review
+
+**Verified 4 December 2026, Asia/Dubai.** [Draft PR #18](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/18) proposes the bilingual page search, dashboard search shortcut, and named destinations for the separate portal source branch at `4f40b8ba1216dbc7ff10245abef67d7041109148`. The reviewed diff contains three frontend files.
+
+A local Docker frontend build and isolated Compose rehearsal passed. The portal exposed its existing **Enter workspace** sign-in and normal demo authentication configuration. The browser checks verified the shortcut, search by English and Arabic page names, five distinct link names, navigation to Procurement by keyboard, and a register that fit at 320 CSS pixels. GitHub Actions separately reported success for all three workflows. [Portal reference checks](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/47290698163)
+
+The draft and CI logs require access to the private application repository.

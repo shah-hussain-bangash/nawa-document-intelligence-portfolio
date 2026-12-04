@@ -56,6 +56,10 @@ The quotation review dialog now displays the pinned original PDF page alongside 
 
 The pilot compares a side-by-side view with opening the identical original in another tab. Four counterbalanced assignments use matched synthetic quotations with conflicting, correct, and missing tax rates. The browser dry run covered all four assignments and 24 scripted tasks, including timeout handling and rejection of invalid submissions. No independent reviewers have completed the pilot, so it has no participant accuracy, speed, or usefulness results. [Facilitator kit and dry-run receipt (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/264f2a4b25ee46e373aff89c7752ef3d46b0ca61/portal/evals/reviewer-study-v1/README.md)
 
+## Manual tax entry for scanned quotations — 4 December 2026
+
+In the candidate portal, tax starts blank for drafts backed by an OCR-processed page. The reviewer enters the rate from the pinned original, and the review API rejects blank scan tax submissions. The earlier incorrect OCR suggestion stays in evidence history. Browser rehearsals verified cancellation on the conflicting 4%/16% scan and successful manual entry using English and Arabic numerals on valid scans. The build and 53 focused tests passed. This is a workflow safeguard. The OCR model is unchanged and the independent reviewer pilot remains unexecuted. [Verification report (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ad1d2f54e7bf8e39475b1820673e0341345d126d/portal/evals/manual-tax-review-v1/README.md)
+
 ## Remaining validation
 
 Arbitrary visual tables, degraded scans, longer documents, and workloads above the fixed rehearsal need broader evaluation. The comparative reviewer study is designed and unexecuted. The versioned NEXUS reviewed-evidence proposal awaits cross-project agreement.

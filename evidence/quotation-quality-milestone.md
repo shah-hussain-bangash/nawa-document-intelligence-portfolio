@@ -34,6 +34,10 @@ The original frozen evaluation remained at 48 exact and zero incorrect values. I
 
 [Regression evidence and reproduction steps (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/5f90addc596fec12116d4f121e73ea5b7ce85e02/portal/evals/arabic-tax-v1/VAT-ALIAS-REGRESSION.md)
 
+## Arabic OCR profile comparison — 4 December 2026
+
+Six OCR settings processed 16 fresh synthetic scans from eight documents. None recovered a correct Arabic or mixed-language tax rate. The default profile recovered all four English control rates but prefilled 6% in both renditions of one quote with conflicting English and Arabic rates. OCR garbled the competing Arabic line. Arabic-only OCR emitted no wrong tax rates and missed all four English control rates. The default OCR settings were kept. These development results are separate from the original frozen evaluation. [Protocol, results, and reproduction steps (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/82955d7df45cd34436d67a75d0031857c6818145/portal/evals/ocr-profiles-v1/README.md)
+
 ## Remaining validation
 
 Arbitrary visual tables, degraded scans, longer documents, and workloads above the fixed rehearsal need broader evaluation. The comparative reviewer study is designed and unexecuted. The versioned NEXUS reviewed-evidence proposal awaits cross-project agreement.

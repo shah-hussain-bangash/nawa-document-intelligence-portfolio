@@ -48,6 +48,10 @@ Three experimental single-line OCR profiles recovered zero of six expected Arabi
 
 NAWA compared its bundled Arabic `tessdata_fast` weights with official `tessdata_best` weights on 14 renditions of seven fresh synthetic quotations. Both models extracted zero of eight Arabic or mixed-language rates, preserved the two English controls, and prefilled an incorrect 4% when OCR omitted the competing Arabic tax line in both versions of one document. The alternate model also produced two wrong net amounts. Median OCR time was 199 ms for the bundled model and 323 ms for the alternate. The bundled weights were retained. [Detailed protocol and results (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ec00a3ead778b5750ea69288ccea1561a72dc7f3/portal/evals/arabic-model-v1/README.md)
 
+## Original-page review — 4 December 2026
+
+The quotation review dialog now displays the pinned original PDF page alongside draft fields and extracted passages. A synthetic browser check showed the source's competing 16% rate alongside an OCR draft that contained only 4%. The check verified both source pages, exact original download bytes, guest denial, cancellation without a review, and an Arabic mobile layout with a download fallback. The build succeeded and 51 focused tests passed. This is a browser workflow verification. The comparative study with independent reviewers remains unexecuted. [Review evidence and screenshots (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/62f4fe519ad20dd25f62a34cfe627114f5ab8416/portal/evals/source-review-v1/README.md)
+
 ## Remaining validation
 
 Arbitrary visual tables, degraded scans, longer documents, and workloads above the fixed rehearsal need broader evaluation. The comparative reviewer study is designed and unexecuted. The versioned NEXUS reviewed-evidence proposal awaits cross-project agreement.

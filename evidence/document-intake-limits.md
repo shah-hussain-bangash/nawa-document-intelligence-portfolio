@@ -30,3 +30,9 @@ The rehearsal did not change the application candidate or the pending GitHub mer
 ## Upload selection safeguard — 4 December 2026
 
 [Draft PR #23](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/23) clears the selected file when an unsupported, empty, or oversized file replaces it. Both the original upload and the version replacement screens display the format, size, and PDF page limits before sending a file. Local Chromium verified that invalid attempts made no upload request, including drag and drop. Valid initial and version uploads still worked. Arabic guidance and the translated empty-file error were verified. The production frontend build succeeded. [Browser rehearsal (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/3c7b138a86be5c25289d0c62c65cf4bf118d084c/portal/evals/upload-guard-v1/README.md)
+
+## Replacing a scan after reaching the OCR limit — 4 December 2026
+
+An isolated API test on [candidate `3c7b138`](https://github.com/shah-hussain-bangash/nawa-document-intelligence/commit/3c7b138a86be5c25289d0c62c65cf4bf118d084c) uploaded a seven-page synthetic scan with the standard six-page OCR budget. The original reached `needs_ocr` and quoting was blocked with HTTP 409. A six-page replacement became ready as version 2 under the same document ID. Both original-file downloads matched their uploaded bytes, and version metadata preserved each content hash. An attempt to draft against version 1 remained blocked.
+
+A new draft pinned to version 2 kept tax blank. A blank scan-tax review returned HTTP 422. Entering the verified rate in Arabic numerals recorded `5.00%` and linked the review to the replacement hash. A different tenant received HTTP 404 for both original-file downloads. This rehearsal used inline ingestion, temporary SQLite storage, synthetic demo identities, and a network-disabled container. It did not modify the application or any running preview.

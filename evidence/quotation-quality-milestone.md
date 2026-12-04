@@ -44,6 +44,10 @@ The v6 draft now leaves tax blank when a readable rate has a competing OCR line 
 
 Three experimental single-line OCR profiles recovered zero of six expected Arabic rates even with the tax row supplied. Full-page OCR recovered one. No second pass was added. [Regression and probe evidence (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/9aa23e23f3faa1376056d85d7bd54aaacaf0ca9c/portal/evals/tax-line-probe-v1/README.md)
 
+## Alternate Arabic OCR model comparison — 4 December 2026
+
+NAWA compared its bundled Arabic `tessdata_fast` weights with official `tessdata_best` weights on 14 renditions of seven fresh synthetic quotations. Both models extracted zero of eight Arabic or mixed-language rates, preserved the two English controls, and prefilled an incorrect 4% when OCR omitted the competing Arabic tax line in both versions of one document. The alternate model also produced two wrong net amounts. Median OCR time was 199 ms for the bundled model and 323 ms for the alternate. The bundled weights were retained. [Detailed protocol and results (private application repository)](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ec00a3ead778b5750ea69288ccea1561a72dc7f3/portal/evals/arabic-model-v1/README.md)
+
 ## Remaining validation
 
 Arbitrary visual tables, degraded scans, longer documents, and workloads above the fixed rehearsal need broader evaluation. The comparative reviewer study is designed and unexecuted. The versioned NEXUS reviewed-evidence proposal awaits cross-project agreement.

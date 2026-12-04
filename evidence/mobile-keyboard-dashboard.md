@@ -37,3 +37,11 @@ This closes the long tab sequence for the tested dashboard. It does not extend t
 | Related-area labels | All five section links showed the same generic wording in each language. Their names should identify their section or destination for people scanning links out of context. |
 
 This run measures browser accessibility semantics and simulated forced colors. It does not establish audible screen-reader announcements, pronunciation, or results with a non-Chromium engine. The earlier NVDA report used an older dashboard and a silent synthesizer.
+
+## Named dashboard destinations
+
+**Verified 4 December 2026, Asia/Dubai.** The local Docker build and the public Render preview at `5903a9f97cd2ae944a8b95cf4b10ed3d41a58df3` passed the link checks in Playwright with Chrome on Windows at 320 CSS pixels.
+
+The five register links now show their destinations. Each accessible name includes its visible destination and the section heading, so the three links to Security center can be distinguished by their register section. English and Arabic use directional arrows that are hidden from the accessibility tree.
+
+The browser exposed five distinct names and the expected paths in each language. The register rendered all 38 entries without horizontal overflow. Activating the search shortcut, entering the matching bilingual query, and pressing Tab then Enter opened Procurement in both languages. Audible announcements were outside this browser run.

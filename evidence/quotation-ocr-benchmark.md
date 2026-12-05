@@ -21,8 +21,16 @@ Three repetitions measure consistency on these fixtures. The results do not esta
 
 ## Portal integration review
 
-**Verified 4 December 2026, Asia/Dubai.** The OCR changes are proposed for the portal source in [draft PR #17](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/17) at `3d8de7407433c5ea52410169019589b1f328a2d0`. The five-file change covers extraction, OCR, regression tests, and the two scan rehearsals. GitHub reported no merge conflicts when the review was opened.
+**Verified 4 December 2026, Asia/Dubai.** The OCR changes are proposed for the portal source in [PR #17](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/17) at `3d8de7407433c5ea52410169019589b1f328a2d0`. The five-file change covers extraction, OCR, regression tests, and the two scan rehearsals. GitHub reported no merge conflicts when the review was opened.
 
 A clean copy of the target portal source plus those five files reported 37 tests passed and three skipped. The skipped Windows tests require optional host OCR tools. GitHub Actions separately reported success for the portal reference, synthetic demo, and Docker smoke workflows. [Portal reference check](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/47289252411)
 
 The PR is open for review. Its details and CI logs require access to the private application repository.
+
+## Source review — 5 December 2026
+
+Reviewed [PR #17](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/17) at `3d8de7407433c5ea52410169019589b1f328a2d0` against portal source `83de9c4eeef19d70a9063777f48a6d10aa7de896`. GitHub showed the PR open for review with no merge conflicts. The extractor keeps the unmodified OCR excerpt and its page number, checks calendar dates, and limits the leading tax percent sign to recognized Arabic labels on OCR pages. The original document version and hash stay in the draft, and human review is required. These rules apply to labeled quotations. [Pinned extractor](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/3d8de7407433c5ea52410169019589b1f328a2d0/portal/backend/src/uae_ai/domain/extraction.py#L37-L104)
+
+**Test coverage gap.** The scanned rehearsal records exact, wrong, and abstained fields for both languages. It requires all six fields to match on the Arabic sample. The English sample proceeds to source review, which replaces wrong or missing values with expected values before comparison and approval. A successful workflow can therefore coexist with an English extraction regression, even though the historical benchmark recorded 6/6 on the English sample. A focused follow-up should make the six-field check apply to both labeled samples and retain a separate case for human correction. [Pinned rehearsal](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/3d8de7407433c5ea52410169019589b1f328a2d0/portal/scripts/rehearse_scanned_quotations.py#L85-L119)
+
+This review used source inspection and recorded evidence. The prior portal reference, synthetic demo, and Docker smoke workflows were successful on this exact PR revision. The [combined portal rehearsal](combined-portal-rehearsal.md#follow-up-integration-rehearsal--4-december-2026) separately observed six correct values on both labeled scans on a later integration candidate. No tests were rerun on 5 December. [Historical PR #17 portal reference run](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/47289252411)

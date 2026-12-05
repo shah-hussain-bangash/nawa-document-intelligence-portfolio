@@ -35,6 +35,8 @@ The development API retained all six source-backed fields on each of two synthet
 
 ## Project evidence
 
+- [Public Arabic receipt OCR baseline](evidence/arareceipt-region-benchmark.md) compares two OCR language configurations on annotated amount regions from 16 real receipt images.
+
 - [Quotation quality, regression tests, and workload results](evidence/quotation-quality-milestone.md) · 4 December 2026
 
 - [Combined portal integration rehearsal](evidence/combined-portal-rehearsal.md)

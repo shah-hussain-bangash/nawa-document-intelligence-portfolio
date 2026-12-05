@@ -1,0 +1,110 @@
+{
+  "tesseract": "tesseract 5.5.0",
+  "cost": null,
+  "cohorts": {
+    "arabic_only": {
+      "receipt_ids": [
+        1,
+        2,
+        12,
+        16,
+        27,
+        34,
+        35,
+        36
+      ],
+      "non_numeric_reference_regions_skipped": {},
+      "ocr": {
+        "eng": {
+          "fields": {
+            "subtotal": {
+              "exact": 8,
+              "unparsed": 1
+            },
+            "tax_amount": {
+              "exact": 1
+            },
+            "total": {
+              "exact": 11,
+              "unparsed": 2
+            }
+          },
+          "timed_receipts": 8,
+          "median_ms_per_receipt_regions": 337.68
+        },
+        "eng+ara": {
+          "fields": {
+            "subtotal": {
+              "exact": 8,
+              "unparsed": 1
+            },
+            "tax_amount": {
+              "exact": 1
+            },
+            "total": {
+              "exact": 12,
+              "unparsed": 1
+            }
+          },
+          "timed_receipts": 8,
+          "median_ms_per_receipt_regions": 358.06
+        }
+      }
+    },
+    "mixed": {
+      "receipt_ids": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11
+      ],
+      "non_numeric_reference_regions_skipped": {
+        "tax_amount": 1
+      },
+      "ocr": {
+        "eng": {
+          "fields": {
+            "subtotal": {
+              "exact": 3,
+              "unparsed": 2
+            },
+            "tax_amount": {
+              "unparsed": 1,
+              "exact": 1
+            },
+            "total": {
+              "exact": 8,
+              "incorrect": 2,
+              "unparsed": 3
+            }
+          },
+          "timed_receipts": 8,
+          "median_ms_per_receipt_regions": 278.07
+        },
+        "eng+ara": {
+          "fields": {
+            "subtotal": {
+              "exact": 4,
+              "unparsed": 1
+            },
+            "tax_amount": {
+              "unparsed": 1,
+              "exact": 1
+            },
+            "total": {
+              "exact": 8,
+              "incorrect": 2,
+              "unparsed": 3
+            }
+          },
+          "timed_receipts": 8,
+          "median_ms_per_receipt_regions": 271.16
+        }
+      }
+    }
+  }
+}

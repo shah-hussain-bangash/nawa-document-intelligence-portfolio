@@ -6,10 +6,16 @@ on:
     paths:
       - '.github/workflows/evidence-check.yml'
       - 'evidence/mixed-script-ocr-2026-12-04.json'
+      - 'evidence/arareceipt-page-benchmark.json'
+      - 'evidence/arareceipt-region-benchmark.json'
+      - 'scripts/evaluate_arareceipt_pages.py'
   pull_request:
     paths:
       - '.github/workflows/evidence-check.yml'
       - 'evidence/mixed-script-ocr-2026-12-04.json'
+      - 'evidence/arareceipt-page-benchmark.json'
+      - 'evidence/arareceipt-region-benchmark.json'
+      - 'scripts/evaluate_arareceipt_pages.py'
   workflow_dispatch:
 
 permissions:
@@ -51,4 +57,38 @@ jobs:
                   assert row["fields_correct"] == row["ocr_page_refs"] == exact
                   assert row["vat_outcome"] == ("correct" if exact else "not reached")
           print("Public claims match all six before/after fixture records.")
+          PY
+      - name: Verify the receipt OCR holdout and paired denominators
+        shell: bash
+        run: |
+          python3 -m py_compile scripts/evaluate_arareceipt_pages.py
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          evidence = Path("evidence")
+          baseline = json.loads((evidence / "arareceipt-region-benchmark.json").read_text())
+          holdout = json.loads((evidence / "arareceipt-page-benchmark.json").read_text())
+          excluded = {i for cohort in baseline["cohorts"].values() for i in cohort["receipt_ids"]}
+          seen = set()
+          assert holdout["languages"] == "eng+ara" and holdout["tesseract_psm"] == 6
+          assert re.fullmatch(r"[a-f0-9]{40}", holdout["dataset_revision"])
+          assert set(holdout["weights_sha256"]) == {"eng", "ara"}
+          assert all(re.fullmatch(r"[a-f0-9]{64}", digest) for digest in holdout["weights_sha256"].values())
+          assert set(holdout["cohorts"]) == {"arabic_only", "mixed"}
+          for cohort in holdout["cohorts"].values():
+              receipts = set(cohort["receipt_ids"])
+              assert len(cohort["receipt_ids"]) == len(receipts) == 12
+              assert not receipts & (seen | excluded)
+              seen |= receipts
+              assert set(cohort["fields"]) == {"subtotal", "tax_amount", "total"}
+              for field in cohort["fields"].values():
+                  assert set(field) == {"page", "crop"}
+                  for model in field.values():
+                      assert set(model).issubset({"exact", "incorrect", "unparsed"})
+                      assert all(type(value) is int and value > 0 for value in model.values())
+                  assert sum(field["page"].values()) == sum(field["crop"].values())
+              assert sum(cohort["fields"]["total"]["page"].values()) >= len(receipts)
+          print(f"Paired OCR records reconcile across {len(seen)} held-out receipts.")
           PY

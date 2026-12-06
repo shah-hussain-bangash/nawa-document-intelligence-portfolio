@@ -13,6 +13,8 @@ This public companion provides a walkthrough and the archived synthetic OCR evid
 
 The six files were generated for this test. [Public JSON evidence](evidence/mixed-script-ocr-2026-12-04.json)
 
+On a separate 24-receipt public holdout, whole-page bilingual OCR recognized 42/116 annotated amounts exactly. The same OCR recognized 86/116 with supplied crops. [Full-page receipt evaluation and reproduction](evidence/arareceipt-page-benchmark.md)
+
 ## Architecture trade-offs
 
 - **Keep source evidence.** Normalize directional marks for field parsing and preserve the original OCR line for reviewers. This helps recover mixed-script fields while maintaining a traceable decision.

@@ -1,46 +1,44 @@
 # NAWA Document Intelligence
 
-NAWA helps procurement teams review Arabic and English supplier quotations. The portal connects document extraction and comparison to source pages and supports a separate reviewer decision.
+NAWA helps UAE procurement analysts turn Arabic and English supplier quotations into comparable, source-linked drafts. Reviewers can inspect the original page, verify corrections, and record a separate decision before relying on financial fields.
 
-## Live portal demo
+**My engineering contribution** spans document intake and OCR, conservative field extraction, source-version tracking, reviewer workflows, and reproducible quality tests. The project shows how I approach bilingual document processing when accuracy and auditability matter.
 
-[Open the NAWA sign-in page](https://nawa-document-intelligence-demo.onrender.com/)
+[Open the synthetic demo](https://nawa-document-intelligence-demo.onrender.com/) · [Bilingual evaluation](evidence/bilingual-quotation-evaluation.md) · [Architecture and design](https://github.com/shah-hussain-bangash/ai-system-design/blob/main/projects/nawa-document-intelligence/README.md)
 
-- **Demo username** `nawa-demo`
-- **Demo password** `NawaDemo2026!`
+## See the workflow
 
-Use the bundled [English quotation](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-en.pdf) and [Arabic quotation](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-ar.pdf). The first visit can take a minute while the free instance wakes up. This is a shared workspace with synthetic data and temporary storage. Keep personal or confidential information out of the demo.
+1. Open the demo sign-in page. In Documents, use the bundled [English sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-en.pdf) or [Arabic sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-ar.pdf). Review the draft amount, currency and tax against the original page.
+2. Leave unsupported values unresolved and correct fields only when the source supports the change. Compare the quotations and inspect the pinned source versions.
+3. Use a separate reviewer role in an authorized local rehearsal to record a simulated decision. Inspect the resulting evidence report for versions, hashes, and review history.
 
-## What to try
+The shared demo uses synthetic data and temporary storage. The new extraction candidate is available in the local evaluation and is pending integration. If you cannot open a session in the hosted preview, use the [recorded walkthrough and reproduction](evidence/combined-portal-rehearsal.md) and the [synthetic report screenshot](images/nawa-synthetic-procurement-report.png). Use synthetic sample files in the public preview.
 
-1. Sign in as an analyst and open a sample quotation in the evidence library.
-2. Compare the extracted fields with the original pages. Flag unclear or missing values for review.
-3. Create a comparison and use a separate demo reviewer role to inspect the evidence and record a simulated decision.
+![NAWA dashboard showing document intake, procurement cases, and the review queue](images/nawa-portal-overview.webp)
 
-Extraction depends on scan quality and layout. The preview can leave fields unresolved, particularly in Arabic scans. Check the source pages before relying on extracted values.
+Historical local v0.6.6 dashboard capture, 26 November 2026.
 
-## Dashboard preview
+## Measured results
 
-![NAWA dashboard showing the evidence library, procurement cases, and review queue](images/nawa-portal-overview.webp)
+On a frozen ten-file synthetic holdout, the local portal candidate improved from **33 to 43 exact field values**. Incorrect outputs fell from **one to zero**. All **43 returned candidate values** matched their annotated source page and excerpt. The candidate abstained on all 11 expected unresolved fields, and both revisions rejected the malformed PDF.
 
-Captured on 26 November 2026 from the local NAWA v0.6.6 portal with synthetic data.
+The holdout covers Arabic-only and mixed-language text and English digital PDFs. It measures a deterministic extraction correction for bidirectional formatting marks. The scanned PDF results are reported separately in the [OCR benchmark](evidence/quotation-ocr-benchmark.md). [Exact revisions, breakdowns and timing](evidence/bilingual-quotation-evaluation.md)
 
-## How it works
+## Architecture
 
-The browser portal calls a FastAPI backend that handles documents, comparisons, and review. The public preview runs OCR in a single Render web service and stores demo records in temporary SQLite storage. The separately tested local deployment uses a database, a worker, and an identity provider. The portal, Python demonstration, and Windows desktop application are separate project components.
+The browser calls a FastAPI service for intake, comparison, independent review, and reporting. The local Compose reference uses PostgreSQL and a worker for ingestion. Extraction preserves source page, original file hash, and version. Reviewed values and approvals are tied to the source and case revisions. The hosted synthetic preview has a smaller footprint with temporary SQLite storage. The Python demo and Windows desktop application have separate architectures.
 
-## RTX 3080 evidence rehearsal
+The extraction path tested here makes no model calls. Other experiments, including the [local GPU evidence rehearsal](ENGINEERING_EVIDENCE.md), have their own configuration and results. [Architecture and trade-offs](https://github.com/shah-hussain-bangash/ai-system-design/blob/main/projects/nawa-document-intelligence/README.md) · [Local operation and recovery evidence](https://github.com/shah-hussain-bangash/ai-cloud-mlops/blob/main/projects/nawa-document-intelligence/README.md)
 
-The development API retained all six source-backed fields on each of two synthetic text quotations, one English and one Arabic, through a local GPU gateway. The model could select only evidence IDs associated with the same field. Unsupported proposals were withheld and still required human review. The rehearsal recorded inference request IDs and the serving revision. This local result is separate from the hosted demo and workplace measurements.
+## Limits and next acceptance step
+
+OCR coverage depends on scan quality and layout. Uncertain fields need a human decision, and source-linked drafts still require review. The latest evaluation uses synthetic labels authored for the project. Independent scoring, an approved real quotation corpus, and pilot observations are pending. [Manual versus assisted pilot plan](evidence/quotation-review-pilot.md)
 
 ## Project evidence
 
-- [Synthetic cheque intake and review](evidence/cheque-review.md) · 5 December 2026
-
-- [Public Arabic receipt OCR baseline](evidence/arareceipt-region-benchmark.md) compares two OCR language configurations on annotated amount regions from 16 real receipt images.
-
-- [Quotation quality, regression tests, and workload results](evidence/quotation-quality-milestone.md) · 4 December 2026
-
+- [Synthetic cheque intake and review](evidence/cheque-review.md)
+- [Public Arabic receipt OCR baseline](evidence/arareceipt-region-benchmark.md)
+- [Quotation quality, regression tests, and workload results](evidence/quotation-quality-milestone.md)
 - [Combined portal integration rehearsal](evidence/combined-portal-rehearsal.md)
 - [Public preview acceptance and reproduction steps](https://github.com/shah-hussain-bangash/ai-testing-prompts/blob/main/projects/nawa-document-intelligence/public-preview-acceptance.md)
 - [Dashboard narrow-screen and keyboard checks](evidence/mobile-keyboard-dashboard.md)
@@ -54,4 +52,4 @@ The development API retained all six source-backed fields on each of two synthet
 - [Deployment and operations](https://github.com/shah-hussain-bangash/ai-cloud-mlops/blob/main/projects/nawa-document-intelligence/README.md)
 - [Architecture and design decisions](https://github.com/shah-hussain-bangash/ai-system-design/blob/main/projects/nawa-document-intelligence/README.md)
 
-The full application source is in a private repository.
+The [application source](https://github.com/shah-hussain-bangash/nawa-document-intelligence) requires repository access.

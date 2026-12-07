@@ -7,3 +7,7 @@ The frontend build and 53 focused tests passed. Chromium exercised a rasterized 
 ## Direct cheque upload — 7 December 2026
 
 The Documents page now opens the cheque form directly with Cheque and Synthetic selected. Chromium verified the shortcut in English and Arabic, PDF-only selection, TXT rejection when switching categories, and the scanned cheque through OCR and amount review. The frontend build also passed. [Draft PR #35](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/35) · [Reproduction at 47cf1cb](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/47cf1cb13f16932c82d02d5db1fa281acae0a575/portal/evals/cheque-review-v1/README.md)
+
+## Original page beside cheque fields — 7 December 2026
+
+The cheque panel shows the version-pinned original page beside the extracted fields, with a full-size link and original-file download. Chromium rendered the expected page and verified that an Arabic preview failure still offered a byte-identical download. The frontend build, both scanned VAT locale checks, and the standard scanned quotation workflow through independent approval and printed source pins passed locally. [Draft PR #35](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/35) · [Reproduction at af4eb25](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/af4eb2511b5eab104d094b68ee5fe26787be0152/portal/evals/cheque-review-v1/README.md)

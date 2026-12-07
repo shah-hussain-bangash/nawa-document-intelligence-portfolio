@@ -6,10 +6,12 @@ on:
     paths:
       - '.github/workflows/evidence-check.yml'
       - 'evidence/mixed-script-ocr-2026-12-04.json'
+      - 'examples/governed-ecm/**'
   pull_request:
     paths:
       - '.github/workflows/evidence-check.yml'
       - 'evidence/mixed-script-ocr-2026-12-04.json'
+      - 'examples/governed-ecm/**'
   workflow_dispatch:
 
 permissions:
@@ -52,3 +54,8 @@ jobs:
                   assert row["vat_outcome"] == ("correct" if exact else "not reached")
           print("Public claims match all six before/after fixture records.")
           PY
+      - name: Exercise the governed ECM workflow
+        run: |
+          python3 -m unittest discover -s examples/governed-ecm -v
+          python3 examples/governed-ecm/demo.py
+          python3 examples/governed-ecm/operations_rehearsal.py

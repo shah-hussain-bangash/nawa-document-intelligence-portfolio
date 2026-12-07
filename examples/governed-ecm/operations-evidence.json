@@ -1,0 +1,36 @@
+{
+  "data_scope": "synthetic UTF-8 quotations",
+  "concurrent_clients": 1,
+  "batch": {
+    "documents": 30,
+    "ambiguous_drafts": 15,
+    "published_and_cited": 30,
+    "outside_workspace_exposures": 0
+  },
+  "observed_timings": {
+    "intake": {
+      "count": 30,
+      "median_ms": 0.246,
+      "p95_ms": 0.457
+    },
+    "approval": {
+      "count": 30,
+      "median_ms": 0.245,
+      "p95_ms": 0.427
+    },
+    "authorized_search": {
+      "count": 30,
+      "median_ms": 0.178,
+      "p95_ms": 0.338
+    }
+  },
+  "backup_and_restore": {
+    "backup_ms": 0.797,
+    "backup_bytes": 49152,
+    "restore_to_verified_ms": 17.077,
+    "restored_publications": 30,
+    "restored_audit_events": 61,
+    "restored_pending_revision": 2,
+    "post_backup_publication_excluded": true
+  }
+}

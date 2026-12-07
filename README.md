@@ -2,6 +2,8 @@
 
 NAWA helps procurement teams review Arabic and English supplier quotations. The portal connects document extraction and comparison to source pages and supports a separate reviewer decision.
 
+**Software architecture case study:** [Governed Enterprise Content Management](examples/governed-ecm/README.md) includes a runnable bilingual quotation workflow, architecture decisions, verification tests and a sample professional services scope of work.
+
 ## Live portal demo
 
 [Open the NAWA sign-in page](https://nawa-document-intelligence-demo.onrender.com/)

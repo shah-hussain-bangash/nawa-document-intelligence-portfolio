@@ -1,0 +1,3 @@
+Quotation: Q-EN-001
+Supplier: Example Paper Supplies
+Total: AED 500.00

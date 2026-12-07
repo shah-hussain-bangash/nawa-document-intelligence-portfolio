@@ -1,0 +1,124 @@
+{
+  "dataset_revision": "d995859bd253ad37053faee8bce24b5fa1c265e2",
+  "tesseract": "tesseract 5.5.0",
+  "languages": "eng+ara",
+  "tesseract_psm": 6,
+  "weights_sha256": {
+    "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ara": "e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729"
+  },
+  "measured_cost": null,
+  "cohorts": {
+    "arabic_only": {
+      "receipt_ids": [
+        38,
+        45,
+        46,
+        51,
+        52,
+        54,
+        56,
+        57,
+        58,
+        60,
+        65,
+        76
+      ],
+      "fields": {
+        "subtotal": {
+          "page": {
+            "unparsed": 19,
+            "exact": 11,
+            "incorrect": 4
+          },
+          "crop": {
+            "unparsed": 4,
+            "exact": 25,
+            "incorrect": 5
+          }
+        },
+        "tax_amount": {
+          "page": {
+            "exact": 2
+          },
+          "crop": {
+            "exact": 2
+          }
+        },
+        "total": {
+          "page": {
+            "unparsed": 14,
+            "exact": 6
+          },
+          "crop": {
+            "exact": 15,
+            "incorrect": 3,
+            "unparsed": 2
+          }
+        }
+      },
+      "non_numeric_reference_regions_skipped": {
+        "tax_amount": 1
+      },
+      "median_whole_page_ms": 1324.54,
+      "median_cropped_regions_ms_per_receipt": 409.85
+    },
+    "mixed": {
+      "receipt_ids": [
+        13,
+        14,
+        18,
+        20,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        31
+      ],
+      "fields": {
+        "subtotal": {
+          "page": {
+            "unparsed": 21,
+            "exact": 13,
+            "incorrect": 4
+          },
+          "crop": {
+            "exact": 32,
+            "incorrect": 4,
+            "unparsed": 2
+          }
+        },
+        "tax_amount": {
+          "page": {
+            "unparsed": 3
+          },
+          "crop": {
+            "unparsed": 3
+          }
+        },
+        "total": {
+          "page": {
+            "exact": 10,
+            "unparsed": 7,
+            "incorrect": 2
+          },
+          "crop": {
+            "exact": 12,
+            "incorrect": 3,
+            "unparsed": 4
+          }
+        }
+      },
+      "non_numeric_reference_regions_skipped": {
+        "subtotal": 6,
+        "total": 2,
+        "tax_amount": 1
+      },
+      "median_whole_page_ms": 1227.14,
+      "median_cropped_regions_ms_per_receipt": 515.4
+    }
+  }
+}

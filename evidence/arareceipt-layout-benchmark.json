@@ -1,0 +1,141 @@
+{
+  "dataset_revision": "d995859bd253ad37053faee8bce24b5fa1c265e2",
+  "tesseract": "tesseract 5.5.0",
+  "languages": "eng+ara",
+  "concurrent_ocr_workers": 4,
+  "weights_sha256": {
+    "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ara": "e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729"
+  },
+  "cohorts": {
+    "arabic_only": {
+      "receipt_ids": [
+        79,
+        80,
+        81,
+        83,
+        87,
+        88,
+        96
+      ],
+      "non_numeric_reference_regions_skipped": {},
+      "modes": {
+        "6": {
+          "fields": {
+            "subtotal": {
+              "unparsed": 5,
+              "exact": 3
+            },
+            "tax_amount": {},
+            "total": {
+              "unparsed": 8,
+              "exact": 1
+            }
+          },
+          "timed_out_receipts": 0,
+          "median_ocr_ms_per_receipt": 1105.05
+        },
+        "3": {
+          "fields": {
+            "subtotal": {
+              "unparsed": 7,
+              "incorrect": 1
+            },
+            "tax_amount": {},
+            "total": {
+              "unparsed": 8,
+              "exact": 1
+            }
+          },
+          "timed_out_receipts": 0,
+          "median_ocr_ms_per_receipt": 879.58
+        },
+        "11": {
+          "fields": {
+            "subtotal": {
+              "unparsed": 3,
+              "exact": 5
+            },
+            "tax_amount": {},
+            "total": {
+              "exact": 6,
+              "incorrect": 1,
+              "unparsed": 2
+            }
+          },
+          "timed_out_receipts": 0,
+          "median_ocr_ms_per_receipt": 1279.42
+        }
+      }
+    },
+    "mixed": {
+      "receipt_ids": [
+        32,
+        33,
+        37,
+        39,
+        40,
+        41,
+        42
+      ],
+      "non_numeric_reference_regions_skipped": {},
+      "modes": {
+        "6": {
+          "fields": {
+            "subtotal": {
+              "unparsed": 11,
+              "exact": 2
+            },
+            "tax_amount": {
+              "exact": 1
+            },
+            "total": {
+              "unparsed": 7,
+              "incorrect": 2,
+              "exact": 2
+            }
+          },
+          "timed_out_receipts": 0,
+          "median_ocr_ms_per_receipt": 3436.97
+        },
+        "3": {
+          "fields": {
+            "subtotal": {
+              "unparsed": 11,
+              "exact": 1,
+              "incorrect": 1
+            },
+            "tax_amount": {
+              "unparsed": 1
+            },
+            "total": {
+              "unparsed": 10,
+              "exact": 1
+            }
+          },
+          "timed_out_receipts": 0,
+          "median_ocr_ms_per_receipt": 838.13
+        },
+        "11": {
+          "fields": {
+            "subtotal": {
+              "exact": 4,
+              "unparsed": 8,
+              "incorrect": 1
+            },
+            "tax_amount": {
+              "exact": 1
+            },
+            "total": {
+              "unparsed": 5,
+              "incorrect": 2,
+              "exact": 4
+            }
+          },
+          "timed_out_receipts": 1,
+          "median_ocr_ms_per_receipt": 2522.51
+        }
+      }
+    }
+  }
+}

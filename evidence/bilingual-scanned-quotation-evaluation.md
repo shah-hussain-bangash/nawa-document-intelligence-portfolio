@@ -1,5 +1,7 @@
 # Fresh scanned quotation evaluation
 
+A later candidate now requires manual net amount entry and abstained on the failing amount when this case was replayed. [Follow-up safeguard and fresh results](scanned-net-amount-safeguard.md)
+
 **7 December 2026 · Scanned financial accuracy check failed.** On a faded synthetic Arabic scan, OCR read a net amount of AED 3,825.00 as AED 6.00 and both extractor versions returned the wrong value. All six drafts required human review. The candidate recovered three more mixed-language fields with matching source evidence.
 
 | Inputs | PDFs | Exact fields | Incorrect | Abstained | Correct evidence | Complete PDFs |

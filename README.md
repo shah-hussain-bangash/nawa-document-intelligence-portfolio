@@ -24,7 +24,7 @@ On a frozen ten-file synthetic holdout, the local portal candidate improved from
 
 The holdout covers Arabic-only and mixed-language text and English digital PDFs. It measures a deterministic extraction correction for bidirectional formatting marks. [Exact revisions, breakdowns and timing](evidence/bilingual-quotation-evaluation.md)
 
-On six fresh synthetic image-only PDFs, exact fields increased from 19 to 22 of 36. Both revisions returned one incorrect amount from a faded Arabic scan and failed the financial accuracy check. [Scanned quotation results](evidence/bilingual-scanned-quotation-evaluation.md)
+The first scanned holdout exposed a wrong net amount on a faded Arabic scan. The follow-up requires manual net amount entry on OCR-derived quotations and verified the review flow in a disposable browser test. The safeguard withheld two previously correct English amounts on a fresh set of six scans. [Scanned net amount safeguard](evidence/scanned-net-amount-safeguard.md) · [Original scanned evaluation](evidence/bilingual-scanned-quotation-evaluation.md)
 
 ## Architecture
 

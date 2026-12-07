@@ -22,7 +22,9 @@ Historical local v0.6.6 dashboard capture, 26 November 2026.
 
 On a frozen ten-file synthetic holdout, the local portal candidate improved from **33 to 43 exact field values**. Incorrect outputs fell from **one to zero**. All **43 returned candidate values** matched their annotated source page and excerpt. The candidate abstained on all 11 expected unresolved fields, and both revisions rejected the malformed PDF.
 
-The holdout covers Arabic-only and mixed-language text and English digital PDFs. It measures a deterministic extraction correction for bidirectional formatting marks. The scanned PDF results are reported separately in the [OCR benchmark](evidence/quotation-ocr-benchmark.md). [Exact revisions, breakdowns and timing](evidence/bilingual-quotation-evaluation.md)
+The holdout covers Arabic-only and mixed-language text and English digital PDFs. It measures a deterministic extraction correction for bidirectional formatting marks. [Exact revisions, breakdowns and timing](evidence/bilingual-quotation-evaluation.md)
+
+On six fresh synthetic image-only PDFs, exact fields increased from 19 to 22 of 36. Both revisions returned one incorrect amount from a faded Arabic scan and failed the financial accuracy check. [Scanned quotation results](evidence/bilingual-scanned-quotation-evaluation.md)
 
 ## Architecture
 

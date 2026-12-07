@@ -21,8 +21,10 @@ The script runs in a temporary workspace and exercises two quotations.
 | English quotation with one total | The same independent review publishes the source-linked amount. |
 | Replay and audit | Replaying identical data returns the original version. Audit records preserve submission, publication and supersession. SQLite triggers reject row updates and deletes through DML. |
 
-The test suite uses synthetic input and covers six functional scenarios. It does not measure field accuracy on real quotations, end-user adoption or financial value. See [Architecture and decisions](ARCHITECTURE.md) for the control boundaries and [Sample scope of work](SCOPE_OF_WORK.md) for the customer engagement design.
+The test suite covers six workflow scenarios and five migration scenarios on synthetic input. It does not measure field accuracy on real quotations, end-user adoption or financial value. See [Architecture and decisions](ARCHITECTURE.md) for the control boundaries and [Sample scope of work](SCOPE_OF_WORK.md) for the customer engagement design.
 
 [Local workload and recovery evidence](OPERATIONS_EVIDENCE.md) records the 30-document synthetic batch, timing breakdown and backup checkpoint validation.
+
+[Content migration and integration design](MIGRATION_AND_INTEGRATION.md) covers the staged migration rehearsal, a proposed integration contract and a sample RFP response.
 
 This example shares the portfolio's source-evidence and human-review approach. It is separate from the hosted NAWA portal. It uses deterministic text field parsing and literal retrieval. OCR, semantic retrieval, external identity and commercial ECM connectors are proposed integration work.

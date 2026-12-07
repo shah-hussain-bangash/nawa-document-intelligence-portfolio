@@ -7,15 +7,19 @@ on:
       - '.github/workflows/evidence-check.yml'
       - 'evidence/mixed-script-ocr-2026-12-04.json'
       - 'evidence/arareceipt-page-benchmark.json'
+      - 'evidence/arareceipt-layout-benchmark.json'
       - 'evidence/arareceipt-region-benchmark.json'
       - 'scripts/evaluate_arareceipt_pages.py'
+      - 'scripts/compare_arareceipt_page_layouts.py'
   pull_request:
     paths:
       - '.github/workflows/evidence-check.yml'
       - 'evidence/mixed-script-ocr-2026-12-04.json'
       - 'evidence/arareceipt-page-benchmark.json'
+      - 'evidence/arareceipt-layout-benchmark.json'
       - 'evidence/arareceipt-region-benchmark.json'
       - 'scripts/evaluate_arareceipt_pages.py'
+      - 'scripts/compare_arareceipt_page_layouts.py'
   workflow_dispatch:
 
 permissions:
@@ -61,7 +65,7 @@ jobs:
       - name: Verify the receipt OCR holdout and paired denominators
         shell: bash
         run: |
-          python3 -m py_compile scripts/evaluate_arareceipt_pages.py
+          python3 -m py_compile scripts/evaluate_arareceipt_pages.py scripts/compare_arareceipt_page_layouts.py
           python3 - <<'PY'
           import json
           import re
@@ -91,4 +95,29 @@ jobs:
                   assert sum(field["page"].values()) == sum(field["crop"].values())
               assert sum(cohort["fields"]["total"]["page"].values()) >= len(receipts)
           print(f"Paired OCR records reconcile across {len(seen)} held-out receipts.")
+
+          layouts = json.loads((evidence / "arareceipt-layout-benchmark.json").read_text())
+          assert layouts["dataset_revision"] == holdout["dataset_revision"]
+          assert layouts["weights_sha256"] == holdout["weights_sha256"]
+          assert layouts["languages"] == holdout["languages"]
+          assert set(layouts["cohorts"]) == {"arabic_only", "mixed"}
+          used = excluded | seen
+          for cohort in layouts["cohorts"].values():
+              receipts = set(cohort["receipt_ids"])
+              assert len(cohort["receipt_ids"]) == len(receipts) == 7
+              assert not receipts & used
+              used |= receipts
+              modes = cohort["modes"]
+              assert modes.keys() == {"6", "3", "11"}
+              fields = {"subtotal", "tax_amount", "total"}
+              for mode in modes.values():
+                  assert mode["fields"].keys() == fields
+                  assert 0 <= mode["timed_out_receipts"] <= len(receipts)
+                  for field in mode["fields"].values():
+                      assert set(field).issubset({"exact", "incorrect", "unparsed"})
+                      assert all(type(value) is int and value > 0 for value in field.values())
+              for field in fields:
+                  assert len({sum(mode["fields"][field].values()) for mode in modes.values()}) == 1
+              assert sum(modes["6"]["fields"]["total"].values()) >= len(receipts)
+          print("Layout OCR results reconcile on 14 receipts outside the earlier benchmarks.")
           PY

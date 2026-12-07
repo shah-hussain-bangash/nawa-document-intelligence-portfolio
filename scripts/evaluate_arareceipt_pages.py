@@ -22,7 +22,7 @@ LANGUAGES = "eng+ara"
 PER_COHORT = 12
 
 
-def select_holdout(rows, excluded):
+def select_holdout(rows, excluded, per_cohort=PER_COHORT):
     cohorts = {"arabic_only": [], "mixed": []}
     for row in sorted(rows, key=lambda item: item["id"]):
         if row["id"] in excluded:
@@ -36,17 +36,17 @@ def select_holdout(rows, excluded):
         )
         if has_arabic and has_total:
             cohort = "mixed" if re.search(r"[A-Za-z]", text) else "arabic_only"
-            if len(cohorts[cohort]) < PER_COHORT:
+            if len(cohorts[cohort]) < per_cohort:
                 cohorts[cohort].append(row)
-    if any(len(rows) != PER_COHORT for rows in cohorts.values()):
+    if any(len(rows) != per_cohort for rows in cohorts.values()):
         raise ValueError("Not enough eligible holdout receipts in both cohorts")
     return cohorts
 
 
-def read_words(path, tessdata):
+def read_words(path, tessdata, psm=6):
     result = subprocess.run(
         ["tesseract", str(path), "stdout", "--tessdata-dir", str(tessdata),
-         "-l", LANGUAGES, "--psm", "6", "-c", "tessedit_create_tsv=1"],
+         "-l", LANGUAGES, "--psm", str(psm), "-c", "tessedit_create_tsv=1"],
         capture_output=True, check=True, text=True, timeout=30,
     )
     words = []

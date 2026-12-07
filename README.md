@@ -39,6 +39,7 @@ The development API retained all six source-backed fields on each of two synthet
 
 - [Public Arabic receipt OCR baseline](evidence/arareceipt-region-benchmark.md) compares two OCR language configurations on annotated amount regions from 16 real receipt images.
 - [Full-page Arabic receipt OCR holdout](evidence/arareceipt-page-benchmark.md) compares whole-page and cropped OCR on 24 additional public receipts and records the accuracy and review implications.
+- [Full-page OCR layout comparison](evidence/arareceipt-layout-benchmark.md) compares three page segmentation modes on 14 separate public receipt scans.
 
 - [Quotation quality, regression tests, and workload results](evidence/quotation-quality-milestone.md) · 4 December 2026
 

@@ -6,13 +6,15 @@ NAWA helps UAE procurement analysts turn Arabic and English supplier quotations 
 
 [Open the synthetic demo](https://nawa-document-intelligence-demo.onrender.com/) · [Bilingual evaluation](evidence/bilingual-quotation-evaluation.md) · [Architecture and design](https://github.com/shah-hussain-bangash/ai-system-design/blob/main/projects/nawa-document-intelligence/README.md)
 
+[Verified release candidate and reproducible workflow](evidence/release-candidate-20261210.md)
+
 ## See the workflow
 
 1. Open the demo sign-in page. In Documents, use the bundled [English sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-en.pdf) or [Arabic sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-ar.pdf). Review the draft amount, currency and tax against the original page.
 2. Leave unsupported values unresolved and correct fields only when the source supports the change. Compare the quotations and inspect the pinned source versions.
 3. Use a separate reviewer role in an authorized local rehearsal to record a simulated decision. Inspect the resulting evidence report for versions, hashes, and review history.
 
-The shared demo uses synthetic data and temporary storage. The new extraction candidate is available in the local evaluation and is pending integration. If you cannot open a session in the hosted preview, use the [recorded walkthrough and reproduction](evidence/combined-portal-rehearsal.md) and the [synthetic report screenshot](images/nawa-synthetic-procurement-report.png). Use synthetic sample files in the public preview.
+The shared demo uses synthetic data and temporary storage. The full portal candidate is in draft PR #40 at fbb3ee8. The last verified hosted preview is the separate 766c67f deployment. If you cannot open a session in the hosted preview, use the [recorded walkthrough and reproduction](evidence/combined-portal-rehearsal.md) and the [synthetic report screenshot](images/nawa-synthetic-procurement-report.png). Use synthetic sample files in the public preview.
 
 ![NAWA dashboard showing document intake, procurement cases, and the review queue](images/nawa-portal-overview.webp)
 

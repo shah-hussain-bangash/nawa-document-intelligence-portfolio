@@ -10,11 +10,11 @@ NAWA helps UAE procurement analysts turn Arabic and English supplier quotations 
 
 ## See the workflow
 
-1. Open the demo sign-in page. In Documents, use the bundled [English sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-en.pdf) or [Arabic sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-ar.pdf). Review the draft amount, currency and tax against the original page.
-2. Leave unsupported values unresolved and correct fields only when the source supports the change. Compare the quotations and inspect the pinned source versions.
-3. Use a separate reviewer role in an authorized local rehearsal to record a simulated decision. Inspect the resulting evidence report for versions, hashes, and review history.
+**Try the public synthetic preview.** Open the sign-in page and use the bundled [English sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-en.pdf) or [Arabic sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-ar.pdf). In Documents, compare the draft values with the original page. Use synthetic data only. The preview uses temporary storage.
 
-The shared demo uses synthetic data and temporary storage. The full portal candidate is in draft PR #40 at fbb3ee8. The last verified hosted preview is the separate 766c67f deployment. If you cannot open a session in the hosted preview, use the [recorded walkthrough and reproduction](evidence/combined-portal-rehearsal.md) and the [synthetic report screenshot](images/nawa-synthetic-procurement-report.png). Use synthetic sample files in the public preview.
+**Follow the full review.** In the local rehearsal, an analyst corrects a quotation using the pinned original. A separate reviewer records a simulated decision. The resulting report retains the source versions and hashes. The hosted preview has its own release history. If it is slow to open, start with the [recorded walkthrough](evidence/combined-portal-rehearsal.md) and [synthetic report screenshot](images/nawa-synthetic-procurement-report.png).
+
+**Reproduce the full portal.** The release candidate `fbb3ee8` is open for review in [application PR #40](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/40). The keyboard and Arabic review follow-up `1aedf08` is in [draft PR #44](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/44). The application source and its CI logs require repository access. [Local setup, tested commands and revision scope](evidence/release-candidate-20261210.md)
 
 ![NAWA dashboard showing document intake, procurement cases, and the review queue](images/nawa-portal-overview.webp)
 
@@ -28,6 +28,8 @@ The holdout covers Arabic-only and mixed-language text and English digital PDFs.
 
 The first scanned holdout exposed a wrong net amount on a faded Arabic scan. The follow-up requires manual net amount entry on OCR-derived quotations and verified the review flow in a disposable browser test. The safeguard withheld two previously correct English amounts on a fresh set of six scans. [Scanned net amount safeguard](evidence/scanned-net-amount-safeguard.md) · [Original scanned evaluation](evidence/bilingual-scanned-quotation-evaluation.md)
 
+The accessibility follow-up `1aedf08` passed **295 Windows portal integration tests**. Targeted checks verified English and Arabic keyboard focus after removing a quotation in both case forms. The hosted preview, synthetic OCR benchmarks and local portal tests have separate revision scopes. [Exact checks and results](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/44)
+
 ## Architecture
 
 The browser calls a FastAPI service for intake, comparison, independent review, and reporting. The local Compose reference uses PostgreSQL and a worker for ingestion. Extraction preserves source page, original file hash, and version. Reviewed values and approvals are tied to the source and case revisions. The hosted synthetic preview has a smaller footprint with temporary SQLite storage. The Python demo and Windows desktop application have separate architectures.
@@ -36,7 +38,7 @@ The extraction path tested here makes no model calls. Other experiments, includi
 
 ## Limits and next acceptance step
 
-OCR coverage depends on scan quality and layout. Uncertain fields need a human decision, and source-linked drafts still require review. The latest evaluation uses synthetic labels authored for the project. Independent scoring, an approved real quotation corpus, and pilot observations are pending. [Manual versus assisted pilot plan](evidence/quotation-review-pilot.md)
+OCR coverage depends on scan quality and layout. Uncertain fields need a human decision, and source-linked drafts still require review. The latest evaluation uses synthetic labels authored for the project. Independent scoring, an approved real quotation corpus, and pilot observations are pending. [Manual versus assisted pilot plan](evidence/quotation-review-pilot.md) · [Proposed real-quotation protocol](https://github.com/shah-hussain-bangash/nawa-document-intelligence-portfolio/pull/2)
 
 ## Project evidence
 

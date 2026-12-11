@@ -80,6 +80,10 @@ A fresh Chrome 158 walkthrough on the combined checkout exercised synthetic Engl
 
 The 11 December zoom follow-up in [draft PR #44](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/44#200-quotation-reflow-fix-on-11-december-2026) is now at `47b04258ad91f61545e9e2e45801d98fdf45269f`. It fixes page overflow caused by the procurement table’s hidden Actions heading. The identical local portal tree passed the actual 200% Chromium check in English and Arabic, including keyboard VAT recheck and quotation removal. The earlier recorded demonstration and recovery evidence keep their original revisions. [Latest hosted execution blocker](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/48731561181)
 
+### NVDA speech sample on the combined candidate
+
+On 11 December 2026, NVDA 2026.3.2 sampled the bilingual quotation review on `6ae73cd`. Firefox 153.0 matched all 13 expected English phrases and all 13 Arabic phrases. Chrome 158.0.8127.108 matched 12 of 13 English phrases and all 13 Arabic phrases. Both browsers announced the VAT field guidance, unresolved warning and focus return to Add quotation in both languages. Chrome missed the initial English Upload document announcement. The sample covers one synthetic workflow. Independent assistive-technology acceptance and physical-device testing remain open.
+
 ## Acceptance remaining
 
 Independent engineering review and broader device and assistive-technology user testing are pending. All four frozen synthetic pilot scans passed API and assisted-mode browser preflight on `421b8b8`, including matching original bytes, page rendering and blank amount and VAT fields. The timed pilot still requires a checked answer key and actual reviewer observations. No human timing or error-rate results have been collected. Real-document acceptance requires 30–50 authorised and anonymised quotations, targeting at least ten Arabic-only, with checked page-linked answers and frozen scoring rules. Source review and any hosted deployment are separate decisions.

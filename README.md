@@ -14,7 +14,7 @@ NAWA helps UAE procurement analysts turn Arabic and English supplier quotations 
 
 **Follow the full review.** In the local rehearsal, an analyst corrects a quotation using the pinned original. A separate reviewer records a simulated decision. The resulting report retains the source versions and hashes. The hosted preview has its own release history. If it is slow to open, start with the [recorded walkthrough](evidence/combined-portal-rehearsal.md) and [synthetic report screenshot](images/nawa-synthetic-procurement-report.png).
 
-**Reproduce the full portal.** The release candidate `fbb3ee8` is open for review in [application PR #40](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/40). The bilingual keyboard and quotation-row follow-up `428fb66` is in [draft PR #44](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/44). The application source and its CI logs require repository access. [Local setup, tested commands and revision scope](evidence/release-candidate-20261210.md)
+**Reproduce the full portal.** The combined candidate `6ae73cd` includes the full portal, bilingual review fixes and README follow-up. The local evidence covers concurrent saves, database upgrades, bounded scan throughput, OCR worker recovery and Keycloak sign-in. The application source and CI logs require repository access. [Local setup and revision scope](evidence/release-candidate-20261210.md) · [Sanitized observations](evidence/candidate-observations-20261211.json)
 
 ![NAWA dashboard showing document intake, procurement cases, and the review queue](images/nawa-portal-overview.webp)
 

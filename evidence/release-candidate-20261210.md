@@ -2,13 +2,16 @@
 
 Reviewed 10 December 2026. Procurement analysts need to compare bilingual supplier quotations while retaining the exact source used for each amount and approval. I built the intake, OCR review and evidence workflow so financial values can be corrected against the original page and a separate reviewer can make a simulated decision.
 
+Latest candidate evidence was reviewed on 11 December 2026.
+
 ## Applications and revisions
 
 | Component | Reviewed evidence |
 | --- | --- |
+| Combined portal candidate | `6ae73cd3895bde27fee6ba26aa16eaaa845f228c` combines the portal, accessibility follow-up and README reference. Local verification pinned PostgreSQL 17.11, Alembic schema `7f0600000001` and the web image digest. [Exact candidate](https://github.com/shah-hussain-bangash/nawa-document-intelligence/tree/6ae73cd3895bde27fee6ba26aa16eaaa845f228c) · [Sanitized observations](candidate-observations-20261211.json) |
 | Python demo and Windows desktop | Separate applications already on application main at `66b0024749a7eee081d7630b191a9e72859b55a0`. Their source trees are unchanged by this candidate. |
 | Full portal | React, FastAPI and extractor v8 at `fbb3ee8f4a6c262c36d76796b3d1b2808921ec99`, open for review in [PR #40](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/40). |
-| Bilingual review follow-up | Draft head `428fb66a3cfb2ff868dc3f281b3abaa847b94341` adds quotation-row protection to the keyboard and Arabic review fixes. The earlier NVDA checks retain their `421b8b8` scope. [Draft PR #44](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/44). |
+| Bilingual review follow-up | Draft head `47b04258ad91f61545e9e2e45801d98fdf45269f` matches the combined candidate's portal tree and includes the 200% zoom fix. Historical test attributions below retain their original revisions. [Draft PR #44](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/44). |
 | Hosted synthetic preview | Last verified live at `766c67f40e8bb0a978a91b859dcebd2459176add`, with a separate staged change in [draft PR #41](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/41). |
 | NEXUS integration experiment | [Draft PR #42](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/42) adds a local/test API login mode. It remains separate from the full portal and its browser sign-in. |
 
@@ -28,6 +31,19 @@ The v8 scan candidate withheld two correct English prefills. The fresh six-scan 
 
 ## Reproduction and evidence
 
+### Combined candidate verification on 11 December 2026
+
+| Exact candidate check, 11 December 2026 | Local observation |
+| --- | --- |
+| Concurrent editing | Six overlapping save pairs each produced one success and one conflict. The winning edit alone persisted, with one new revision, pinned evidence and one audit event. |
+| Database upgrade | SQLite and PostgreSQL reached schema `7f0600000001`. The PostgreSQL upgrade of a populated synthetic prior schema retained the document, case, workflow run and approval. The authorized reviewer could download the exact pinned original. |
+| Workload and worker crash | All 36 English and Arabic synthetic uploads became ready in three capped trials. Each 12-scan burst finished in 11.8–12.9 seconds. A separate single-scan crash rehearsal reached ready 303.234 seconds after the kill request with natural lease expiry, the original preserved and the amount still withheld. |
+| Browser and identity | Local Keycloak verified separate analyst and reviewer accounts through the scanned workflow, preservation of both report pins, and tenant and session denials. A separate synthetic reviewer completed TOTP enrollment and challenge. The local HTTPS run verified Secure, HttpOnly and SameSite=Lax cookies, rejected invalid writes and accepted one authorized test case. |
+
+These observations cover two synthetic workload PDFs, one crash sample and disposable identity realms. They do not measure sustained load, reviewer speed, institutional MFA policy or hosted readiness. [Machine-readable observations](candidate-observations-20261211.json)
+
+GitHub's hosted run for `6ae73cd` stopped before job execution. Independent review remains open. [Exact candidate hosted check](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/48732975907)
+
 The [10 December portal CI](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/48505949482) recorded 294 Linux integration passes and one Windows-specific skip, verified SQLite migrations, built the frontend and ran the PostgreSQL Compose rehearsal, mixed-language intake and stale approvals, API/worker restart and the maintenance gate. A clean isolated checkout reproduced English and Arabic upload, source inspection, manual correction, comparison, simulated approval and the printable report. The mixed-language API exercise also checked an unrecoverable page limit, a valid replacement, stale approval rejection and pinned report reopening.
 
 Chrome 158 on Windows verified keyboard navigation, focus recovery and both locales at 320, 360 and 390 pixels. Ten sampled contrast measurements were at least 4.94:1. The net amount and VAT instructions measured 8.52:1 and 8.19:1. A separate Chromium 159 session verified actual 200% zoom for sign-in and the upload dialog. Those browser checks apply to `fbb3ee8`. The follow-up reproduced a keyboard focus loss after closing nested quotation review and a Firefox/NVDA omission of VAT guidance. It restores focus to the extraction button and separates the VAT field description from the live warning. On `421b8b8`, NVDA in Firefox and Chrome announced the field guidance and unresolved warning in both languages. The frontend build, bilingual manual VAT regression, and full synthetic browser workflow passed on that revision. The earlier accessibility commit `ceb42c2` passed 295 native Windows integration tests, with no skips. Hosted checks for the follow-up did not execute. The NVDA sample records announcements and leaves pronunciation and independent user testing open. [Accessibility review and verification](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/44)
@@ -44,7 +60,7 @@ At that same revision, the local Windows suite recorded 295 passes and zero skip
 
 A separate fresh-volume restore at `1aedf083188e2590df229ca27999a7a2eae02a80` preserved two approved reports, four pinned originals and access denials. An incorrect checksum stopped restoration before the target started. At that earlier revision, a guarded fallback to extractor v6 blocked both tested scanned-draft requests with the worker stopped. Returning to v8 let drafting resume while withholding OCR-derived amount and VAT for manual review. [Restore evidence](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/44#exact-head-postgresql-backup-and-restore-on-10-december-2026) · [Rollback evidence](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/44#exact-head-guarded-version-rollback-on-10-december-2026)
 
-GitHub reported that the hosted portal job for `428fb66` did not start because of a payment or spending-limit issue. The earlier successful hosted run still applies to `fbb3ee8`. [Current hosted annotation](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/48554167267)
+GitHub reported that the hosted portal job for `428fb66` did not start because of a payment or spending-limit issue. The earlier successful hosted run still applies to `fbb3ee8`. [Historical hosted annotation](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/48554167267)
 
 ### Current candidate recovery — 11 December 2026
 
@@ -80,7 +96,7 @@ The Linux CI job used Python 3.12.16, Node 22, locked backend and frontend depen
 
 The Windows clean checkout used the same locked frontend dependency tree already installed on the workstation. The lockfiles matched SHA-256 before reuse. The first local package install filled the system drive and the first screenshot attempt ran out of space there. The successful build and evidence run used the temporary drive. The native run kept SQLite and the standalone worker in disposable directories. [Setup and exact revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/fbb3ee8f4a6c262c36d76796b3d1b2808921ec99/portal/RELEASE-CANDIDATE.md)
 
-From an isolated checkout of `428fb66a3cfb2ff868dc3f281b3abaa847b94341`, use these entry points with your disposable portal running on loopback. Install the locked development dependencies and the browser and OCR prerequisites first.
+From an isolated checkout of `6ae73cd3895bde27fee6ba26aa16eaaa845f228c`, use these entry points with your disposable portal running on loopback. Install the locked development dependencies and the browser and OCR prerequisites first. [Pinned setup](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/6ae73cd3895bde27fee6ba26aa16eaaa845f228c/portal/README.md#reproduce-the-portal-from-a-clean-checkout)
 
 ```powershell
 # From portal/apps/web

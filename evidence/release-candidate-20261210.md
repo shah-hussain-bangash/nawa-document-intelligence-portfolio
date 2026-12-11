@@ -94,6 +94,8 @@ On the same candidate, Chromium 159 emulated light and dark forced-color palette
 
 Independent engineering review and broader device and assistive-technology user testing are pending. All four frozen synthetic pilot scans passed API and assisted-mode browser preflight on `421b8b8`, including matching original bytes, page rendering and blank amount and VAT fields. The timed pilot still requires a checked answer key and actual reviewer observations. No human timing or error-rate results have been collected. Real-document acceptance requires 30–50 authorised and anonymised quotations, targeting at least ten Arabic-only, with checked page-linked answers and frozen scoring rules. Source review and any hosted deployment are separate decisions.
 
+A separate scripted preflight on 11 December verified that all four frozen synthetic pilot originals also work on `6ae73cd`. The API and browser matched the original bytes, the browser rendered the pinned pages, and scanned amounts and VAT required human entry. These are setup observations. The pilot protocol and scoring revision stay pinned pending the independent answer-key check and a facilitator decision on the timed-session build.
+
 ## Build provenance and commands
 
 The Linux CI job used Python 3.12.16, Node 22, locked backend and frontend dependencies, and PostgreSQL 17. The Docker build exported these manifests for its disposable stack. They identify CI outputs and were not published as release images.

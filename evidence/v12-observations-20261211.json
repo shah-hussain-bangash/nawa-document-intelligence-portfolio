@@ -1,0 +1,94 @@
+{
+  "kind": "sanitized local verification on synthetic fixtures",
+  "date": "2026-12-11",
+  "revision": "51e42541bd6729f57218652a522807ecb58b38c8",
+  "extractor": "labelled-quotation-v12",
+  "git_review": "https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/45",
+  "tests": {
+    "windows": {
+      "tests": 314,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 314
+    },
+    "linux": {
+      "tests": 314,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 313
+    }
+  },
+  "scanned_delivery_regression": {
+    "baseline_revision": "1b32cae8cb0673753cb38b2f2fbb842489cada41",
+    "source_days": 48,
+    "bundled_ocr_prefill_days": 44,
+    "v12_prefill": null,
+    "blank_review_http": 422,
+    "out_of_range_review_http": 422,
+    "accepted_review_http": 201,
+    "accepted_manual_days": 48
+  },
+  "earlier_model_development_comparison": {
+    "revision": "1b32cae8cb0673753cb38b2f2fbb842489cada41",
+    "synthetic_documents": 8,
+    "bundled_delivery_counts": {
+      "incorrect": 1,
+      "abstention": 3,
+      "correct_blank": 1,
+      "exact": 3
+    },
+    "alternate_delivery_counts": {
+      "incorrect": 1,
+      "abstention": 3,
+      "correct_blank": 1,
+      "exact": 3
+    }
+  },
+  "compose": {
+    "services": {
+      "db": "healthy",
+      "api": "healthy",
+      "worker": "healthy",
+      "web": "healthy"
+    },
+    "postgres": "postgres (PostgreSQL) 17.11",
+    "schema": "7f0600000001",
+    "checks": {
+      "web_routes_and_signed_out_boundary": true,
+      "digital_workflow": true,
+      "scanned_api": true,
+      "mixed_api": true,
+      "scanned_browser": true,
+      "after_restart": true
+    }
+  },
+  "restore": {
+    "approved_reports": 2,
+    "pinned_originals_verified": 4,
+    "cross_tenant_404_per_stack": 8,
+    "signed_out_401_per_stack": 8,
+    "withdrawn_original_denied": true,
+    "checksum_mismatch_blocked_restore": true,
+    "capture_seconds_after_quiescence": 1.025,
+    "restore_through_report_verification_seconds": 50.726
+  },
+  "guarded_fallback": {
+    "fallback_revision": "e3225cbd0d2973696a6661e40cbf1ee79683bb63",
+    "approved_reports": 2,
+    "pinned_originals": 4,
+    "blocked_scanned_drafts_per_gate_phase": 2,
+    "worker_stopped_during_fallback": true,
+    "worker_ready_after_return": true,
+    "resumed_drafts_with_all_four_values_withheld": 2,
+    "fallback_through_evidence_seconds": 62.203,
+    "return_through_drafting_and_evidence_seconds": 78.192
+  },
+  "hosted_workflow": {
+    "state": "blocked before job steps",
+    "reason": "account billing or spending-limit annotation",
+    "portal_run": "https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/48781544973"
+  },
+  "participant_observations": 0
+}

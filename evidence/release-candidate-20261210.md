@@ -86,6 +86,8 @@ On 11 December 2026, NVDA 2026.3.2 sampled the bilingual quotation review on `6a
 
 In two additional Chrome sessions on the same candidate, all six English and Arabic keyboard trials per session reached the Upload document button, opened the dialog, and returned focus after Escape. NVDA matched 4 of 30 expected phrases in the first session and all 30 in the second, which also confirmed the portal was the Windows foreground window at each sampled checkpoint. The difference between sessions remains unexplained. The follow-up did not isolate a portal defect.
 
+The same candidate also passed the quotation review reflow check at actual 400% Chromium 159 tab zoom. In a 320 by 240 CSS-pixel viewport, sign-in, upload and review fit without page-level horizontal scrolling in the sampled flow. The English and Arabic VAT recheck remained keyboard accessible, and removing the reviewed row preserved the other row and returned focus to Add quotation. Viewport-only captures confirmed the action was visible. The check covers those screens and paths in Chromium.
+
 ## Acceptance remaining
 
 Independent engineering review and broader device and assistive-technology user testing are pending. All four frozen synthetic pilot scans passed API and assisted-mode browser preflight on `421b8b8`, including matching original bytes, page rendering and blank amount and VAT fields. The timed pilot still requires a checked answer key and actual reviewer observations. No human timing or error-rate results have been collected. Real-document acceptance requires 30–50 authorised and anonymised quotations, targeting at least ten Arabic-only, with checked page-linked answers and frozen scoring rules. Source review and any hosted deployment are separate decisions.

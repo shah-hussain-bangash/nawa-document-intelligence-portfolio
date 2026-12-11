@@ -7,7 +7,7 @@
 - Use 30–50 distinct, anonymised real supplier quotations approved for this evaluation. Count each underlying quotation once. Include Arabic-only, English-only and mixed-language documents. Aim for at least ten Arabic-only examples and report the actual count by language and layout.
 - Assign a language cohort by the labels used for the evaluated fields. Keep layout and scan-quality tags. Report how many files were scanned, digital or combined. Remove duplicate revisions and keep evaluation documents out of prompts and regression fixtures before freezing the candidate.
 - Use an approved private environment. Redact identifiers and confidential terms while preserving the layout and legibility of authorised scoring fields. If an amount or other field must be redacted, mark it unscorable. Record exclusions with reasons and keep source files, labels and excerpts private. The public preview is reserved for synthetic samples.
-- Freeze the eligible inventory and NAWA revision before running. Have a reviewer familiar with the document language record each field, source page and field state before viewing NAWA outputs. Independently verify Arabic-only labels and adjudicate disagreements before scoring.
+- Freeze the eligible inventory and application revisions before running. Have a reviewer familiar with the document language record all six field states and supporting pages before viewing NAWA outputs. Have a separate qualified checker verify the reference answers, including all Arabic-only entries. Adjudicate disagreements and freeze the checked key before evaluation.
 
 ## Run and score
 
@@ -22,6 +22,16 @@ Use the same six-field schema and source-verification rules as the [bilingual qu
 | Cost | Mean attributable provider cost per quotation with known costs, including billed retries. Report coverage, currency and meters. Report local compute as unmeasured if no allocation was recorded. |
 
 Normalise Arabic-Indic digits, separators, dates and whitespace using fixed rules. Compare decimal values and currencies exactly under those rules. Record failures by field, language and layout. Use categories such as misread digits, wrong label or value, missing field, unsupported value, invalid evidence page and processing error. Keep review decisions and any override separate from the first-pass score.
+
+## Compare revisions on the same quotations
+
+Use one frozen manifest, one checked answer key and byte-identical PDF originals for both application revisions. The intake check records the CSV and PDF hashes. The scorer verifies the files again before reporting and rejects a changed or missing PDF. Keep the manifest, answers and raw run sheets in the private evaluation workspace. A hash match establishes file identity. The facilitator verifies permission, redaction and reference accuracy separately.
+
+Record separate attempt and field sheets for the baseline and candidate. Freeze the full Git SHAs, OCR language data and limits, model or prompt version where applicable, resource settings and measurement window before the run. Keep diagnostic and tuning documents outside the held-out corpus. Use the same time and cost definitions for both revisions.
+
+Report how many quotations were attempted by both revisions, by either revision alone, or by neither. For the shared attempts, count exact fields, incorrect fields, abstentions, failures and source-evidence correctness by language, layout and document type. Keep failures in the scorable field denominator. For latency, report matched changes only where both attempts completed and had timings. Compare provider cost only where both attempts had measured costs in the same currency. Label comparisons of partial runs and report the shared sample size.
+
+**Method verification on 11 December 2026.** The local evaluator was exercised with 30 byte-distinct variants of a synthetic PDF and scripted attempt records. It rejected changed and missing originals, distinguished partial from complete pairing, checked matched timing and cost calculations, and excluded individual document codes and answers from the aggregate. This verifies the scoring procedure. Real-document results remain pending.
 
 ## Results to publish after approval
 

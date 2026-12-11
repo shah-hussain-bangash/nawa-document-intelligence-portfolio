@@ -46,6 +46,10 @@ A separate fresh-volume restore at `1aedf083188e2590df229ca27999a7a2eae02a80` pr
 
 GitHub reported that the hosted portal job for `428fb66` did not start because of a payment or spending-limit issue. The earlier successful hosted run still applies to `fbb3ee8`. [Current hosted annotation](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/48554167267)
 
+### Current candidate recovery — 11 December 2026
+
+A disposable PostgreSQL 17.11 restore on `428fb66a3cfb2ff868dc3f281b3abaa847b94341` preserved two approved synthetic reports, four pinned original-file hashes and the sampled access denials. The checksum check stopped an invalid restore before target startup. The same revision passed a separate guarded fallback to `e3225cb` and returned to v8 with both scanned net amounts and VAT values still held for manual review. Alembic schema `7f0600000001` was retained in both local exercises. In single runs, restore through evidence verification took 49.814 seconds, fallback through verification took 60.703 seconds, and return through drafting and report verification took 77.834 seconds. [Fresh-volume restore](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/44#current-draft-backup-and-restore-on-11-december-2026) · [Guarded rollback](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/44#current-draft-guarded-rollback-on-11-december-2026)
+
 ### Hosted preview entry check on 10 December 2026
 
 In a fresh Chrome 158 session, the [public synthetic preview](https://nawa-document-intelligence-demo.onrender.com/) showed sign-in at the homepage and on a direct visit to Documents. The advertised synthetic analyst session opened Documents in English and Arabic. Signing out returned to sign-in and protected session and workspace requests returned HTTP 401. Both public quotation samples returned valid PDFs. The language switch kept its English accessible name in Arabic mode, although the Documents interface switched to Arabic and right-to-left layout.

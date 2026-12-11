@@ -94,6 +94,10 @@ On the same candidate, Chromium 159 emulated light and dark forced-color palette
 
 A separate frozen set of six synthetic digital quotations tested gross-only totals, negative amounts, conflicting currencies and ambiguous tax and date formatting. On `6ae73cd`, 28 of 36 fields were exact, eight were expected abstentions, and no incorrect outputs were observed. All 28 emitted values matched their annotated source page and excerpt. The exact counts were 11 for English, 10 for Arabic and 7 for mixed language, with two documents per group. The set used searchable PDFs and UTF-8 text with project-authored references. It measures digital extraction and abstention behavior under the sampled conditions.
 
+### Fresh image-only scan evaluation on 11 December 2026
+
+On `6ae73cd`, three frozen synthetic scans returned nine exact fields with nine correct citations, zero incorrect outputs and nine blanks across 18 fields. The skewed English, faded Arabic and boxed bilingual scans returned four, two and three exact fields respectively. Six blanks were the required amount and VAT confirmations. The other three were delivery and validity on the faded Arabic scan and validity on the bilingual scan. A fourth scan with a blank page returned HTTP 409 for draft creation. The portal ran with a separate OCR worker and verified each original download against its frozen bytes. The set covers one project-authored scan per language and layout.
+
 ## Acceptance remaining
 
 Independent engineering review and broader device and assistive-technology user testing are pending. All four frozen synthetic pilot scans passed API and assisted-mode browser preflight on `421b8b8`, including matching original bytes, page rendering and blank amount and VAT fields. The timed pilot still requires a checked answer key and actual reviewer observations. No human timing or error-rate results have been collected. Real-document acceptance requires 30–50 authorised and anonymised quotations, targeting at least ten Arabic-only, with checked page-linked answers and frozen scoring rules. Source review and any hosted deployment are separate decisions.

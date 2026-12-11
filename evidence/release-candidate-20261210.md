@@ -56,6 +56,12 @@ In a fresh Chrome 158 session, the [public synthetic preview](https://nawa-docum
 
 This check exercised sign-in, Documents navigation and sign-out with the public synthetic preview. No shared document or case was changed. The currently deployed source revision was not independently identified. The local portal and earlier dated hosted evidence retain their own scopes.
 
+### Combined checkout demonstration on 11 December 2026
+
+Local integration commit `31cec7412ec44168528ed99a2681540537f5a45e` combines the portal review in #40, the accessibility and quotation-row changes in #44, and the README follow-up in #43. Its portal tree is identical to the one verified at `428fb66`. The Python demo and Windows desktop directories still match application `main`.
+
+A fresh Chrome 158 walkthrough on the combined checkout exercised synthetic English and Arabic scanned intake, original-page and SHA-256 verification, manual entry of amount and VAT, financial comparison, approval by a separate demo role, and the pinned printable report. Four screenshots and three short role-specific clips were captured locally. Six browser viewport checks at 320, 360 and 390 pixels across both languages passed without document overflow. Ten sampled contrast readings ranged from 4.94:1 to 15.05:1. The result covers selected browser states. Supervised NVDA speech verification and physical-device checks remain open. [Application review handoff](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/40#independent-review-handoff)
+
 ## Acceptance remaining
 
 Independent engineering review and broader device and assistive-technology user testing are pending. All four frozen synthetic pilot scans passed API and assisted-mode browser preflight on `421b8b8`, including matching original bytes, page rendering and blank amount and VAT fields. The timed pilot still requires a checked answer key and actual reviewer observations. No human timing or error-rate results have been collected. Real-document acceptance requires 30–50 authorised and anonymised quotations, targeting at least ten Arabic-only, with checked page-linked answers and frozen scoring rules. Source review and any hosted deployment are separate decisions.

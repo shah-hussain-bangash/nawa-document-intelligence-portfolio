@@ -88,6 +88,8 @@ In two additional Chrome sessions on the same candidate, all six English and Ara
 
 The same candidate also passed the quotation review reflow check at actual 400% Chromium 159 tab zoom. In a 320 by 240 CSS-pixel viewport, sign-in, upload and review fit without page-level horizontal scrolling in the sampled flow. The English and Arabic VAT recheck remained keyboard accessible, and removing the reviewed row preserved the other row and returned focus to Add quotation. Viewport-only captures confirmed the action was visible. The check covers those screens and paths in Chromium.
 
+On the same candidate, Chromium 159 emulated light and dark forced-color palettes in English and Arabic. All four scenarios preserved a visible three-pixel focus outline on the VAT recheck button, VAT field and Add quotation control. The warning stayed visible in both languages, and removing one quotation preserved the other row. This check used browser emulation and synthetic data.
+
 ## Acceptance remaining
 
 Independent engineering review and broader device and assistive-technology user testing are pending. All four frozen synthetic pilot scans passed API and assisted-mode browser preflight on `421b8b8`, including matching original bytes, page rendering and blank amount and VAT fields. The timed pilot still requires a checked answer key and actual reviewer observations. No human timing or error-rate results have been collected. Real-document acceptance requires 30–50 authorised and anonymised quotations, targeting at least ten Arabic-only, with checked page-linked answers and frozen scoring rules. Source review and any hosted deployment are separate decisions.

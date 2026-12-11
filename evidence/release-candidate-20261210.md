@@ -90,6 +90,10 @@ The same candidate also passed the quotation review reflow check at actual 400% 
 
 On the same candidate, Chromium 159 emulated light and dark forced-color palettes in English and Arabic. All four scenarios preserved a visible three-pixel focus outline on the VAT recheck button, VAT field and Add quotation control. The warning stayed visible in both languages, and removing one quotation preserved the other row. This check used browser emulation and synthetic data.
 
+### Digital financial boundary evaluation on 11 December 2026
+
+A separate frozen set of six synthetic digital quotations tested gross-only totals, negative amounts, conflicting currencies and ambiguous tax and date formatting. On `6ae73cd`, 28 of 36 fields were exact, eight were expected abstentions, and no incorrect outputs were observed. All 28 emitted values matched their annotated source page and excerpt. The exact counts were 11 for English, 10 for Arabic and 7 for mixed language, with two documents per group. The set used searchable PDFs and UTF-8 text with project-authored references. It measures digital extraction and abstention behavior under the sampled conditions.
+
 ## Acceptance remaining
 
 Independent engineering review and broader device and assistive-technology user testing are pending. All four frozen synthetic pilot scans passed API and assisted-mode browser preflight on `421b8b8`, including matching original bytes, page rendering and blank amount and VAT fields. The timed pilot still requires a checked answer key and actual reviewer observations. No human timing or error-rate results have been collected. Real-document acceptance requires 30–50 authorised and anonymised quotations, targeting at least ten Arabic-only, with checked page-linked answers and frozen scoring rules. Source review and any hosted deployment are separate decisions.

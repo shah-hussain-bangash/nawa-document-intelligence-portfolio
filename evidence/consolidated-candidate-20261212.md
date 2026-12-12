@@ -33,6 +33,14 @@ On 12 December 2026, Edge `158.0.4370.61` printed the synthetic English and Arab
 
 The structure check verified six localized headings in order, six scoped column headers, 20 ordered rows, document language and structure-based tab order in each PDF. Screen-reader navigation in Edge’s PDF viewer remains unverified. [Revision-pinned report renderer](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ed9a08e2adee6ab152a52f3077b87990c9a550c9/portal/backend/src/uae_ai/domain/reports.py)
 
+## Narrow report follow-up and integrated regression
+
+The browser report now keeps amounts and currency codes together and lets keyboard users scroll the labelled quotation table. The follow-up corrects column labels that could split mid-word at high zoom. Chromium verified actual 200% and 400% zoom in English and Arabic at local fix revision `7dd3e6f3b86e9d5f02151d4f5f01e7ae458dc44b`. At 400%, the keyboard reached the final column in both languages with a visible outline in Chromium’s forced-colors mode. Chrome and Edge passed the narrow-width and PDF structure checks. The 12 printed page images matched the earlier verified output pixel for pixel.
+
+[English synthetic report at 400% zoom](report-reflow/en-400-forced-colors.png) · [Arabic synthetic report at 400% zoom](report-reflow/ar-400-forced-colors.png)
+
+The same runtime change was verified in the consolidated local candidate `2de4be723f70baea62c5d33238f14e23fc0a3ed3`. A clean Compose build completed digital, scanned and mixed workflows and both language journeys through approval and reporting. The pinned originals and approved report still verified after restarting the API and worker. Windows recorded 315 passes. Offline Linux recorded 314 passes and one Windows-only test skipped and covered on Windows. Both fresh SQLite migrations reached `7f0600000001` with no drift. Screen-reader speech on the follow-up and hosted CI remain pending. The application follow-up remains local.
+
 ## Reproduce the browser journey
 
 With source access, use the [clean-checkout setup at the tested revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ed9a08e2adee6ab152a52f3077b87990c9a550c9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.

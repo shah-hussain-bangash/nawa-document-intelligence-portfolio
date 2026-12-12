@@ -27,6 +27,12 @@ Both rehearsals used source `ed9a08e2adee6ab152a52f3077b87990c9a550c9`, pinned l
 
 The bursts measured bounded local intake. The crash timing is one local observation at the start of OCR. Sustained throughput, recovery at other crash points, and production service targets remain unverified.
 
+## Microsoft Edge bilingual PDF verification
+
+On 12 December 2026, Edge `158.0.4370.61` printed the synthetic English and Arabic evidence reports from source `ed9a08e2adee6ab152a52f3077b87990c9a550c9`. Each report spanned three A4 pages. All six pages were inspected, with visible margins of at least 13.83 mm. Table headings repeated on continuation pages, all 20 financial totals stayed intact, and each report retained all 20 source IDs and SHA-256 hashes.
+
+The structure check verified six localized headings in order, six scoped column headers, 20 ordered rows, document language and structure-based tab order in each PDF. Screen-reader navigation in Edge’s PDF viewer remains unverified. [Revision-pinned report renderer](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ed9a08e2adee6ab152a52f3077b87990c9a550c9/portal/backend/src/uae_ai/domain/reports.py)
+
 ## Reproduce the browser journey
 
 With source access, use the [clean-checkout setup at the tested revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ed9a08e2adee6ab152a52f3077b87990c9a550c9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.

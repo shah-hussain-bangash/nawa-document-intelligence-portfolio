@@ -6,7 +6,7 @@ NAWA helps UAE procurement analysts turn Arabic and English supplier quotations 
 
 [Open the synthetic demo](https://nawa-document-intelligence-demo.onrender.com/) · [Bilingual evaluation](evidence/bilingual-quotation-evaluation.md) · [Architecture and design](https://github.com/shah-hussain-bangash/ai-system-design/blob/main/projects/nawa-document-intelligence/README.md)
 
-[v12 case study and verification](evidence/scanned-quotation-review-v12.md) · [Earlier release evidence](evidence/release-candidate-20261210.md)
+[Consolidated candidate and verification](evidence/consolidated-candidate-20261212.md) · [Earlier v12 case study](evidence/scanned-quotation-review-v12.md) · [Earlier release evidence](evidence/release-candidate-20261210.md)
 
 ## See the workflow
 
@@ -14,13 +14,17 @@ NAWA helps UAE procurement analysts turn Arabic and English supplier quotations 
 
 **Follow the full review.** In the local rehearsal, an analyst corrects a quotation using the pinned original. A separate reviewer records a simulated decision. The resulting report retains the source versions and hashes. The hosted preview has its own release history. If it is slow to open, start with the [recorded walkthrough](evidence/combined-portal-rehearsal.md) and [synthetic report screenshot](images/nawa-synthetic-procurement-report.png).
 
-**Reproduce the full portal.** The combined candidate `6ae73cd` includes the full portal, bilingual review fixes and README follow-up. The local evidence covers concurrent saves, database upgrades, bounded scan throughput, OCR worker recovery and Keycloak sign-in. The application source and CI logs require repository access. [Local setup and revision scope](evidence/release-candidate-20261210.md) · [Sanitized observations](evidence/candidate-observations-20261211.json)
+**Reproduce the full portal.** The consolidated portal was tested locally at `ed9a08e2`. The rehearsal covered digital, scanned and mixed-language quotations, separate review, pinned report evidence, identity checks and local recovery. The public preview has a separate release history. [Exact revision, results and reproduction](evidence/consolidated-candidate-20261212.md)
 
 ![NAWA dashboard showing document intake, procurement cases, and the review queue](images/nawa-portal-overview.webp)
 
 Historical local v0.6.6 dashboard capture, 26 November 2026.
 
 ## Measured results
+
+On the consolidated candidate, six frozen digital quotations produced **28 exact values with correct page citations**, eight expected blanks and zero incorrect outputs. On a separate eight-scan set, all four guarded values required original-page review. The earlier extractor prefilled four correct delivery durations that the candidate now withholds. [Consolidated benchmark details](evidence/consolidated-candidate-20261212.md#synthetic-quotation-evaluation)
+
+### Historical results
 
 On a frozen ten-file synthetic holdout, the local portal candidate improved from **33 to 43 exact field values**. Incorrect outputs fell from **one to zero**. All **43 returned candidate values** matched their annotated source page and excerpt. The candidate abstained on all 11 expected unresolved fields, and both revisions rejected the malformed PDF.
 

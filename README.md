@@ -6,13 +6,15 @@ NAWA helps UAE procurement analysts turn Arabic and English supplier quotations 
 
 [Open the synthetic demo](https://nawa-document-intelligence-demo.onrender.com/) · [Bilingual evaluation](evidence/bilingual-quotation-evaluation.md) · [Architecture and design](https://github.com/shah-hussain-bangash/ai-system-design/blob/main/projects/nawa-document-intelligence/README.md)
 
+[Consolidated candidate and verification](evidence/consolidated-candidate-20261212.md) · [Earlier v12 case study](evidence/scanned-quotation-review-v12.md) · [Earlier release evidence](evidence/release-candidate-20261210.md)
+
 ## See the workflow
 
-1. Open the demo sign-in page. In Documents, use the bundled [English sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-en.pdf) or [Arabic sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-ar.pdf). Review the draft amount, currency and tax against the original page.
-2. Leave unsupported values unresolved and correct fields only when the source supports the change. Compare the quotations and inspect the pinned source versions.
-3. Use a separate reviewer role in an authorized local rehearsal to record a simulated decision. Inspect the resulting evidence report for versions, hashes, and review history.
+**Try the public synthetic preview.** Open the sign-in page and use the bundled [English sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-en.pdf) or [Arabic sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-ar.pdf). In Documents, compare the draft values with the original page. Use synthetic data only. The preview uses temporary storage.
 
-The shared demo uses synthetic data and temporary storage. The new extraction candidate is available in the local evaluation and is pending integration. If you cannot open a session in the hosted preview, use the [recorded walkthrough and reproduction](evidence/combined-portal-rehearsal.md) and the [synthetic report screenshot](images/nawa-synthetic-procurement-report.png). Use synthetic sample files in the public preview.
+**Follow the full review.** In the local rehearsal, an analyst corrects a quotation using the pinned original. A separate reviewer records a simulated decision. The resulting report retains the source versions and hashes. The hosted preview has its own release history. If it is slow to open, start with the [recorded walkthrough](evidence/combined-portal-rehearsal.md) and [synthetic report screenshot](images/nawa-synthetic-procurement-report.png).
+
+**Reproduce the full portal.** The consolidated portal was tested locally at `ed9a08e2`. The rehearsal covered digital, scanned and mixed-language quotations, separate review, pinned report evidence, identity checks and local recovery. The public preview has a separate release history. [Exact revision, results and reproduction](evidence/consolidated-candidate-20261212.md)
 
 ![NAWA dashboard showing document intake, procurement cases, and the review queue](images/nawa-portal-overview.webp)
 
@@ -20,11 +22,17 @@ Historical local v0.6.6 dashboard capture, 26 November 2026.
 
 ## Measured results
 
+On the consolidated candidate, six frozen digital quotations produced **28 exact values with correct page citations**, eight expected blanks and zero incorrect outputs. On a separate eight-scan set, all four guarded values required original-page review. The earlier extractor prefilled four correct delivery durations that the candidate now withholds. [Consolidated benchmark details](evidence/consolidated-candidate-20261212.md#synthetic-quotation-evaluation)
+
+### Historical results
+
 On a frozen ten-file synthetic holdout, the local portal candidate improved from **33 to 43 exact field values**. Incorrect outputs fell from **one to zero**. All **43 returned candidate values** matched their annotated source page and excerpt. The candidate abstained on all 11 expected unresolved fields, and both revisions rejected the malformed PDF.
 
 The holdout covers Arabic-only and mixed-language text and English digital PDFs. It measures a deterministic extraction correction for bidirectional formatting marks. [Exact revisions, breakdowns and timing](evidence/bilingual-quotation-evaluation.md)
 
 The first scanned holdout exposed a wrong net amount on a faded Arabic scan. The follow-up requires manual net amount entry on OCR-derived quotations and verified the review flow in a disposable browser test. The safeguard withheld two previously correct English amounts on a fresh set of six scans. [Scanned net amount safeguard](evidence/scanned-net-amount-safeguard.md) · [Original scanned evaluation](evidence/bilingual-scanned-quotation-evaluation.md)
+
+The accessibility follow-up `1aedf08` passed **295 Windows portal integration tests**. Targeted checks verified English and Arabic keyboard focus after removing a quotation in both case forms. The hosted preview, synthetic OCR benchmarks and local portal tests have separate revision scopes. [Exact checks and results](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/44)
 
 ## Architecture
 
@@ -34,7 +42,7 @@ The extraction path tested here makes no model calls. Other experiments, includi
 
 ## Limits and next acceptance step
 
-OCR coverage depends on scan quality and layout. Uncertain fields need a human decision, and source-linked drafts still require review. The latest evaluation uses synthetic labels authored for the project. Independent scoring, an approved real quotation corpus, and pilot observations are pending. [Manual versus assisted pilot plan](evidence/quotation-review-pilot.md)
+OCR coverage depends on scan quality and layout. Uncertain fields need a human decision, and source-linked drafts still require review. The latest evaluation uses synthetic labels authored for the project. Independent scoring, an approved real quotation corpus, and pilot observations are pending. [Manual versus assisted pilot plan](evidence/quotation-review-pilot.md) · [Proposed real-quotation protocol](https://github.com/shah-hussain-bangash/nawa-document-intelligence-portfolio/pull/2)
 
 ## Project evidence
 

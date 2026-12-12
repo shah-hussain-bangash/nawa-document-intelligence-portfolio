@@ -1,0 +1,142 @@
+{
+  "evidence_kind": "sanitized local observations from synthetic fixtures",
+  "review_date": "2026-12-11",
+  "revision": "6ae73cd3895bde27fee6ba26aa16eaaa845f228c",
+  "schema": "7f0600000001",
+  "environment": {
+    "postgres": "17.11",
+    "chrome": "158.0.8127.108",
+    "keycloak": "26.4.7",
+    "docker_engine": "29.8.2",
+    "web_image": "sha256:d83f878137337508810e654b38e35161fb68acf7954863a59a0d693c8037cadb"
+  },
+  "concurrent_edit": {
+    "overlapping_save_pairs": 6,
+    "success_and_conflict_http_statuses": [
+      200,
+      409
+    ],
+    "single_saved_revision_and_audit_event": true
+  },
+  "legacy_upgrade": {
+    "starting_schema": "9abe5d076321",
+    "migrated_to": "7f0600000001",
+    "sqlite_integrity": "ok",
+    "unchanged_record_types": [
+      "document",
+      "case",
+      "workflow_run",
+      "approval"
+    ],
+    "authorized_original_matches": true
+  },
+  "natural_lease_crash": {
+    "synthetic_scans": 1,
+    "kill_to_ready_seconds": 303.234,
+    "attempts": 2,
+    "recovered_original_matches": true,
+    "scanned_amount_withheld": true
+  },
+  "workload": {
+    "scans_per_trial": 12,
+    "concurrent_uploads": 4,
+    "distinct_fixtures": 2,
+    "limits": {
+      "api": {
+        "cpus": 1,
+        "memory_mib": 512
+      },
+      "worker": {
+        "cpus": 1,
+        "memory_mib": 512
+      },
+      "db": {
+        "cpus": 0.75,
+        "memory_mib": 384
+      },
+      "web": {
+        "cpus": 0.25,
+        "memory_mib": 128
+      }
+    },
+    "trials": [
+      {
+        "trial": 1,
+        "ready": 12,
+        "seconds": 12.891,
+        "documents_per_second": 0.931,
+        "ready_ms": {
+          "p50": 6032,
+          "p95": 12875
+        },
+        "max_sampled_queue_age_seconds": 9,
+        "max_sampled_queued": 9,
+        "queue_samples": 4,
+        "resource_samples": 4
+      },
+      {
+        "trial": 2,
+        "ready": 12,
+        "seconds": 11.812,
+        "documents_per_second": 1.016,
+        "ready_ms": {
+          "p50": 5094,
+          "p95": 11812
+        },
+        "max_sampled_queue_age_seconds": 6,
+        "max_sampled_queued": 9,
+        "queue_samples": 4,
+        "resource_samples": 4
+      },
+      {
+        "trial": 3,
+        "ready": 12,
+        "seconds": 11.781,
+        "documents_per_second": 1.019,
+        "ready_ms": {
+          "p50": 5047,
+          "p95": 11781
+        },
+        "max_sampled_queue_age_seconds": 5,
+        "max_sampled_queued": 9,
+        "queue_samples": 4,
+        "resource_samples": 4
+      }
+    ]
+  },
+  "identity": {
+    "browser_workflow_verified": true,
+    "separate_approval_and_report_pins_verified": true,
+    "cross_tenant_http": {
+      "case": 404,
+      "document": 404,
+      "original": 404,
+      "report": 404
+    },
+    "revoked_session_http": {
+      "session": 401,
+      "original": 401,
+      "report": 401
+    },
+    "inactive_membership_callback_http": 403,
+    "reviewer_totp": {
+      "password_only_http": 401,
+      "invalid_code_http": 401,
+      "valid_code_http": 200,
+      "sign_out_http": 401
+    }
+  },
+  "production_settings": {
+    "scope": "loopback HTTPS with disposable SQLite",
+    "cookie_flags": [
+      "Secure",
+      "HttpOnly",
+      "SameSite=Lax"
+    ],
+    "demo_http": 403,
+    "missing_csrf_http": 403,
+    "foreign_origin_http": 403,
+    "denied_requests_created_no_case": true,
+    "valid_write_http": 201
+  }
+}

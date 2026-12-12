@@ -1,0 +1,59 @@
+# NAWA consolidated portal evidence
+
+Observed locally on 12 December 2026 using synthetic documents and disposable services. Tested source `ed9a08e2adee6ab152a52f3077b87990c9a550c9`, portal 0.6.6, extractor `labelled-quotation-v12`, and Alembic schema `7f0600000001`. The private review branch at `3a76fed8944d119db93999bea544ce10bac2793c` adds five documentation changes. The Python demo, Windows desktop application and hosted synthetic preview have separate revision histories. [Revision-pinned application evidence, repository access required](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/3a76fed8944d119db93999bea544ce10bac2793c/docs/07-case-study/NAWA_PORTAL_CURRENT_CANDIDATE.md)
+
+## Synthetic quotation evaluation
+
+| Frozen set | Observations |
+| --- | --- |
+| Six digital quotations, two English, two Arabic and two mixed | 28 exact prefills with correct page citations, eight expected blanks, zero incorrect values. English returned 11 and withheld one. Arabic returned 10 and withheld two. Mixed returned seven and withheld five. |
+| Eight scanned quotations | All eight reached OCR ready. Net amount, VAT, validity date and delivery duration required original-page review on every draft. Six cases with supported date and delivery values accepted verified entries. The two ambiguous or unsupported cases were rejected. |
+
+The same eight scans were compared with historical v10 source `811cd549e5dbd834395845bb787ea563ee99877b`. V10 correctly prefilled four delivery durations, while v12 withheld all eight, including six answerable durations and two unsupported values. Neither revision emitted an incorrect delivery prefill in this set. The candidate gives up automatic coverage for scanned financial and metadata fields. Reviewer effort and time savings require human observations.
+
+## Local engineering verification
+
+- Windows portal regression recorded 315 passes. Linux recorded 314 passes and one Windows-only skip. Fresh SQLite migrations reached the expected head on both.
+- A clean Compose stack using PostgreSQL 17.11 completed digital, scanned and mixed-language workflows. English and Arabic browser rehearsals exercised keyboard report access, PDF and JSON exports, and pinned original hashes after a source replacement. An earlier accessibility check found limited NVDA table navigation in Chrome’s saved-PDF viewer. The HTML report supported the sampled table navigation.
+- Disposable Keycloak verified separate roles, cross-tenant access denial and membership revocation. PostgreSQL and file restoration preserved two approved reports and four pinned originals with their access restrictions. Verification completed in 54.282 seconds in one local run. Guarded fallback blocked scanned drafting until the candidate returned.
+- Hosted GitHub Actions jobs stopped before executing any steps. The evidence covers local engineering verification. Deployment, institutional identity, approved real quotation acceptance and timed reviewer sessions remain pending.
+
+## Bounded workload and worker crash recovery
+
+Both rehearsals used source `ed9a08e2adee6ab152a52f3077b87990c9a550c9`, pinned local images, PostgreSQL 17.11 and disposable synthetic data.
+
+- **Concurrent intake.** All 36 uploads reached ready across three fresh trials. Each trial used four upload clients and repeated one English and one Arabic scan six times each. The 12-document bursts took 12.342–12.895 seconds. Per-trial upload p95 was 2.075–2.094 seconds. The oldest sampled queued job was nine seconds. Three additional uploads remained queued with the worker stopped and reached ready 3.002–3.087 seconds after its start was requested. API and worker were each capped at one CPU and 512 MiB. [Revision-pinned workload exercise](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ed9a08e2adee6ab152a52f3077b87990c9a550c9/portal/scripts/rehearse_quotation_workload.py)
+- **In-flight OCR crash.** A disposable worker was stopped after rasterizing one synthetic English page and before text recognition. The replacement respected the active lease. The scan reached ready on its second attempt **299.784 seconds** after the kill request, including the **297.644 seconds** of lease time remaining. The downloaded original matched the uploaded bytes, and net amount, VAT, validity date and delivery duration remained subject to manual review. [Revision-pinned worker lease logic](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ed9a08e2adee6ab152a52f3077b87990c9a550c9/portal/backend/src/uae_ai/worker.py)
+
+The bursts measured bounded local intake. The crash timing is one local observation at the start of OCR. Sustained throughput, recovery at other crash points, and production service targets remain unverified.
+
+## Microsoft Edge bilingual PDF verification
+
+On 12 December 2026, Edge `158.0.4370.61` printed the synthetic English and Arabic evidence reports from source `ed9a08e2adee6ab152a52f3077b87990c9a550c9`. Each report spanned three A4 pages. All six pages were inspected, with visible margins of at least 13.83 mm. Table headings repeated on continuation pages, all 20 financial totals stayed intact, and each report retained all 20 source IDs and SHA-256 hashes.
+
+The structure check verified six localized headings in order, six scoped column headers, 20 ordered rows, document language and structure-based tab order in each PDF. Screen-reader navigation in Edge’s PDF viewer remains unverified. [Revision-pinned report renderer](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ed9a08e2adee6ab152a52f3077b87990c9a550c9/portal/backend/src/uae_ai/domain/reports.py)
+
+## Narrow report follow-up and integrated regression
+
+The browser report now keeps amounts and currency codes together and lets keyboard users scroll the labelled quotation table. The follow-up corrects column labels that could split mid-word at high zoom. Chromium verified actual 200% and 400% zoom in English and Arabic at local fix revision `7dd3e6f3b86e9d5f02151d4f5f01e7ae458dc44b`. At 400%, the keyboard reached the final column in both languages with a visible outline in Chromium’s forced-colors mode. Chrome and Edge passed the narrow-width and PDF structure checks. The 12 printed page images matched the earlier verified output pixel for pixel.
+
+[English synthetic report at 400% zoom](report-reflow/en-400-forced-colors.png) · [Arabic synthetic report at 400% zoom](report-reflow/ar-400-forced-colors.png)
+
+The same runtime change was verified in the consolidated local candidate `2de4be723f70baea62c5d33238f14e23fc0a3ed3`. A clean Compose build completed digital, scanned and mixed workflows and both language journeys through approval and reporting. The pinned originals and approved report still verified after restarting the API and worker. Windows recorded 315 passes. Offline Linux recorded 314 passes and one Windows-only test skipped and covered on Windows. Both fresh SQLite migrations reached `7f0600000001` with no drift. Screen-reader speech on the follow-up and hosted CI remain pending. The application follow-up remains local.
+
+## Restore and guarded rollback on the report follow-up
+
+The locally integrated report revision `2de4be723f70baea62c5d33238f14e23fc0a3ed3` preserved two approved synthetic reports and four pinned originals during a matched PostgreSQL and file restore. The English and Arabic print routes kept their source hashes and access restrictions. A mismatched backup checksum blocked startup. Restore through verification took **57.501 seconds**.
+
+A separate same-schema drill fell back to `e3225cbd0d2973696a6661e40cbf1ee79683bb63` with the worker stopped and the API behind the read-only proxy. Both scanned draft probes returned HTTP 503. Fallback through verification took **61.305 seconds**. Return through core verification took **78.669 seconds**, after which both scanned drafts again withheld net amount, VAT, validity date and delivery duration. Bilingual report checks before and after the rollback preserved the source hashes and access restrictions. These are individual local observations using disposable data.
+
+## Reproduce the browser journey
+
+With source access, use the [clean-checkout setup at the tested revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ed9a08e2adee6ab152a52f3077b87990c9a550c9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.
+
+```powershell
+$env:PYTHONPATH = 'backend/src'
+python scripts/rehearse_scanned_browser.py --url http://localhost:18763 --channel chrome --locale both
+```
+
+Expect an English and an Arabic review journey, separate reviewer approval, and matching original hashes in printable and JSON reports after replacement. The public preview uses a different release and does not reproduce this local result.

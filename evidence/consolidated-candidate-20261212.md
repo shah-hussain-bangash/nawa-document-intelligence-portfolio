@@ -18,6 +18,15 @@ The same eight scans were compared with historical v10 source `811cd549e5dbd8343
 - Disposable Keycloak verified separate roles, cross-tenant access denial and membership revocation. PostgreSQL and file restoration preserved two approved reports and four pinned originals with their access restrictions. Verification completed in 54.282 seconds in one local run. Guarded fallback blocked scanned drafting until the candidate returned.
 - Hosted GitHub Actions jobs stopped before executing any steps. The evidence covers local engineering verification. Deployment, institutional identity, approved real quotation acceptance and timed reviewer sessions remain pending.
 
+## Bounded workload and worker crash recovery
+
+Both rehearsals used source `ed9a08e2adee6ab152a52f3077b87990c9a550c9`, pinned local images, PostgreSQL 17.11 and disposable synthetic data.
+
+- **Concurrent intake.** All 36 uploads reached ready across three fresh trials. Each trial used four upload clients and repeated one English and one Arabic scan six times each. The 12-document bursts took 12.342–12.895 seconds. Per-trial upload p95 was 2.075–2.094 seconds. The oldest sampled queued job was nine seconds. Three additional uploads remained queued with the worker stopped and reached ready 3.002–3.087 seconds after its start was requested. API and worker were each capped at one CPU and 512 MiB. [Revision-pinned workload exercise](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ed9a08e2adee6ab152a52f3077b87990c9a550c9/portal/scripts/rehearse_quotation_workload.py)
+- **In-flight OCR crash.** A disposable worker was stopped after rasterizing one synthetic English page and before text recognition. The replacement respected the active lease. The scan reached ready on its second attempt **299.784 seconds** after the kill request, including the **297.644 seconds** of lease time remaining. The downloaded original matched the uploaded bytes, and net amount, VAT, validity date and delivery duration remained subject to manual review. [Revision-pinned worker lease logic](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ed9a08e2adee6ab152a52f3077b87990c9a550c9/portal/backend/src/uae_ai/worker.py)
+
+The bursts measured bounded local intake. The crash timing is one local observation at the start of OCR. Sustained throughput, recovery at other crash points, and production service targets remain unverified.
+
 ## Reproduce the browser journey
 
 With source access, use the [clean-checkout setup at the tested revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ed9a08e2adee6ab152a52f3077b87990c9a550c9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.

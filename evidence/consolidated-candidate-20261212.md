@@ -113,6 +113,12 @@ On 14 December 2026, the exact draft at `eb6e82fb601cc324418f46ac2c7b205ccc72d28
 
 The same-schema fallback to `e3225cbd0d2973696a6661e40cbf1ee79683bb63` kept the OCR worker stopped and the fallback API off host ports. The maintenance proxy rejected scanned drafting. After returning to the candidate, the worker became ready and both test drafts again withheld net amount, VAT, validity date and delivery duration. Fallback through evidence verification took 61.588 seconds. Return through drafting and evidence verification took 77.085 seconds, with the bilingual print checks verified separately. These are local observations using synthetic data. [Recovery receipt](verification/portal-recovery-eb6e82f.json)
 
+## OIDC and reviewer MFA on PR #47
+
+On 14 December 2026, the full portal at `eb6e82fb601cc324418f46ac2c7b205ccc72d280` completed the English and Arabic scanned workflows with Chrome, Keycloak 26.4.7 and Python 3.14.8. S256 PKCE sign-in mapped separate test accounts to analyst and reviewer roles. The authorized reviewer received HTTP 200 for both localized print reports with matching pinned hashes. Another tenant received HTTP 404. Deactivating the reviewer's application membership revoked existing access with HTTP 401 and denied a fresh callback with HTTP 403 while the Keycloak account stayed enabled.
+
+A separate disposable realm required TOTP for one synthetic reviewer. The session endpoint returned HTTP 401 during enrollment, after password only, and after an incorrect code. A valid code granted the reviewer a session. Local sign-out ended that session. Both scenarios used disposable SQLite, a local test certificate and synthetic identities, and removed their test resources. Institutional identity, organization-wide MFA and deployed TLS remain open. [Exact-revision identity results](verification/portal-identity-eb6e82f.json)
+
 ## Reproduce the browser journey
 
 The 14 December 2026 local browser recording ran from a clean build of `b929858b4639e7a1350e7a19420e7847bd64fad9`. With source access, use the [clean-checkout setup at that revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/b929858b4639e7a1350e7a19420e7847bd64fad9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.

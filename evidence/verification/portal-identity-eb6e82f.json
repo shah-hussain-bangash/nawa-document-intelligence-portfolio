@@ -1,0 +1,79 @@
+{
+  "workflow": {
+    "date": "2026-12-14",
+    "revision": "eb6e82fb601cc324418f46ac2c7b205ccc72d280",
+    "images": {
+      "api": "sha256:6a7e9c4f383d883bab5ae9affe1689825bfcab7ba229ae086499745821d91ec5",
+      "web": "sha256:cd45917e3c3df536a08bd319455f99e48a85928acb71ab1fa882d10e7fb53b40",
+      "worker": "sha256:d7a68549ccbd80ecb993f3f8db10de6d821f22a5f911be92742685c6b7770dc7"
+    },
+    "keycloak": "26.4.7",
+    "keycloak_image": "sha256:9409c59bdfb65dbffa20b11e6f18b8abb9281d480c7ca402f51ed3d5977e6007",
+    "chrome": "158.0.8127.108",
+    "database": "disposable SQLite",
+    "schema": "7f0600000001",
+    "browser_oidc_pkce_roles_verified": [
+      "operations analyst",
+      "operations reviewer",
+      "research analyst"
+    ],
+    "bilingual_ocr_and_four_manual_fields_verified": true,
+    "separate_test_identity_approval_and_pinned_report_verified": true,
+    "cross_tenant_http_status": {
+      "case": 404,
+      "document": 404,
+      "original": 404,
+      "report": 404
+    },
+    "revoked_active_session_http_status": {
+      "session": 401,
+      "original": 401,
+      "report": 401
+    },
+    "fresh_callback_with_revoked_membership": 403,
+    "other_authorized_analyst_download_http_status": 200,
+    "authorized_download_hash_matches_pinned_report": true,
+    "localized_print_access_checks": {
+      "en": {
+        "authorized_http_status": 200,
+        "cross_tenant_http_status": 404,
+        "pinned_hashes_match": true,
+        "revoked_http_status": 401
+      },
+      "ar": {
+        "authorized_http_status": 200,
+        "cross_tenant_http_status": 404,
+        "pinned_hashes_match": true,
+        "revoked_http_status": 401
+      }
+    },
+    "revocation_scope": "The test deactivated one NAWA membership in disposable SQLite while its Keycloak test account remained enabled.",
+    "local_browser_trust": "only the disposable Keycloak certificate's public key was allowlisted",
+    "disposable_containers_volume_and_identity_material_removed": true,
+    "test_python": "3.14.8",
+    "access_checks_target": "the approved case created by the same v12 browser workflow"
+  },
+  "reviewer_mfa": {
+    "date": "2026-12-14",
+    "revision": "eb6e82fb601cc324418f46ac2c7b205ccc72d280",
+    "images": {
+      "api": "sha256:6a7e9c4f383d883bab5ae9affe1689825bfcab7ba229ae086499745821d91ec5",
+      "web": "sha256:cd45917e3c3df536a08bd319455f99e48a85928acb71ab1fa882d10e7fb53b40",
+      "worker": "sha256:d7a68549ccbd80ecb993f3f8db10de6d821f22a5f911be92742685c6b7770dc7"
+    },
+    "keycloak": "26.4.7",
+    "keycloak_image": "sha256:9409c59bdfb65dbffa20b11e6f18b8abb9281d480c7ca402f51ed3d5977e6007",
+    "chrome": "158.0.8127.108",
+    "database": "disposable SQLite",
+    "schema": "7f0600000001",
+    "mfa_policy_scope": "One synthetic reviewer with required TOTP enrollment in the disposable Keycloak realm",
+    "pending_enrollment_session_http_status": 401,
+    "password_only_session_http_status": 401,
+    "incorrect_code_session_http_status": 401,
+    "correct_code_reviewer_session_http_status": 200,
+    "local_sign_out_session_http_status": 401,
+    "local_browser_trust": "only the disposable Keycloak certificate's public key was allowlisted",
+    "disposable_containers_volume_and_identity_material_removed": true,
+    "test_python": "3.14.8"
+  }
+}

@@ -6,7 +6,7 @@ NAWA helps UAE procurement analysts turn Arabic and English supplier quotations 
 
 [Open the synthetic demo](https://nawa-document-intelligence-demo.onrender.com/) · [Bilingual evaluation](evidence/bilingual-quotation-evaluation.md) · [Architecture and design](https://github.com/shah-hussain-bangash/ai-system-design/blob/main/projects/nawa-document-intelligence/README.md)
 
-[Consolidated candidate and verification](evidence/consolidated-candidate-20261212.md) · [Earlier v12 case study](evidence/scanned-quotation-review-v12.md) · [Earlier release evidence](evidence/release-candidate-20261210.md)
+[Procurement engineering case study](evidence/nawa-procurement-engineering-case-study.md) · [Consolidated candidate and verification](evidence/consolidated-candidate-20261212.md) · [Earlier v12 case study](evidence/scanned-quotation-review-v12.md) · [Earlier release evidence](evidence/release-candidate-20261210.md)
 
 ## See the workflow
 

@@ -89,6 +89,12 @@ GitHub Actions reported eight failed jobs across push and pull-request runs. Eac
 
 The [pre-deployment review record](release-readiness-20261214.md) identifies the exact branch relationship, changes already represented from earlier PRs, and open integration and acceptance gates.
 
+## Separate Python demo checks
+
+On 14 December 2026, the Python demo from `eb6e82fb601cc324418f46ac2c7b205ccc72d280` ran locally in Linux containers with Python 3.11.18, English and Arabic Tesseract data, and an isolated PostgreSQL 17.12 service. All 123 tests passed with zero skips, including the two PostgreSQL persistence and restart tests.
+
+A separate image built from the tracked root Dockerfile passed the localhost dashboard check with a read-only container, temporary writable directory and dropped capabilities. Its health check passed, the synthetic English sample was available, and loading it returned a total of AED 1,050.00. The temporary containers and network were removed. These results belong to the standalone Python demo and are local evidence for the hosted demo and Docker jobs that stopped before execution. [Local demo check receipt](verification/python-demo-ci-eb6e82f.json)
+
 ## Reproduce the browser journey
 
 The 14 December 2026 local browser recording ran from a clean build of `b929858b4639e7a1350e7a19420e7847bd64fad9`. With source access, use the [clean-checkout setup at that revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/b929858b4639e7a1350e7a19420e7847bd64fad9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.

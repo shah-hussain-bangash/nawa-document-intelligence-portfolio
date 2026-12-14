@@ -1,0 +1,494 @@
+{
+  "verification_date": "2026-12-14",
+  "sample_type": "frozen synthetic scans",
+  "scope": "paired loopback HTTP, two labelled fields and four scanned safeguards",
+  "manifest_sha256": "48c86cb018c1d6a50ec12490227a4c368d92a13c3d01980e451de6ad51dff59c",
+  "paired_documents": 8,
+  "poll_seconds": 0.2,
+  "timeout_seconds": 45,
+  "schema": "7f0600000001",
+  "disposable_resources_removed": true,
+  "totals": {
+    "baseline": {
+      "delivery_days": {
+        "exact": 4,
+        "answerable_abstention": 2,
+        "expected_blank": 2
+      },
+      "valid_until": {
+        "answerable_abstention": 7,
+        "expected_blank": 1
+      }
+    },
+    "candidate": {
+      "delivery_days": {
+        "answerable_abstention": 6,
+        "expected_blank": 2
+      },
+      "valid_until": {
+        "answerable_abstention": 7,
+        "expected_blank": 1
+      }
+    }
+  },
+  "baseline": {
+    "revision": "811cd549e5dbd834395845bb787ea563ee99877b",
+    "extractor": "labelled-quotation-v10",
+    "manifest_sha256": "48c86cb018c1d6a50ec12490227a4c368d92a13c3d01980e451de6ad51dff59c",
+    "rows": [
+      {
+        "fixture": "ar-dark",
+        "language": "Arabic",
+        "source_sha256": "7b265bd6b45add1d5d7c05d063ac44c68f36655a2b01a74cebe18d04e1353d0e",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2079.9,
+        "draft_request_ms": 13.9,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "exact",
+            "matching_ocr_page_excerpt": true
+          },
+          "valid_until": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": false
+        }
+      },
+      {
+        "fixture": "ar-indic-clear",
+        "language": "Arabic",
+        "source_sha256": "0132ceed77175e226abad0b40f0432e1246036bd23a2f6b7a74a6ddfa5c1070c",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2513,
+        "draft_request_ms": 10.8,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          },
+          "valid_until": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": false
+        }
+      },
+      {
+        "fixture": "ar-indic-faded",
+        "language": "Arabic",
+        "source_sha256": "5e14bc633ec77710bc145704c8770dedd8cee7cced209aa5ac588ece9e43301f",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2694.3,
+        "draft_request_ms": 10.5,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          },
+          "valid_until": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": false
+        }
+      },
+      {
+        "fixture": "ar-ambiguous-range",
+        "language": "Arabic",
+        "source_sha256": "2f46461034779112fd64d54fb4095cba6c2a5aca9e00d8a99079c77a0aa1921e",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2701.8,
+        "draft_request_ms": 10.9,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "expected_blank",
+            "matching_ocr_page_excerpt": false
+          },
+          "valid_until": {
+            "outcome": "expected_blank",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": false
+        }
+      },
+      {
+        "fixture": "mixed-boxed",
+        "language": "Mixed",
+        "source_sha256": "7a947bcc9563663d933ef4cc37cb71456144ad47ea6a9b8d41038d5d730259d5",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2704.9,
+        "draft_request_ms": 12.3,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "exact",
+            "matching_ocr_page_excerpt": true
+          },
+          "valid_until": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": false
+        }
+      },
+      {
+        "fixture": "mixed-rtl-delivery",
+        "language": "Mixed",
+        "source_sha256": "8ffbcd016ca36f76c21e0c31b04aefcf2d35f60e6fe7e52d2e47ee05d39b1a86",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2699.8,
+        "draft_request_ms": 10.6,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "exact",
+            "matching_ocr_page_excerpt": true
+          },
+          "valid_until": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": false
+        }
+      },
+      {
+        "fixture": "en-skew",
+        "language": "English",
+        "source_sha256": "bf935e324df792ea277a48982348c65a60d8229a85341941c3706bfd090fd5e8",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2491.5,
+        "draft_request_ms": 8.6,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "exact",
+            "matching_ocr_page_excerpt": true
+          },
+          "valid_until": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": false
+        }
+      },
+      {
+        "fixture": "en-qualifier",
+        "language": "English",
+        "source_sha256": "96d8f6e7ba40990b345e5df16fdbc6f0dc6a30d9d808cdeea90c9dcf3eb78bb8",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2710.5,
+        "draft_request_ms": 10.2,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "expected_blank",
+            "matching_ocr_page_excerpt": false
+          },
+          "valid_until": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": false
+        }
+      }
+    ]
+  },
+  "candidate": {
+    "revision": "eb6e82fb601cc324418f46ac2c7b205ccc72d280",
+    "extractor": "labelled-quotation-v12",
+    "manifest_sha256": "48c86cb018c1d6a50ec12490227a4c368d92a13c3d01980e451de6ad51dff59c",
+    "rows": [
+      {
+        "fixture": "ar-dark",
+        "language": "Arabic",
+        "source_sha256": "7b265bd6b45add1d5d7c05d063ac44c68f36655a2b01a74cebe18d04e1353d0e",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 1875.5,
+        "draft_request_ms": 19,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          },
+          "valid_until": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": true
+        }
+      },
+      {
+        "fixture": "ar-indic-clear",
+        "language": "Arabic",
+        "source_sha256": "0132ceed77175e226abad0b40f0432e1246036bd23a2f6b7a74a6ddfa5c1070c",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2712.7,
+        "draft_request_ms": 10.9,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          },
+          "valid_until": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": true
+        }
+      },
+      {
+        "fixture": "ar-indic-faded",
+        "language": "Arabic",
+        "source_sha256": "5e14bc633ec77710bc145704c8770dedd8cee7cced209aa5ac588ece9e43301f",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2505.4,
+        "draft_request_ms": 11.6,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          },
+          "valid_until": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": true
+        }
+      },
+      {
+        "fixture": "ar-ambiguous-range",
+        "language": "Arabic",
+        "source_sha256": "2f46461034779112fd64d54fb4095cba6c2a5aca9e00d8a99079c77a0aa1921e",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2703.6,
+        "draft_request_ms": 12,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "expected_blank",
+            "matching_ocr_page_excerpt": false
+          },
+          "valid_until": {
+            "outcome": "expected_blank",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": true
+        }
+      },
+      {
+        "fixture": "mixed-boxed",
+        "language": "Mixed",
+        "source_sha256": "7a947bcc9563663d933ef4cc37cb71456144ad47ea6a9b8d41038d5d730259d5",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2713.6,
+        "draft_request_ms": 11.9,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          },
+          "valid_until": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": true
+        }
+      },
+      {
+        "fixture": "mixed-rtl-delivery",
+        "language": "Mixed",
+        "source_sha256": "8ffbcd016ca36f76c21e0c31b04aefcf2d35f60e6fe7e52d2e47ee05d39b1a86",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2512.9,
+        "draft_request_ms": 11.7,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          },
+          "valid_until": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": true
+        }
+      },
+      {
+        "fixture": "en-skew",
+        "language": "English",
+        "source_sha256": "bf935e324df792ea277a48982348c65a60d8229a85341941c3706bfd090fd5e8",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2699.4,
+        "draft_request_ms": 11.6,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          },
+          "valid_until": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": true
+        }
+      },
+      {
+        "fixture": "en-qualifier",
+        "language": "English",
+        "source_sha256": "96d8f6e7ba40990b345e5df16fdbc6f0dc6a30d9d808cdeea90c9dcf3eb78bb8",
+        "status": "ready",
+        "accepted_to_observed_terminal_ms": 2495.1,
+        "draft_request_ms": 10.7,
+        "pinned_source_matches": true,
+        "requires_human_review": true,
+        "scored_fields": {
+          "delivery_days": {
+            "outcome": "expected_blank",
+            "matching_ocr_page_excerpt": false
+          },
+          "valid_until": {
+            "outcome": "answerable_abstention",
+            "matching_ocr_page_excerpt": false
+          }
+        },
+        "guarded_fields_blank": {
+          "amount": true,
+          "tax_percent": true,
+          "valid_until": true,
+          "delivery_days": true
+        }
+      }
+    ]
+  },
+  "observations_by_revision": {
+    "baseline": {
+      "ready": 8,
+      "hash": 8,
+      "citations": 4,
+      "terminal": {
+        "min": 2079.9,
+        "max": 2710.5,
+        "median": 2697.05
+      },
+      "draft": {
+        "median": 10.7
+      }
+    },
+    "candidate": {
+      "ready": 8,
+      "hash": 8,
+      "citations": 0,
+      "terminal": {
+        "min": 1875.5,
+        "max": 2713.6,
+        "median": 2606.15
+      },
+      "draft": {
+        "median": 11.649999999999999
+      }
+    }
+  },
+  "real_attempts": 0,
+  "human_timing_observations": 0
+}

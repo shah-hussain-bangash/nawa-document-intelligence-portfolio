@@ -41,6 +41,20 @@ The proposed baseline is `811cd549e5dbd834395845bb787ea563ee99877b` with extract
 
 On 14 December 2026, both extractors loaded in one offline worker dependency image, with the baseline backend mounted read-only. They matched on English and Arabic OCR settings, Tesseract 5.5.0, Poppler 25.03.0, PyPDF 6.10.0 and both trained-data hashes. Neither probe attempted a quotation. The first offline build could not fetch Debian OCR packages. A subsequent normal local Docker build from the tracked v10 source started a disposable full portal on schema `7f0600000001` and passed the baseline's tracked English and Arabic scanned-quotation workflow. It rejected a draft from an incomplete scan with HTTP 409 and rejected malformed intake with HTTP 422. The v10 and v12 worker images matched on the measured OCR dependencies. Keep resource limits, timeouts and timing rules fixed before the real runs. [Initial dependency probe](verification/quotation-evaluation-runtime.json) · [Standalone baseline evidence](verification/standalone-v10-baseline-811cd54.json)
 
+## Paired synthetic portal rehearsal
+
+On 14 December 2026, the pinned v10 and v12 portals processed the same eight frozen English, Arabic and mixed-language scans through the local HTTP workflow. All eight reached OCR-ready on both revisions, required review and retained the original PDF hash in the download and draft source. The frozen answer key covers delivery duration and validity date.
+
+| Outcome | v10 baseline | v12 candidate |
+| --- | ---: | ---: |
+| Exact delivery prefills with matching OCR page excerpts | 4 | 0 |
+| Answerable delivery values withheld | 2 | 6 |
+| Unsupported delivery fields left blank | 2 | 2 |
+| Answerable validity dates withheld | 7 | 7 |
+| Ambiguous validity dates left blank | 1 | 1 |
+
+Neither revision emitted an incorrect delivery or validity value on this set. In v12, all four guarded fields started blank for manual review. From upload acceptance to first observed terminal state, the local medians were 2.70 seconds for v10 and 2.61 seconds for v12. These are two serial eight-file runs with 200 ms polling. They establish the measurement path and the coverage trade-off. Reviewer-effort, real-document accuracy and performance conclusions require separate evidence. [Paired synthetic results](verification/paired-synthetic-portal-20261214.json)
+
 ## Results to publish after approval
 
 | Cohort | Quotations attempted | Exact fields / scorable fields | Flagged / attempted | Median / p95 seconds | Mean measured cost and coverage |

@@ -45,3 +45,9 @@ Report how many quotations were attempted by both revisions, by either revision 
 | Overall | Pending | Pending | Pending | Pending | Pending |
 
 Publish the approved aggregate with sample exclusions, missing cost or timing values, failure counts, the date and configuration tested, and limits related to supplier selection and redaction. Report the Arabic-only cohort separately. Put the measured summary in the README once the evidence report is ready.
+
+## Review aggregate results before disclosure
+
+Keep the full aggregate in the private evaluation workspace. The optional disclosure-review draft excludes free-text layout tags and uses the facilitator's agreed minimum for language and document-type groups. If a group falls below the minimum, the draft withholds its entire breakdown to prevent deduction from adjacent subtotals. Timing and cost figures use their own measurement coverage. The draft still requires review and approval before release.
+
+On 14 December 2026, eight scripted regression checks exercised this draft on 30 synthetic PDFs with `pypdf==6.10.0`. They covered private label exclusion, small groups, paired measurements and preservation of the full private report. No real results were produced. [Verification record](verification/quotation-disclosure-draft.json)

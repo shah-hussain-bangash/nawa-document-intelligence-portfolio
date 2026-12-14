@@ -1,0 +1,86 @@
+{
+  "verification_date": "2026-12-14",
+  "application_revision": "b929858b4639e7a1350e7a19420e7847bd64fad9",
+  "renderer_sha256": "c67e60d85c538b86f4ce13d7a1d5434fbec193adf23d53f7d5ba16bcb969a8ef",
+  "browser": "Playwright WebKit on Windows",
+  "browser_version": "27.2",
+  "input": "synthetic report HTML rendered directly from source",
+  "cases": [
+    {
+      "locale": "en",
+      "direction": "ltr",
+      "columns": 6,
+      "data_cells": 120,
+      "visible_table_focus": true,
+      "viewport": 320,
+      "documentWidth": 320,
+      "wrappedFinancialCells": 0,
+      "splitHeaderWords": 0,
+      "scrollableTable": true,
+      "keyboardReachedFarEdge": true
+    },
+    {
+      "locale": "en",
+      "direction": "ltr",
+      "columns": 6,
+      "data_cells": 120,
+      "visible_table_focus": true,
+      "viewport": 390,
+      "documentWidth": 390,
+      "wrappedFinancialCells": 0,
+      "splitHeaderWords": 0,
+      "scrollableTable": true,
+      "keyboardReachedFarEdge": true
+    },
+    {
+      "locale": "en",
+      "direction": "ltr",
+      "columns": 6,
+      "data_cells": 120,
+      "visible_table_focus": true,
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "wrappedFinancialCells": 0,
+      "splitHeaderWords": 0,
+      "scrollableTable": false
+    },
+    {
+      "locale": "ar",
+      "direction": "rtl",
+      "columns": 6,
+      "data_cells": 120,
+      "visible_table_focus": true,
+      "viewport": 320,
+      "documentWidth": 320,
+      "wrappedFinancialCells": 0,
+      "splitHeaderWords": 0,
+      "scrollableTable": true,
+      "keyboardReachedFarEdge": true
+    },
+    {
+      "locale": "ar",
+      "direction": "rtl",
+      "columns": 6,
+      "data_cells": 120,
+      "visible_table_focus": true,
+      "viewport": 390,
+      "documentWidth": 390,
+      "wrappedFinancialCells": 0,
+      "splitHeaderWords": 0,
+      "scrollableTable": true,
+      "keyboardReachedFarEdge": true
+    },
+    {
+      "locale": "ar",
+      "direction": "rtl",
+      "columns": 6,
+      "data_cells": 120,
+      "visible_table_focus": true,
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "wrappedFinancialCells": 0,
+      "splitHeaderWords": 0,
+      "scrollableTable": false
+    }
+  ]
+}

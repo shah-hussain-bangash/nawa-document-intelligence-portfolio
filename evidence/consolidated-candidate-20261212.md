@@ -57,6 +57,12 @@ A clean Ubuntu 24.04 container with an empty browser cache ran the planned insta
 
 Application PR #40 now includes fixture revision `b929858b4639e7a1350e7a19420e7847bd64fad9`. The change makes generated local identity certificates work with Python 3.14's strict TLS verification. The disposable Keycloak workflow passed in Python 3.14.8 with certificate verification enabled and the unchanged application images from `49171abc4b24baee4ad59599e4ce12002d54e888`. The full local suite recorded 316 Windows passes and 315 Linux passes. The one Windows-only test skipped on Linux passed on Windows. Hosted jobs stopped before executing any steps. [Application PR #40](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/40) · [Hosted run](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/49233596173)
 
+## Desktop WebKit report check
+
+On 14 December 2026, Playwright WebKit 27.2 on Windows rendered the synthetic quotation report directly from `b929858b4639e7a1350e7a19420e7847bd64fad9`. All six English and Arabic scenarios at 320, 390 and 1280 CSS pixels exposed six localized column headers and 120 data cells. There was no page-level horizontal overflow or unwanted line break within a financial value or header word. Focus moved from Print to the labelled table region with a visible outline. Keyboard arrows reached the far edge in all four narrow cases, including both Arabic right-to-left layouts.
+
+This run covered report HTML in desktop WebKit. Physical iOS or macOS Safari, screen-reader speech, and PDF output remain outside this check. [Measured results](verification/webkit-report-b929858.json)
+
 ## Reproduce the browser journey
 
 With source access, use the [clean-checkout setup at the tested revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ed9a08e2adee6ab152a52f3077b87990c9a550c9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.

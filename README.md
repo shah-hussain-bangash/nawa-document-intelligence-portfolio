@@ -10,6 +10,10 @@ NAWA helps UAE procurement analysts turn Arabic and English supplier quotations 
 
 ## See the workflow
 
+[Watch the English walkthrough](evidence/demo/nawa-walkthrough-en.mp4) | [Watch the Arabic walkthrough](evidence/demo/nawa-walkthrough-ar.mp4)
+
+These silent clips show the synthetic procurement workflow in both interface languages, from scanned intake and analyst review through separate approval and the pinned evidence report. Recorded locally from application revision `b929858`.
+
 **Try the public synthetic preview.** Open the sign-in page and use the bundled [English sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-en.pdf) or [Arabic sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-ar.pdf). In Documents, compare the draft values with the original page. Use synthetic data only. The preview uses temporary storage.
 
 **Follow the full review.** In the local rehearsal, an analyst corrects a quotation using the pinned original. A separate reviewer records a simulated decision. The resulting report retains the source versions and hashes. The hosted preview has its own release history. If it is slow to open, start with the [recorded walkthrough](evidence/combined-portal-rehearsal.md) and [synthetic report screenshot](images/nawa-synthetic-procurement-report.png).

@@ -1,0 +1,15 @@
+{
+  "verification_date": "2026-12-14",
+  "pypdf": "6.10.0",
+  "synthetic_documents": 30,
+  "real_attempts_scored": 0,
+  "checks": {
+    "first_and_last_page_accepted": true,
+    "valid_preflight_receipt_accepted_by_scorer": true,
+    "out_of_range_page_rejected_at_intake": true,
+    "scorer_rejects_invalid_page_even_when_receipt_hash_matches": true,
+    "unreadable_pdf_cannot_support_cited_answer": true,
+    "unreadable_uncited_fixture_can_be_logged_as_processing_failure": true,
+    "outputs_exclude_coded_filenames_and_answer_text": true
+  }
+}

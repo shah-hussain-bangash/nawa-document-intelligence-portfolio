@@ -33,6 +33,8 @@ Report how many quotations were attempted by both revisions, by either revision 
 
 **Method verification on 11 December 2026.** The local evaluator was exercised with 30 byte-distinct variants of a synthetic PDF and scripted attempt records. It rejected changed and missing originals, distinguished partial from complete pairing, checked matched timing and cost calculations, and excluded individual document codes and answers from the aggregate. This verifies the scoring procedure. Real-document results remain pending.
 
+**Reference-page preflight on 14 December 2026.** Intake and scoring now check each cited page against the page count of the corresponding frozen PDF. The local regression used 30 synthetic PDFs and the portal-pinned `pypdf==6.10.0`. It accepted first and last pages and rejected a nonexistent page at intake and scoring, including when the scoring receipt matched the reference file's checksum. An unreadable original with no cited answers can still be logged as a processing failure. The independent checker still verifies that the cited page supports the answer. [Preflight evidence](verification/quotation-reference-page-preflight.json)
+
 ## Results to publish after approval
 
 | Cohort | Quotations attempted | Exact fields / scorable fields | Flagged / attempted | Median / p95 seconds | Mean measured cost and coverage |

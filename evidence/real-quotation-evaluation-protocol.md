@@ -18,7 +18,8 @@ Use the same six-field schema and source-verification rules as the [bilingual qu
 | Exact field accuracy | Correct normalised first-pass values divided by all scorable expected values. Include wrong values, abstentions and values missing after processing failures in the denominator. |
 | Unsupported values | Count values emitted when the source lacks that field, and report the number of source-absent opportunities. Track values without supporting page evidence separately. |
 | Review rate | Quotations that trigger an extraction-related review flag divided by all attempted quotations. Report incomplete processing and mandatory reviewer checks separately. |
-| Latency | Median and p95 elapsed seconds from intake acceptance to first persisted extraction result among completed quotations, with completion and timeout counts. |
+| Intake latency | From intake acceptance to the first poll that observes the persisted terminal state. Report count, median and p95 among completed quotations alongside failures and timeouts. |
+| Draft response latency | From sending the quotation-draft request to receiving its response. Report a separate count, median and p95 among completed quotations. |
 | Cost | Mean attributable provider cost per quotation with known costs, including billed retries. Report coverage, currency and meters. Report local compute as unmeasured if no allocation was recorded. |
 
 Normalise Arabic-Indic digits, separators, dates and whitespace using fixed rules. Compare decimal values and currencies exactly under those rules. Record failures by field, language and layout. Use categories such as misread digits, wrong label or value, missing field, unsupported value, invalid evidence page and processing error. Keep review decisions and any override separate from the first-pass score.
@@ -29,7 +30,7 @@ Use one frozen manifest, one checked answer key and byte-identical PDF originals
 
 Record separate attempt and field sheets for the baseline and candidate. Freeze the full Git SHAs, OCR language data and limits, model or prompt version where applicable, resource settings and measurement window before the run. Keep diagnostic and tuning documents outside the held-out corpus. Use the same time and cost definitions for both revisions.
 
-Report how many quotations were attempted by both revisions, by either revision alone, or by neither. For the shared attempts, count exact fields, incorrect fields, abstentions, failures and source-evidence correctness by language, layout and document type. Keep failures in the scorable field denominator. For latency, report matched changes only where both attempts completed and had timings. Compare provider cost only where both attempts had measured costs in the same currency. Label comparisons of partial runs and report the shared sample size.
+Report how many quotations were attempted by both revisions, by either revision alone, or by neither. For the shared attempts, count exact fields, incorrect fields, abstentions, failures and source-evidence correctness by language, layout and document type. Keep failures in the scorable field denominator. For each timing interval, report a matched change only where both attempts completed and both runs measured that interval. Older attempt sheets can supply intake observations without draft observations. Compare provider cost only where both attempts had measured costs in the same currency. Label comparisons of partial runs and report the shared sample size.
 
 **Method verification on 11 December 2026.** The local evaluator was exercised with 30 byte-distinct variants of a synthetic PDF and scripted attempt records. It rejected changed and missing originals, distinguished partial from complete pairing, checked matched timing and cost calculations, and excluded individual document codes and answers from the aggregate. This verifies the scoring procedure. Real-document results remain pending.
 
@@ -54,6 +55,8 @@ On 14 December 2026, the pinned v10 and v12 portals processed the same eight fro
 | Ambiguous validity dates left blank | 1 | 1 |
 
 Neither revision emitted an incorrect delivery or validity value on this set. In v12, all four guarded fields started blank for manual review. From upload acceptance to first observed terminal state, the local medians were 2.70 seconds for v10 and 2.61 seconds for v12. These are two serial eight-file runs with 200 ms polling. They establish the measurement path and the coverage trade-off. Reviewer-effort, real-document accuracy and performance conclusions require separate evidence. [Paired synthetic results](verification/paired-synthetic-portal-20261214.json)
+
+**Timing-method verification on 14 December 2026.** Scripted runs on 30 synthetic PDFs checked separate intake and draft counts, nearest-rank p95, matched timing differences, and disclosure minimums. An older attempt sheet retained its intake values and produced no draft timings. Reviewer time belongs to the separate human pilot. [Timing-method evidence](verification/quotation-timing-measurements.json)
 
 ## Results to publish after approval
 

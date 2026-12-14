@@ -81,6 +81,12 @@ Rendered-pixel measurements found an Arabic desktop Historical workload axis lab
 
 The tracked browser regression at `eb6e82fb601cc324418f46ac2c7b205ccc72d280` was run against both disposable builds. It failed as expected on the original `b929858` at 1366 CSS pixels (1.94:1) and passed on `eb6e82f` at 1366 and 320 CSS pixels (5.74:1 at both widths). The existing English run also passed all 37 sampled contrast groups on the follow-up. Both stacks were removed after testing. [Run command and prerequisites](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/eb6e82fb601cc324418f46ac2c7b205ccc72d280/portal/evals/workspace-recovery-v1/README.md#arabic-analytics-chart-regression)
 
+## Bilingual workflow on the Arabic Analytics draft
+
+On 14 December 2026, a clean local Compose build of application draft PR #47 at `eb6e82fb601cc324418f46ac2c7b205ccc72d280` completed the English and Arabic scanned quotation journeys in Chrome 158.0.8127.108. The scripted analyst and reviewer were separate demo accounts. Each journey verified upload, OCR, original-page inspection, comparison, simulated approval, keyboard access to the narrow report, and matching source hashes in the browser report and JSON export after source replacement. The report also generated an A4 PDF. The disposable stack was removed after verification.
+
+GitHub Actions reported eight failed jobs across push and pull-request runs. Each recorded zero executed steps. This leaves hosted verification open. PR #47 remains a draft against the branch used by PR #40. [Local and hosted verification record](verification/bilingual-workflow-eb6e82f.json) · [Application draft PR #47](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/47)
+
 ## Reproduce the browser journey
 
 The 14 December 2026 local browser recording ran from a clean build of `b929858b4639e7a1350e7a19420e7847bd64fad9`. With source access, use the [clean-checkout setup at that revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/b929858b4639e7a1350e7a19420e7847bd64fad9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.

@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-14",
+  "local": {
+    "revision": "eb6e82fb601cc324418f46ac2c7b205ccc72d280",
+    "scope": "browser workflow and stack readiness",
+    "schema": "7f0600000001",
+    "extractor": "labelled-quotation-v12",
+    "images": {
+      "db": {
+        "image_id": "sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b",
+        "health": "healthy"
+      },
+      "api": {
+        "image_id": "sha256:6a7e9c4f383d883bab5ae9affe1689825bfcab7ba229ae086499745821d91ec5",
+        "health": "healthy"
+      },
+      "worker": {
+        "image_id": "sha256:d7a68549ccbd80ecb993f3f8db10de6d821f22a5f911be92742685c6b7770dc7",
+        "health": "healthy"
+      },
+      "web": {
+        "image_id": "sha256:cd45917e3c3df536a08bd319455f99e48a85928acb71ab1fa882d10e7fb53b40",
+        "health": "healthy"
+      }
+    },
+    "checks": {
+      "web_routes_and_signed_out_boundary": true,
+      "scanned_browser": true
+    },
+    "timings_seconds": {
+      "build": 5.46,
+      "startup": 33.64,
+      "scanned_browser": 28.814
+    },
+    "disposable_resources_removed": true,
+    "browser": "Chrome 158.0.8127.108",
+    "fixture": "synthetic scanned quotations and separate demo accounts",
+    "check_output": [
+      "Browser demo (en): upload, OCR, source review, comparison, independent approval and both printed pins verified, including narrow keyboard report access (158.0.8127.108).",
+      "Browser demo (ar): upload, OCR, source review, comparison, independent approval and both printed pins verified, including narrow keyboard report access (158.0.8127.108)."
+    ]
+  },
+  "hosted": {
+    "workflow_runs": [
+      {
+        "id": 49241896870,
+        "jobs": 1,
+        "steps": 0
+      },
+      {
+        "id": 49241896709,
+        "jobs": 1,
+        "steps": 0
+      },
+      {
+        "id": 49241896825,
+        "jobs": 2,
+        "steps": 0
+      },
+      {
+        "id": 49241890369,
+        "jobs": 2,
+        "steps": 0
+      },
+      {
+        "id": 49241890265,
+        "jobs": 1,
+        "steps": 0
+      },
+      {
+        "id": 49241890350,
+        "jobs": 1,
+        "steps": 0
+      }
+    ],
+    "jobs": 8,
+    "executed_steps": 0,
+    "test_result": "No hosted test result recorded"
+  }
+}

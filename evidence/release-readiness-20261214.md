@@ -14,11 +14,23 @@ The draft is two commits ahead of the portal candidate with zero commits behind.
 
 [PR #45](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/45) is already an ancestor of the draft. A stable patch-ID check also confirmed the one change from [PR #43](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/43) and all five from [PR #44](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/44). Their review history remains useful. The candidate already carries their audited changes.
 
-## Evidence and open gates
+## Local evidence on the exact draft
 
-- **Local browser verification completed.** The final draft ran the English and Arabic scanned journeys through separate demo reviewer approval and reporting. The local stack used schema `7f0600000001` and was removed afterward. [Exact-revision workflow receipt](verification/bilingual-workflow-eb6e82f.json)
-- **Contrast regression completed.** The test reproduced 1.94:1 for the original Arabic desktop chart and measured at least 5.74:1 for the corrected chart at both tested widths. [Baseline and candidate evidence](consolidated-candidate-20261212.md#portal-readability-and-arabic-analytics-follow-up)
-- **Hosted checks and review remain open.** Eight hosted jobs on the draft recorded zero executed steps. GitHub returned no review submissions on PR #40 or PR #47 at this review. [Hosted portal run](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/49241896870)
-- **External acceptance remains pending.** This includes Arabic screen-reader financial-cell verification, physical-device accessibility, independently checked authorized quotations and the timed human pilot. [Evidence and limitations](consolidated-candidate-20261212.md#arabic-screen-reader-follow-up) · [Pilot protocol](quotation-review-pilot.md)
+| Area | Verification at `eb6e82fb601cc324418f46ac2c7b205ccc72d280` |
+| --- | --- |
+| Bilingual workflow | English and Arabic synthetic scans completed intake, OCR, review, separate approval and reporting. Report and JSON hashes stayed pinned after source replacement. [Browser workflow](verification/bilingual-workflow-eb6e82f.json) |
+| Portal suite and schema | Windows passed 316 tests. Linux passed 315 and skipped one Windows-only test that passed on Windows. Both disposable databases reached schema `7f0600000001` with no drift. [Suite and schema results](verification/portal-suite-eb6e82f.json) |
+| Identity and web security | Disposable Keycloak sign-in, role and tenant checks, revocation, reviewer TOTP, and loopback production-mode cookie, CSRF and origin checks passed in the tested scenarios. [Identity and HTTPS results](verification/portal-identity-eb6e82f.json) |
+| Recovery | Local restore preserved two reports, four original hashes and their access restrictions. Same-schema rollback blocked scanned drafting. After return, both test drafts withheld all four guarded fields. [Restore and rollback results](verification/portal-recovery-eb6e82f.json) |
+| Accessibility fix | The Arabic desktop chart regression failed at 1.94:1 on the baseline. The corrected draft reached 5.74:1 at both tested widths. [Contrast and regression evidence](consolidated-candidate-20261212.md#portal-readability-and-arabic-analytics-follow-up) |
+| Separate applications | The Python demo passed 123 tests and its local Docker smoke check. The Windows desktop passed its Release build, 18 WPF checks, 17 backend tests and 21 native-client checks. [Python demo](verification/python-demo-ci-eb6e82f.json) · [Windows desktop](verification/windows-desktop-eb6e82f.json) |
 
-The immediate review decision is whether to include PR #47’s two commits on the source branch of PR #40. Hosted test execution and engineering review remain separate gates for application integration. The branch comparison was read-only.
+## Open gates and next decision
+
+- **Application integration.** PR #47 is a clean two-commit fast-forward of PR #40’s source branch. Review and authorization are pending before advancing that branch. Main and deployment are separate decisions.
+- **Hosted CI.** Across PR #40 and PR #47, 16 jobs recorded zero executed steps. The portal run annotations identify an account payment or spending-limit restriction. Rerun after Actions capacity is available. [PR #40 hosted run](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/49233596173) · [PR #47 hosted run](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/49241896870)
+- **Independent quotation evaluation.** Collect 30–50 approved, de-identified quotations, targeting at least ten Arabic-only, and freeze independently checked, page-linked answers. Only synthetic paired runs are available so far. [Evaluation protocol and rehearsal](https://github.com/shah-hussain-bangash/nawa-document-intelligence-portfolio/pull/2)
+- **Human review pilot.** Obtain the blind reference check and run the timed tasks with four consenting bilingual reviewers. Actual reviewer speed, corrections and errors are pending. [Pilot protocol](quotation-review-pilot.md)
+- **Accessibility and deployment acceptance.** Arabic financial-cell speech, physical-device behavior, institutional identity, and deployed TLS remain unverified. [Speech evidence and limitations](consolidated-candidate-20261212.md#arabic-screen-reader-follow-up)
+
+Local results describe the tested revisions and synthetic inputs. Application branches were left at their reviewed heads, and deployment remains deferred.

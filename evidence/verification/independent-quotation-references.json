@@ -1,0 +1,16 @@
+{
+  "verification_date": "2026-12-14",
+  "pypdf": "6.10.0",
+  "synthetic_documents": 30,
+  "synthetic_fields_compared": 180,
+  "independent_real_returns_received": 0,
+  "checks": {
+    "both_role_sheets_start_blank": true,
+    "checker_sheet_excludes_original_review_and_approval_status": true,
+    "value_and_page_disagreement_detected_without_echoing_answers": true,
+    "equivalent_numeric_page_scripts_match": true,
+    "same_input_file_cannot_fill_both_roles": true,
+    "missing_decisions_and_nonexistent_pages_rejected": true,
+    "full_agreement_still_requires_facilitator_review": true
+  }
+}

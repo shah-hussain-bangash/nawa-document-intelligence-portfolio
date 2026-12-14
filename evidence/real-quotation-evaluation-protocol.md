@@ -9,6 +9,12 @@
 - Use an approved private environment. Redact identifiers and confidential terms while preserving the layout and legibility of authorised scoring fields. If an amount or other field must be redacted, mark it unscorable. Record exclusions with reasons and keep source files, labels and excerpts private. The public preview is reserved for synthetic samples.
 - Freeze the eligible inventory and application revisions before running. Have a reviewer familiar with the document language record all six field states and supporting pages before viewing NAWA outputs. Have a separate qualified checker verify the reference answers, including all Arabic-only entries. Adjudicate disagreements and freeze the checked key before evaluation.
 
+## Independent reference handoff
+
+Give the reference reviewer and separate checker their own blank worksheets and the coded approved originals. Keep NAWA output and the other person's decisions out of each handoff. The local comparison validates coverage and page numbers and identifies differing states, values, pages or source labels. The private disagreement list retains the coded field and type of difference. The separate returns retain the answers. The facilitator resolves differences against the originals and freezes the checked key before either arm runs.
+
+On 14 December 2026, seven scripted checks exercised the handoff with 30 synthetic PDFs and 180 compared fields. Even complete agreement leaves facilitator review pending. No independent real-document answers were received. [Handoff verification](verification/independent-quotation-references.json)
+
 ## Run and score
 
 Use the same six-field schema and source-verification rules as the [bilingual quotation OCR benchmark](quotation-ocr-benchmark.md). Pin the application revision, OCR configuration, model and environment. Record one end-to-end attempt per eligible quotation, including timeout and error outcomes. If the system retries within an attempt, include the retries in elapsed time and billing.

@@ -75,5 +75,37 @@
     "local_browser_trust": "only the disposable Keycloak certificate's public key was allowlisted",
     "disposable_containers_volume_and_identity_material_removed": true,
     "test_python": "3.14.8"
+  },
+  "production_mode_https": {
+    "date": "2026-12-14",
+    "revision": "eb6e82fb601cc324418f46ac2c7b205ccc72d280",
+    "images": {
+      "api": "sha256:6a7e9c4f383d883bab5ae9affe1689825bfcab7ba229ae086499745821d91ec5",
+      "web": "sha256:cd45917e3c3df536a08bd319455f99e48a85928acb71ab1fa882d10e7fb53b40"
+    },
+    "keycloak": "26.4.7",
+    "keycloak_image": "sha256:9409c59bdfb65dbffa20b11e6f18b8abb9281d480c7ca402f51ed3d5977e6007",
+    "chrome": "158.0.8127.108",
+    "database": "disposable SQLite",
+    "schema": "7f0600000001",
+    "production_scope": "Loopback HTTPS through Caddy, APP_ENV=production, AUTH_MODE=oidc, SEED_DEMO=false",
+    "authenticated_analyst_via_pkce": true,
+    "anonymous_workspace_http_status": 401,
+    "demo_sign_in_disabled_http_status": 403,
+    "oauth_state_and_session_cookie_flags": [
+      "Secure",
+      "HttpOnly",
+      "SameSite=Lax"
+    ],
+    "session_cookie_invisible_to_browser_javascript": true,
+    "missing_csrf_http_status": 403,
+    "foreign_origin_http_status": 403,
+    "blocked_writes_created_no_case": true,
+    "valid_write_http_status": 201,
+    "local_sign_out_session_http_status": 401,
+    "local_browser_trust": "only the disposable Keycloak certificate's public key was allowlisted",
+    "disposable_containers_volume_and_identity_material_removed": true,
+    "caddy_image": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "test_python": "3.14.8"
   }
 }

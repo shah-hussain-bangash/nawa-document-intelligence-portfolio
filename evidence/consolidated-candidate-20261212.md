@@ -119,6 +119,12 @@ On 14 December 2026, the full portal at `eb6e82fb601cc324418f46ac2c7b205ccc72d28
 
 A separate disposable realm required TOTP for one synthetic reviewer. The session endpoint returned HTTP 401 during enrollment, after password only, and after an incorrect code. A valid code granted the reviewer a session. Local sign-out ended that session. Both scenarios used disposable SQLite, a local test certificate and synthetic identities, and removed their test resources. Institutional identity, organization-wide MFA and deployed TLS remain open. [Exact-revision identity results](verification/portal-identity-eb6e82f.json)
 
+## Local production-mode HTTPS on PR #47
+
+On 14 December 2026, the portal at `eb6e82fb601cc324418f46ac2c7b205ccc72d280` ran with production settings on loopback HTTPS through Caddy, OIDC enabled and demo seeding disabled. The OAuth state and session cookies had Secure, HttpOnly and SameSite=Lax attributes. Browser JavaScript could not read the session cookie. Anonymous workspace access returned HTTP 401, and demo sign-in returned HTTP 403.
+
+With an authenticated synthetic analyst, the write without a CSRF token and the write from a foreign origin each returned HTTP 403 and created no case. The authorized write with the expected origin and token returned HTTP 201. Local sign-out returned the session endpoint to HTTP 401. This used a disposable realm, local test certificates, and SQLite. Deployment and institutional identity are outside this result. [Session and identity results](verification/portal-identity-eb6e82f.json)
+
 ## Reproduce the browser journey
 
 The 14 December 2026 local browser recording ran from a clean build of `b929858b4639e7a1350e7a19420e7847bd64fad9`. With source access, use the [clean-checkout setup at that revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/b929858b4639e7a1350e7a19420e7847bd64fad9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.

@@ -25,6 +25,21 @@ The draft is two commits ahead of the portal candidate with zero commits behind.
 | Accessibility fix | The Arabic desktop chart regression failed at 1.94:1 on the baseline. The corrected draft reached 5.74:1 at both tested widths. [Contrast and regression evidence](consolidated-candidate-20261212.md#portal-readability-and-arabic-analytics-follow-up) |
 | Separate applications | The Python demo passed 123 tests and its local Docker smoke check. The Windows desktop passed its Release build, 18 WPF checks, 17 backend tests and 21 native-client checks. [Python demo](verification/python-demo-ci-eb6e82f.json) · [Windows desktop](verification/windows-desktop-eb6e82f.json) |
 
+## Capability matrix
+
+The full portal candidate is `eb6e82fb601cc324418f46ac2c7b205ccc72d280`. The Python demo, Windows desktop and hosted preview are separate review targets. The assigned-case prototype and audit follow-up are outside the full portal candidate. [Prototype PR #46](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/46) · [Audit draft PR #48](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/48)
+
+| Capability | Current implementation | Exact-revision evidence | Limitation | Remaining acceptance |
+| --- | --- | --- | --- | --- |
+| Quotation intake and OCR | Upload, worker processing and original-page evidence | `eb6e82f` [synthetic browser workflow](verification/bilingual-workflow-eb6e82f.json) | English and Arabic scans in this run | Independently checked multilingual and mixed-layout quotations |
+| Financial comparison and reporting | Reviewed inputs feed comparison, independent approval and export. Changes to the source leave issued report hashes pinned. | `eb6e82f` [browser workflow](verification/bilingual-workflow-eb6e82f.json) | Synthetic local records | Repeat with permissioned, de-identified inputs |
+| Scanned-field safeguards | Unsupported amount, VAT, validity date and delivery duration require review | `eb6e82f` [restore and rollback](verification/portal-recovery-eb6e82f.json) | Two post-return drafts in this rehearsal | Measure incorrect fields, abstentions and correction effort on independently checked inputs |
+| Identity and access | Disposable Keycloak identity, role checks, tenant isolation and reviewer TOTP | `eb6e82f` [identity and HTTPS checks](verification/portal-identity-eb6e82f.json) | Local test realm and loopback HTTPS | Institutional identity and deployment acceptance |
+| Restore and rollback | Restore preserves tested original hashes, reports and access restrictions. Rollback blocks scanned drafting. | `eb6e82f` [recovery rehearsal](verification/portal-recovery-eb6e82f.json) | Disposable data and same-schema rollback | Operational recovery objectives under representative workload |
+| Dashboard and accessibility | Capability register and corrected Arabic chart text contrast | `eb6e82f` [dashboard register](verification/dashboard-register-eb6e82f.json) · [contrast evidence](consolidated-candidate-20261212.md#portal-readability-and-arabic-analytics-follow-up) | Tested chart widths and a bounded manual review | Arabic screen-reader financial-cell speech and physical-device acceptance |
+| Assigned-case audit | Case-linked audit visibility follows current assignment in the experimental branch | `202ad5a53bc111de538aa7b7dfba98854ed53336` [audit draft and local verification](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/48) | Historical entries without a typed link stay out of the feed. Hosted jobs recorded zero executed steps. | Shared-document mutation authority, historical assignment mapping and revocation during in-flight actions |
+| Human review pilot | Manual and assisted tasks prepared for a timed comparison | [Pilot protocol](quotation-review-pilot.md) | Study prepared, observations pending | Independent answer-key check and recorded sessions with consenting reviewers |
+
 ## Open gates and next decision
 
 - **Application integration.** PR #47 is a clean two-commit fast-forward of PR #40’s source branch. Review and authorization are pending before advancing that branch. Main and deployment are separate decisions.

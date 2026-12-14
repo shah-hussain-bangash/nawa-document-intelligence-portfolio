@@ -18,7 +18,7 @@ These silent clips show the synthetic procurement workflow in both interface lan
 
 **Follow the full review.** In the local rehearsal, an analyst corrects a quotation using the pinned original. A separate reviewer records a simulated decision. The resulting report retains the source versions and hashes. The hosted preview has its own release history. If it is slow to open, start with the [recorded walkthrough](evidence/combined-portal-rehearsal.md) and [synthetic report screenshot](images/nawa-synthetic-procurement-report.png).
 
-**Reproduce the full portal.** The consolidated portal was tested locally at `ed9a08e2`. The rehearsal covered digital, scanned and mixed-language quotations, separate review, pinned report evidence, identity checks and local recovery. The public preview has a separate release history. [Exact revision, results and reproduction](evidence/consolidated-candidate-20261212.md)
+**Reproduce the full portal.** The current candidate is `b929858`. Its clean local Compose walkthrough covers English and Arabic scanned intake, separate approval, and source-linked reporting. The public preview follows its own release history. [Setup and reproduction command](evidence/consolidated-candidate-20261212.md#reproduce-the-browser-journey) · [Application PR #40](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/40)
 
 ![NAWA dashboard showing document intake, procurement cases, and the review queue](images/nawa-portal-overview.webp)
 
@@ -26,7 +26,7 @@ Historical local v0.6.6 dashboard capture, 26 November 2026.
 
 ## Measured results
 
-On the consolidated candidate, six frozen digital quotations produced **28 exact values with correct page citations**, eight expected blanks and zero incorrect outputs. On a separate eight-scan set, all four guarded values required original-page review. The earlier extractor prefilled four correct delivery durations that the candidate now withholds. [Consolidated benchmark details](evidence/consolidated-candidate-20261212.md#synthetic-quotation-evaluation)
+At extraction revision `ed9a08e2`, six frozen digital quotations produced **28 exact values with correct page citations**, eight expected blanks and zero incorrect outputs. On a separate eight-scan set, all four guarded values required original-page review. The earlier extractor prefilled four correct delivery durations that the candidate now withholds. [Consolidated benchmark details](evidence/consolidated-candidate-20261212.md#synthetic-quotation-evaluation)
 
 ### Historical results
 

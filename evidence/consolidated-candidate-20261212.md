@@ -39,7 +39,7 @@ The browser report now keeps amounts and currency codes together and lets keyboa
 
 [English synthetic report at 400% zoom](report-reflow/en-400-forced-colors.png) · [Arabic synthetic report at 400% zoom](report-reflow/ar-400-forced-colors.png)
 
-The same runtime change was verified in the consolidated local candidate `2de4be723f70baea62c5d33238f14e23fc0a3ed3`. A clean Compose build completed digital, scanned and mixed workflows and both language journeys through approval and reporting. The pinned originals and approved report still verified after restarting the API and worker. Windows recorded 315 passes. Offline Linux recorded 314 passes and one Windows-only test skipped and covered on Windows. Both fresh SQLite migrations reached `7f0600000001` with no drift. Screen-reader speech on the follow-up and hosted CI remain pending. The application follow-up remains local.
+The same runtime change was verified in the consolidated local candidate `2de4be723f70baea62c5d33238f14e23fc0a3ed3`. A clean Compose build completed digital, scanned and mixed workflows and both language journeys through approval and reporting. The pinned originals and approved report still verified after restarting the API and worker. Windows recorded 315 passes. Offline Linux recorded 314 passes and one Windows-only test skipped and covered on Windows. Both fresh SQLite migrations reached `7f0600000001` with no drift. A later NVDA sample on that revision captured the English Supplier and Net amount headers and the first amount. The Arabic sample was inconclusive after foreground focus was interrupted. The change was subsequently included in application PR #40.
 
 ## Restore and guarded rollback on the report follow-up
 
@@ -51,7 +51,7 @@ A separate same-schema drill fell back to `e3225cbd0d2973696a6661e40cbf1ee79683b
 
 Local workflow revision `49171abc4b24baee4ad59599e4ce12002d54e888` adds the English and Arabic browser rehearsal to the existing portal CI stack. The rehearsal passed locally on Windows and on Linux with bundled Chromium. It checked separate approval, keyboard scrolling at 320 CSS pixels, and matching source hashes in the printed report and JSON export.
 
-A clean Ubuntu 24.04 container with an empty browser cache ran the planned install command. Playwright 1.62.0 installed the system dependencies and Chromium headless shell 151.0.7922.34. The new browser opened a synthetic page and generated an A4 PDF. The clean installation check and the Linux portal journey were separate local runs. The application workflow remains unpublished, and GitHub Actions has yet to run it.
+A clean Ubuntu 24.04 container with an empty browser cache ran the planned install command. Playwright 1.62.0 installed the system dependencies and Chromium headless shell 151.0.7922.34. The new browser opened a synthetic page and generated an A4 PDF. The clean installation check and the Linux portal journey were separate local runs. The workflow was subsequently included in application PR #40. The hosted jobs on the candidate stopped before running any steps.
 
 ## Disposable identity compatibility follow-up
 
@@ -65,7 +65,7 @@ This run covered report HTML in desktop WebKit. Physical iOS or macOS Safari, sc
 
 ## Reproduce the browser journey
 
-With source access, use the [clean-checkout setup at the tested revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ed9a08e2adee6ab152a52f3077b87990c9a550c9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.
+The 14 December 2026 local browser recording ran from a clean build of `b929858b4639e7a1350e7a19420e7847bd64fad9`. With source access, use the [clean-checkout setup at that revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/b929858b4639e7a1350e7a19420e7847bd64fad9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.
 
 ```powershell
 $env:PYTHONPATH = 'backend/src'

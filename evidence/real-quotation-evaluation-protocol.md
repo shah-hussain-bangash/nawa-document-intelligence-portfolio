@@ -35,6 +35,12 @@ Report how many quotations were attempted by both revisions, by either revision 
 
 **Reference-page preflight on 14 December 2026.** Intake and scoring now check each cited page against the page count of the corresponding frozen PDF. The local regression used 30 synthetic PDFs and the portal-pinned `pypdf==6.10.0`. It accepted first and last pages and rejected a nonexistent page at intake and scoring, including when the scoring receipt matched the reference file's checksum. An unreadable original with no cited answers can still be logged as a processing failure. The independent checker still verifies that the cited page supports the answer. [Preflight evidence](verification/quotation-reference-page-preflight.json)
 
+## Reference revisions and dependency check
+
+The proposed baseline is `811cd549e5dbd834395845bb787ea563ee99877b` with extractor v10. The proposed candidate is `eb6e82fb601cc324418f46ac2c7b205ccc72d280` with extractor v12, the Arabic Analytics draft that completed the local bilingual scanned workflow. The earlier synthetic comparison established the v10 versus v12 safeguard trade-off. This pair will measure it on approved real quotations once the corpus is available.
+
+On 14 December 2026, both extractors loaded in one offline worker dependency image, with the baseline backend mounted read-only. They matched on English and Arabic OCR settings, Tesseract 5.5.0, Poppler 25.03.0, PyPDF 6.10.0 and both trained-data hashes. Neither probe attempted a quotation. The baseline's standalone offline build could not fetch Debian OCR packages. Full portal comparison still requires both runnable stacks and frozen resource and timeout settings before collection. [Runtime receipt](verification/quotation-evaluation-runtime.json)
+
 ## Results to publish after approval
 
 | Cohort | Quotations attempted | Exact fields / scorable fields | Flagged / attempted | Median / p95 seconds | Mean measured cost and coverage |

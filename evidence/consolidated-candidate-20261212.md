@@ -125,6 +125,10 @@ On 14 December 2026, the portal at `eb6e82fb601cc324418f46ac2c7b205ccc72d280` ra
 
 With an authenticated synthetic analyst, the write without a CSRF token and the write from a foreign origin each returned HTTP 403 and created no case. The authorized write with the expected origin and token returned HTTP 201. Local sign-out returned the session endpoint to HTTP 401. This used a disposable realm, local test certificates, and SQLite. Deployment and institutional identity are outside this result. [Session and identity results](verification/portal-identity-eb6e82f.json)
 
+## Bilingual dashboard register on PR #47
+
+On 14 December 2026, the clean local build at `eb6e82fb601cc324418f46ac2c7b205ccc72d280` showed sign-in first for a signed-out browser opening an existing procurement route. After synthetic analyst sign-in, the dashboard displayed all 38 register entries numbered in order across five groups in both interface languages. The browser matched every recorded English and Arabic title in both interface languages, for 152 matching searches. It also verified the empty state, clearing the filter and the related route destinations. The disposable stack was removed. This verifies the register and its filtering. Each listed capability retains its own implementation and acceptance status. [Register check](verification/dashboard-register-eb6e82f.json)
+
 ## Reproduce the browser journey
 
 The 14 December 2026 local browser recording ran from a clean build of `b929858b4639e7a1350e7a19420e7847bd64fad9`. With source access, use the [clean-checkout setup at that revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/b929858b4639e7a1350e7a19420e7847bd64fad9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.

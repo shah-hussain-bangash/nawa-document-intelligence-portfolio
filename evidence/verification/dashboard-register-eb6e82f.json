@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-14",
+  "revision": "eb6e82fb601cc324418f46ac2c7b205ccc72d280",
+  "browser": "158.0.8127.108",
+  "signed_out_deep_link_showed_sign_in": true,
+  "entries_in_each_language": 38,
+  "groups_in_each_language": 5,
+  "matching_full_title_searches": 152,
+  "empty_and_clear_states_in_both_languages": true,
+  "related_route_links_match": true,
+  "scope": "register visibility and filtering on a synthetic analyst dashboard",
+  "temporary_stack_removed": true,
+  "schema": "7f0600000001"
+}

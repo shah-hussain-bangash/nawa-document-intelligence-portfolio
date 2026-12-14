@@ -23,4 +23,6 @@ Exact revisions, commands, fixture details, the local identity rehearsal and rec
 
 [Watch the English workflow](demo/nawa-walkthrough-en.mp4) · [Watch the Arabic workflow](demo/nawa-walkthrough-ar.mp4)
 
+The report screenshots show the source-linked financial comparison, original-file versions and hashes, and the simulated approval history. Both were captured from the 14 December 2026 local walkthrough at `b929858`. [English report](demo/nawa-candidate-report-en.png) · [Arabic report](demo/nawa-candidate-report-ar.png)
+
 The case study covers the locally tested full portal. The hosted synthetic preview, Python demo and Windows desktop application have separate scopes. All reported results use synthetic quotations. Acceptance on 30–50 authorized de-identified quotations with independently checked answers remains pending. The timed study also remains pending and requires four consenting bilingual reviewers and a separate answer-key checker. Reviewer effort and time savings will be reported only after observation. [Pilot protocol](quotation-review-pilot.md)

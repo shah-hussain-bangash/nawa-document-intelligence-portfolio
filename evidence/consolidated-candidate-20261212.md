@@ -47,6 +47,12 @@ The locally integrated report revision `2de4be723f70baea62c5d33238f14e23fc0a3ed3
 
 A separate same-schema drill fell back to `e3225cbd0d2973696a6661e40cbf1ee79683bb63` with the worker stopped and the API behind the read-only proxy. Both scanned draft probes returned HTTP 503. Fallback through verification took **61.305 seconds**. Return through core verification took **78.669 seconds**, after which both scanned drafts again withheld net amount, VAT, validity date and delivery duration. Bilingual report checks before and after the rollback preserved the source hashes and access restrictions. These are individual local observations using disposable data.
 
+## Browser regression and CI installation rehearsal
+
+Local workflow revision `49171abc4b24baee4ad59599e4ce12002d54e888` adds the English and Arabic browser rehearsal to the existing portal CI stack. The rehearsal passed locally on Windows and on Linux with bundled Chromium. It checked separate approval, keyboard scrolling at 320 CSS pixels, and matching source hashes in the printed report and JSON export.
+
+A clean Ubuntu 24.04 container with an empty browser cache ran the planned install command. Playwright 1.62.0 installed the system dependencies and Chromium headless shell 151.0.7922.34. The new browser opened a synthetic page and generated an A4 PDF. The clean installation check and the Linux portal journey were separate local runs. The application workflow remains unpublished, and GitHub Actions has yet to run it.
+
 ## Reproduce the browser journey
 
 With source access, use the [clean-checkout setup at the tested revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ed9a08e2adee6ab152a52f3077b87990c9a550c9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.

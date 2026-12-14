@@ -1,0 +1,113 @@
+{
+  "review_date": "2026-12-14",
+  "conclusion": "Arabic Supplier header observed. Financial cell navigation remains inconclusive.",
+  "stable_sample": {
+    "application_revision": "b929858b4639e7a1350e7a19420e7847bd64fad9",
+    "locale": "ar",
+    "surface": "synthetic HTML report",
+    "renderer_sha256": "c67e60d85c538b86f4ce13d7a1d5434fbec193adf23d53f7d5ba16bcb969a8ef",
+    "html_sha256": "1040f26d77e205e6c3d266e39c81fa71ef5adc7a2d117835fcfc1f0915d19604",
+    "nvda_version": "2026.3.2",
+    "raw_speech_removed": true,
+    "navigation": {
+      "document_start": {
+        "foreground_samples": 28,
+        "expected_spoken": {
+          "تقرير أدلة المشتريات": false
+        },
+        "navigation_feedback": [],
+        "spoken_line_count": 0
+      },
+      "table_jump": {
+        "foreground_samples": 28,
+        "expected_spoken": {
+          "المورّد": true
+        },
+        "navigation_feedback": [
+          "table",
+          "row",
+          "column"
+        ],
+        "spoken_line_count": 1
+      },
+      "first_row": {
+        "foreground_samples": 28,
+        "expected_spoken": {
+          "Example Services": false
+        },
+        "navigation_feedback": [],
+        "spoken_line_count": 0
+      },
+      "right": {
+        "foreground_samples": 28,
+        "expected_spoken": {
+          "صافي المبلغ": false,
+          "1001.00": false
+        },
+        "navigation_feedback": [],
+        "spoken_line_count": 0
+      },
+      "down": {
+        "foreground_samples": 28,
+        "expected_spoken": {
+          "1002.00": false
+        },
+        "navigation_feedback": [],
+        "spoken_line_count": 0
+      }
+    },
+    "chrome_version": "158.0.8127.108",
+    "status": "inconclusive"
+  },
+  "arrow_key_retry": {
+    "application_revision": "b929858b4639e7a1350e7a19420e7847bd64fad9",
+    "locale": "ar",
+    "surface": "synthetic HTML report",
+    "renderer_sha256": "c67e60d85c538b86f4ce13d7a1d5434fbec193adf23d53f7d5ba16bcb969a8ef",
+    "html_sha256": "1040f26d77e205e6c3d266e39c81fa71ef5adc7a2d117835fcfc1f0915d19604",
+    "nvda_version": "2026.3.2",
+    "raw_speech_removed": true,
+    "navigation": {
+      "document_start": {
+        "foreground_samples": 28,
+        "expected_spoken": {
+          "تقرير أدلة المشتريات": false
+        },
+        "navigation_feedback": [],
+        "spoken_line_count": 0
+      },
+      "table_jump": {
+        "foreground_samples": 28,
+        "expected_spoken": {
+          "المورّد": true
+        },
+        "navigation_feedback": [
+          "table",
+          "row",
+          "column"
+        ],
+        "spoken_line_count": 1
+      },
+      "first_row": {
+        "foreground_samples": 28,
+        "expected_spoken": {
+          "Example Services": false
+        },
+        "navigation_feedback": [],
+        "spoken_line_count": 0
+      },
+      "right": {
+        "foreground_samples": 28,
+        "expected_spoken": {
+          "صافي المبلغ": false,
+          "1001.00": false
+        },
+        "navigation_feedback": [],
+        "spoken_line_count": 5
+      }
+    },
+    "chrome_version": "158.0.8127.108",
+    "status": "inconclusive",
+    "reason": "Windows foreground changed while listening"
+  }
+}

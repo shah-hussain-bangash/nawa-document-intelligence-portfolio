@@ -63,6 +63,10 @@ On 14 December 2026, Playwright WebKit 27.2 on Windows rendered the synthetic qu
 
 This run covered report HTML in desktop WebKit. Physical iOS or macOS Safari, screen-reader speech, and PDF output remain outside this check. [Measured results](verification/webkit-report-b929858.json)
 
+## Arabic screen-reader follow-up
+
+On 14 December 2026, NVDA 2026.3.2 with Chrome 158.0.8127.108 sampled the synthetic Arabic HTML report rendered from `b929858b4639e7a1350e7a19420e7847bd64fad9`. With the report in the foreground, table quick navigation announced the Arabic Supplier column header (المورّد). The sample did not confirm spoken net amount labels or values. A retry with dedicated Windows arrow-key events repeated the Supplier announcement before losing focus during value navigation. This is partial evidence for the browser report. Arabic cell navigation, PDF viewer speech and assistive-technology conformance remain open. [Sanitized speech receipt](verification/nvda-ar-report-b929858.json)
+
 ## Reproduce the browser journey
 
 The 14 December 2026 local browser recording ran from a clean build of `b929858b4639e7a1350e7a19420e7847bd64fad9`. With source access, use the [clean-checkout setup at that revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/b929858b4639e7a1350e7a19420e7847bd64fad9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.

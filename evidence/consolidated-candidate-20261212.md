@@ -87,6 +87,8 @@ On 14 December 2026, a clean local Compose build of application draft PR #47 at 
 
 GitHub Actions reported eight failed jobs across push and pull-request runs. Each recorded zero executed steps. This leaves hosted verification open. PR #47 remains a draft against the branch used by PR #40. [Local and hosted verification record](verification/bilingual-workflow-eb6e82f.json) · [Application draft PR #47](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/47)
 
+The [pre-deployment review record](release-readiness-20261214.md) identifies the exact branch relationship, changes already represented from earlier PRs, and open integration and acceptance gates.
+
 ## Reproduce the browser journey
 
 The 14 December 2026 local browser recording ran from a clean build of `b929858b4639e7a1350e7a19420e7847bd64fad9`. With source access, use the [clean-checkout setup at that revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/b929858b4639e7a1350e7a19420e7847bd64fad9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.

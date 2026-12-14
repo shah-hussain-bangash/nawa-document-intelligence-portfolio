@@ -1,0 +1,36 @@
+{
+  "verification_date": "2026-12-14",
+  "application_revision": "eb6e82fb601cc324418f46ac2c7b205ccc72d280",
+  "desktop_tree": "55c202535c2c5bd5ab3c96f749ea4186274310eb",
+  "desktop_tree_matches_main": true,
+  "environment": {
+    "dotnet": "10.0.401",
+    "python": "Python 3.14.8",
+    "tesseract": "tesseract v5.4.0.20240606"
+  },
+  "wpf_release_build": {
+    "status": "passed",
+    "warnings": 0,
+    "errors": 0
+  },
+  "wpf_recovery_and_ui_checks": {
+    "passed": 18
+  },
+  "desktop_backend": {
+    "passed": 17,
+    "skipped": 0,
+    "includes": [
+      "disposable PostgreSQL upload and review concurrency with restart",
+      "scanned English PDF OCR"
+    ]
+  },
+  "native_client": {
+    "passed": 21,
+    "database": "disposable SQLite"
+  },
+  "cleanup": {
+    "postgres_container_absence_confirmed_before_native_retry": true,
+    "native_disposable_data_and_services_removed": true
+  },
+  "scope": "separate VB.NET Windows desktop and desktop FastAPI service, synthetic data"
+}

@@ -95,6 +95,12 @@ On 14 December 2026, the Python demo from `eb6e82fb601cc324418f46ac2c7b205ccc72d
 
 A separate image built from the tracked root Dockerfile passed the localhost dashboard check with a read-only container, temporary writable directory and dropped capabilities. Its health check passed, the synthetic English sample was available, and loading it returned a total of AED 1,050.00. The temporary containers and network were removed. These results belong to the standalone Python demo and are local evidence for the hosted demo and Docker jobs that stopped before execution. [Local demo check receipt](verification/python-demo-ci-eb6e82f.json)
 
+## Separate Windows desktop checks
+
+On 14 December 2026, the Windows desktop source exported from `eb6e82fb601cc324418f46ac2c7b205ccc72d280` matched the desktop tree on application `main`. The VB.NET WPF Release build completed with zero warnings and errors on .NET SDK 10.0.401. The WPF harness passed 18 recovery and state checks. The desktop backend passed 17 tests with zero skips, including a disposable PostgreSQL restart and concurrency check and an English scanned-PDF OCR check. The compiled client passed another 21 checks against a separate temporary SQLite service.
+
+The tests ran in separate disposable sessions. The PostgreSQL container removal was confirmed before running the native-client harness. These checks apply to the Windows desktop and its own FastAPI service. They do not supply hosted CI or independent acceptance for the full portal. [Windows desktop verification](verification/windows-desktop-eb6e82f.json)
+
 ## Reproduce the browser journey
 
 The 14 December 2026 local browser recording ran from a clean build of `b929858b4639e7a1350e7a19420e7847bd64fad9`. With source access, use the [clean-checkout setup at that revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/b929858b4639e7a1350e7a19420e7847bd64fad9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.

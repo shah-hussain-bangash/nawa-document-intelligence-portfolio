@@ -1,0 +1,126 @@
+{
+  "review_date": "2026-12-14",
+  "revision": "b929858b4639e7a1350e7a19420e7847bd64fad9",
+  "renderer_sha256": "c67e60d85c538b86f4ce13d7a1d5434fbec193adf23d53f7d5ba16bcb969a8ef",
+  "browser": "Chrome on Windows",
+  "browser_version": "158.0.8127.108",
+  "viewport_css_px": 320,
+  "text_threshold": 4.5,
+  "outline_threshold": 3,
+  "scenarios": [
+    {
+      "language": "en",
+      "forced_colors": "none",
+      "color_scheme": "light",
+      "text_ratios": {
+        "title": 11.854097628405633,
+        "subtitle": 11.854097628405633,
+        "text": 11.854097628405633,
+        "statusNotice": 10.802187983448201,
+        "tableHeading": 10.530814062444447,
+        "tableValue": 11.854097628405633,
+        "sourceHash": 11.854097628405633,
+        "headerNote": 5.868472427447437,
+        "footerNote": 5.868472427447437,
+        "printLabel": 7.939456261317643
+      },
+      "outline_ratio": 7.939456261317643,
+      "outline_css_px": 2
+    },
+    {
+      "language": "en",
+      "forced_colors": "active",
+      "color_scheme": "light",
+      "text_ratios": {
+        "title": 21,
+        "subtitle": 21,
+        "text": 21,
+        "statusNotice": 21,
+        "tableHeading": 21,
+        "tableValue": 21,
+        "sourceHash": 21,
+        "headerNote": 21,
+        "footerNote": 21,
+        "printLabel": 21
+      },
+      "outline_ratio": 15.134013837043632,
+      "outline_css_px": 2
+    },
+    {
+      "language": "en",
+      "forced_colors": "active",
+      "color_scheme": "dark",
+      "text_ratios": {
+        "title": 21,
+        "subtitle": 21,
+        "text": 21,
+        "statusNotice": 21,
+        "tableHeading": 21,
+        "tableValue": 21,
+        "sourceHash": 21,
+        "headerNote": 21,
+        "footerNote": 21,
+        "printLabel": 21
+      },
+      "outline_ratio": 14.371254724906631,
+      "outline_css_px": 2
+    },
+    {
+      "language": "ar",
+      "forced_colors": "none",
+      "color_scheme": "light",
+      "text_ratios": {
+        "title": 11.854097628405633,
+        "subtitle": 11.854097628405633,
+        "text": 11.854097628405633,
+        "statusNotice": 10.802187983448201,
+        "tableHeading": 10.530814062444447,
+        "tableValue": 11.854097628405633,
+        "sourceHash": 11.854097628405633,
+        "headerNote": 5.868472427447437,
+        "footerNote": 5.868472427447437,
+        "printLabel": 7.939456261317643
+      },
+      "outline_ratio": 7.939456261317643,
+      "outline_css_px": 2
+    },
+    {
+      "language": "ar",
+      "forced_colors": "active",
+      "color_scheme": "light",
+      "text_ratios": {
+        "title": 21,
+        "subtitle": 21,
+        "text": 21,
+        "statusNotice": 21,
+        "tableHeading": 21,
+        "tableValue": 21,
+        "sourceHash": 21,
+        "headerNote": 21,
+        "footerNote": 21,
+        "printLabel": 21
+      },
+      "outline_ratio": 15.134013837043632,
+      "outline_css_px": 2
+    },
+    {
+      "language": "ar",
+      "forced_colors": "active",
+      "color_scheme": "dark",
+      "text_ratios": {
+        "title": 21,
+        "subtitle": 21,
+        "text": 21,
+        "statusNotice": 21,
+        "tableHeading": 21,
+        "tableValue": 21,
+        "sourceHash": 21,
+        "headerNote": 21,
+        "footerNote": 21,
+        "printLabel": 21
+      },
+      "outline_ratio": 14.371254724906631,
+      "outline_css_px": 2
+    }
+  ]
+}

@@ -63,6 +63,12 @@ On 14 December 2026, Playwright WebKit 27.2 on Windows rendered the synthetic qu
 
 This run covered report HTML in desktop WebKit. Physical iOS or macOS Safari, screen-reader speech, and PDF output remain outside this check. [Measured results](verification/webkit-report-b929858.json)
 
+## English and Arabic report contrast
+
+On 14 December 2026, Chrome 158.0.8127.108 on Windows checked computed foreground and background colors in the synthetic report rendered from `b929858b4639e7a1350e7a19420e7847bd64fad9`. The six scenarios covered English and Arabic at 320 CSS pixels in the default palette and Chromium-emulated light and dark forced colors. All ten sampled text areas per scenario met the 4.5:1 threshold. The lowest default-palette sample was 5.87:1, and the keyboard outline around the focused quotation table measured 7.94:1 against its adjacent background. In forced colors, the sampled text measured 21:1 and the outline measured 15.13:1 in light mode and 14.37:1 in dark mode.
+
+The test samples the browser report palette and table outline. It does not establish contrast for the entire portal, native Windows high-contrast themes, saved PDFs, or WCAG conformance. [Measured results](verification/report-contrast-b929858.json) · [W3C minimum text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [W3C non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+
 ## Arabic screen-reader follow-up
 
 On 14 December 2026, NVDA 2026.3.2 with Chrome 158.0.8127.108 sampled the synthetic Arabic HTML report rendered from `b929858b4639e7a1350e7a19420e7847bd64fad9`. With the report in the foreground, table quick navigation announced the Arabic Supplier column header (المورّد). The sample did not confirm spoken net amount labels or values. A retry with dedicated Windows arrow-key events repeated the Supplier announcement before losing focus during value navigation. This is partial evidence for the browser report. Arabic cell navigation, PDF viewer speech and assistive-technology conformance remain open. [Sanitized speech receipt](verification/nvda-ar-report-b929858.json)

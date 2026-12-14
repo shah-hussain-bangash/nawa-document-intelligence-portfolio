@@ -101,6 +101,12 @@ On 14 December 2026, the Windows desktop source exported from `eb6e82fb601cc3244
 
 The tests ran in separate disposable sessions. The PostgreSQL container removal was confirmed before running the native-client harness. These checks apply to the Windows desktop and its own FastAPI service. They do not supply hosted CI or independent acceptance for the full portal. [Windows desktop verification](verification/windows-desktop-eb6e82f.json)
 
+## Full portal test suite on PR #47
+
+On 14 December 2026, the full portal test suite ran locally from `eb6e82fb601cc324418f46ac2c7b205ccc72d280`. Native Windows passed all 316 tests. Offline Linux passed 315 and skipped the Windows-specific process-control test, which passed in the Windows run. Both disposable SQLite databases migrated to `7f0600000001`, and Alembic reported no schema drift. Both runs emitted the existing LangChain pending-deprecation warning.
+
+This evidence covers the portal backend tests and schema validation. The clean local browser journey and separate demo and desktop results are recorded above. GitHub-hosted execution remains open. [Exact-revision suite results](verification/portal-suite-eb6e82f.json)
+
 ## Reproduce the browser journey
 
 The 14 December 2026 local browser recording ran from a clean build of `b929858b4639e7a1350e7a19420e7847bd64fad9`. With source access, use the [clean-checkout setup at that revision](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/b929858b4639e7a1350e7a19420e7847bd64fad9/portal/README.md#reproduce-the-portal-from-a-clean-checkout). Use the locked test Python environment, Chrome and a disposable Compose stack with synthetic inputs. From `portal/`, run the script against the loopback URL of that stack. The example uses the setup guide’s port.

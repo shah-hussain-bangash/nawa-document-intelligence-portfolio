@@ -1,0 +1,39 @@
+{
+  "verification_date": "2026-12-14",
+  "baseline_revision": "811cd549e5dbd834395845bb787ea563ee99877b",
+  "baseline_extractor": "labelled-quotation-v10",
+  "baseline_worker_image": "sha256:4e544905ca3b1657d90d2c70e5eae95856631f91ee94d06a32a9490a463bd4a0",
+  "candidate_revision": "eb6e82fb601cc324418f46ac2c7b205ccc72d280",
+  "candidate_worker_image": "sha256:d7a68549ccbd80ecb993f3f8db10de6d821f22a5f911be92742685c6b7770dc7",
+  "baseline_schema": "7f0600000001",
+  "baseline_postgres_version": "postgres (PostgreSQL) 17.11",
+  "matched_worker_ocr_profile": {
+    "ocr_mode": "auto",
+    "ocr_languages": "eng+ara",
+    "ocr_max_pages": 6,
+    "pdf_page_limit": 60,
+    "raster_long_edge_pixels": 1754,
+    "model_mode": "extractive",
+    "python": "3.12.16",
+    "pypdf": "6.10.0",
+    "tesseract": "tesseract 5.5.0",
+    "poppler": "pdftoppm version 25.03.0",
+    "trained_data_sha256": {
+      "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "ara": "e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729"
+    }
+  },
+  "baseline_checks": {
+    "web_routes_and_signed_out_boundary": true,
+    "baseline_scanned_api": true
+  },
+  "disposable_resources_removed": true,
+  "real_attempts": 0,
+  "synthetic_check": {
+    "signed_in_as": "separate demo identities",
+    "english_and_arabic_scanned_workflow": "completed",
+    "incomplete_scan_draft_http": 409,
+    "malformed_pdf_intake_http": 422,
+    "approved_report_original_hashes_preserved": true
+  }
+}

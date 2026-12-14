@@ -1,0 +1,16 @@
+{
+  "verification_date": "2026-12-14",
+  "pypdf": "6.10.0",
+  "synthetic_documents": 30,
+  "real_attempts_scored": 0,
+  "checks": {
+    "private_report_layout_breakdown_preserved": true,
+    "private_layout_label_excluded_from_draft": true,
+    "small_language_table_withheld_as_one_unit": true,
+    "eligible_document_type_table_retained": true,
+    "low_coverage_time_and_cost_withheld_for_single_and_paired_results": true,
+    "approved_minimum_can_allow_more_covered_metrics": true,
+    "overall_withheld_below_minimum": true,
+    "invalid_minimum_rejected": true
+  }
+}

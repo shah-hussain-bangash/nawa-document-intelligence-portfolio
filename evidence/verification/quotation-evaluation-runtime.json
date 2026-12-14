@@ -1,0 +1,43 @@
+{
+  "verification_date": "2026-12-14",
+  "baseline": {
+    "git_revision": "811cd549e5dbd834395845bb787ea563ee99877b",
+    "extractor": "labelled-quotation-v10",
+    "source_mode": "tracked baseline backend mounted read-only"
+  },
+  "candidate": {
+    "git_revision": "eb6e82fb601cc324418f46ac2c7b205ccc72d280",
+    "extractor": "labelled-quotation-v12",
+    "source_mode": "unchanged source baked into the candidate worker"
+  },
+  "shared_offline_dependency_image": "sha256:d7a68549ccbd80ecb993f3f8db10de6d821f22a5f911be92742685c6b7770dc7",
+  "matched_image_profile": {
+    "ocr_mode": "auto",
+    "ocr_languages": "eng+ara",
+    "ocr_max_pages": 6,
+    "pdf_page_limit": 60,
+    "raster_long_edge_pixels": 1754,
+    "model_mode": "extractive",
+    "python": "3.12.16",
+    "pypdf": "6.10.0",
+    "tesseract": "tesseract 5.5.0",
+    "poppler": "pdftoppm version 25.03.0",
+    "trained_data_sha256": {
+      "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "ara": "e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729"
+    }
+  },
+  "unchanged_tracked_paths": [
+    "portal/Dockerfile",
+    "portal/requirements.lock",
+    "portal/compose.yaml",
+    "portal/migrations",
+    "portal/backend/src/uae_ai/core/config.py",
+    "portal/backend/src/uae_ai/rag/parser.py",
+    "portal/backend/src/uae_ai/rag/ocr.py",
+    "portal/backend/src/uae_ai/worker.py",
+    "portal/data/ocr"
+  ],
+  "actual_quotation_attempts": 0,
+  "standalone_offline_baseline_build": "blocked because the Debian OCR packages were not cached"
+}

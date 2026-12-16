@@ -1,0 +1,28 @@
+{
+  "verification_date": "2026-12-14",
+  "application_revision": "eb6e82fb601cc324418f46ac2c7b205ccc72d280",
+  "scope": "Python demo, with synthetic data and local Docker rather than GitHub-hosted execution",
+  "versions": {
+    "python": "3.11.18",
+    "pymupdf": "1.28.2",
+    "psycopg": "3.3.10"
+  },
+  "ocr_languages": [
+    "eng",
+    "ara"
+  ],
+  "unittest_passes": 123,
+  "unittest_skips": 0,
+  "postgres_test_cases_passed": 2,
+  "postgres": "postgres (PostgreSQL) 17.12 (Debian 17.12-1.pgdg13+1)",
+  "dashboard_smoke": {
+    "healthy": true,
+    "html_title_marker": "NAWA",
+    "english_sample_total": "1050.00"
+  },
+  "image_ids": {
+    "demo": "sha256:bf7f9cf63c696e84a78fc18730b78871c2fd941e92d0877b2d4cbff6be7f2ee6",
+    "tests": "sha256:4e3c0e7d425cb6d20331cb3ab288a943eafe5032c9bf62f0c600a5eeddaad8ff"
+  },
+  "temporary_containers_and_network_removed": true
+}

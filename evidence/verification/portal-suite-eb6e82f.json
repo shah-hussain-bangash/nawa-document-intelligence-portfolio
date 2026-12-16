@@ -1,0 +1,36 @@
+{
+  "verification_date": "2026-12-14",
+  "scope": "local full portal pytest suite and disposable SQLite migration validation",
+  "results": [
+    {
+      "revision": "eb6e82fb601cc324418f46ac2c7b205ccc72d280",
+      "platform": "windows",
+      "python": "3.12.15",
+      "test_harness": "native Windows",
+      "tests": 316,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 316,
+      "schema": "7f0600000001",
+      "schema_drift": false,
+      "requirements_dev_sha256": "dcd3310b26b28a0110575671a842b77c47a7bf16af3be187c98ec674cca725b7"
+    },
+    {
+      "revision": "eb6e82fb601cc324418f46ac2c7b205ccc72d280",
+      "platform": "linux",
+      "python": "3.12.16",
+      "test_harness": "sha256:2799bb86fa61bcc53a13a0c213ace424c991908416bbc1fc84b401c88c6b55dc",
+      "tests": 316,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 315,
+      "schema": "7f0600000001",
+      "schema_drift": false,
+      "requirements_dev_sha256": "dcd3310b26b28a0110575671a842b77c47a7bf16af3be187c98ec674cca725b7"
+    }
+  ],
+  "linuxSkip": "Native Windows process-control Job Object smoke test",
+  "warning": "Existing LangChain pending deprecation warning"
+}

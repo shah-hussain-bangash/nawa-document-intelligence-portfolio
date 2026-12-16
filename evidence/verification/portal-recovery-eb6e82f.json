@@ -1,0 +1,70 @@
+{
+  "scope": "disposable local synthetic recovery",
+  "restore": {
+    "date": "2026-12-14",
+    "revision": "eb6e82fb601cc324418f46ac2c7b205ccc72d280",
+    "images": {
+      "db": "sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b",
+      "api": "sha256:6a7e9c4f383d883bab5ae9affe1689825bfcab7ba229ae086499745821d91ec5",
+      "worker": "sha256:d7a68549ccbd80ecb993f3f8db10de6d821f22a5f911be92742685c6b7770dc7",
+      "web": "sha256:cd45917e3c3df536a08bd319455f99e48a85928acb71ab1fa882d10e7fb53b40"
+    },
+    "postgres": "postgres (PostgreSQL) 17.11",
+    "schema": "7f0600000001",
+    "approved_reports": 2,
+    "pinned_originals_verified": 4,
+    "cross_tenant_404_per_stack": 8,
+    "signed_out_401_per_stack": 8,
+    "withdrawn_original_denied": true,
+    "checksum_mismatch_blocked_restore": true,
+    "capture_seconds_after_quiescence": 0.935,
+    "restore_through_report_verification_seconds": 55.633,
+    "disposable_projects_volumes_and_backup_removed": true,
+    "localized_print_checks_per_stack": 4,
+    "localized_print_languages": [
+      "en",
+      "ar"
+    ],
+    "localized_print_hashes_and_access_preserved": true,
+    "clean_source_archive": true,
+    "test_project_networks_removed": true
+  },
+  "rollback": {
+    "date": "2026-12-14",
+    "candidate_revision": "eb6e82fb601cc324418f46ac2c7b205ccc72d280",
+    "candidate_images": {
+      "db": "sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b",
+      "api": "sha256:6a7e9c4f383d883bab5ae9affe1689825bfcab7ba229ae086499745821d91ec5",
+      "worker": "sha256:d7a68549ccbd80ecb993f3f8db10de6d821f22a5f911be92742685c6b7770dc7",
+      "web": "sha256:cd45917e3c3df536a08bd319455f99e48a85928acb71ab1fa882d10e7fb53b40"
+    },
+    "fallback_revision": "e3225cbd0d2973696a6661e40cbf1ee79683bb63",
+    "fallback_images": {
+      "api": "sha256:4dbb28bc799c6ce0a599bbf2091b0a1bf75c9d30a28c50e9c5574fcf26413bc0",
+      "web": "sha256:9dd8366ef66dc3b8e8ea439a0112cd11fea3e5fe1de04e2794913134b8bdab10"
+    },
+    "postgres": "postgres (PostgreSQL) 17.11",
+    "schema": "7f0600000001",
+    "approved_reports": 2,
+    "pinned_originals": 4,
+    "cross_tenant_denials_per_verification": 8,
+    "signed_out_denials_per_verification": 8,
+    "withdrawn_original_denied": true,
+    "blocked_scanned_drafts_per_gate_phase": 2,
+    "worker_stopped_during_fallback": true,
+    "worker_ready_after_return": true,
+    "resumed_drafts_with_all_four_values_withheld": 2,
+    "fallback_through_evidence_seconds": 61.588,
+    "return_through_drafting_and_evidence_seconds": 77.085,
+    "disposable_containers_and_volumes_removed": true,
+    "localized_print_checks_before_and_after": 4,
+    "localized_print_languages": [
+      "en",
+      "ar"
+    ],
+    "localized_print_hashes_and_access_preserved": true,
+    "migration_files_match": true,
+    "fallback_api_has_no_published_host_port": true,
+    "disposable_network_removed": true
+  }
+}

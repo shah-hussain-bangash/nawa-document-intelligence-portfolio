@@ -32,6 +32,8 @@ The browser calls a FastAPI service for intake, comparison, independent review, 
 
 The extraction path tested here makes no model calls. Other experiments, including the [local GPU evidence rehearsal](ENGINEERING_EVIDENCE.md), have their own configuration and results. [Architecture and trade-offs](https://github.com/shah-hussain-bangash/ai-system-design/blob/main/projects/nawa-document-intelligence/README.md) · [Local operation and recovery evidence](https://github.com/shah-hussain-bangash/ai-cloud-mlops/blob/main/projects/nawa-document-intelligence/README.md)
 
+[Independent reproduction and performance measurement plan](evidence/quotation-review-pilot.md#independent-reproduction-and-performance-check)
+
 ## Limits and next acceptance step
 
 OCR coverage depends on scan quality and layout. Uncertain fields need a human decision, and source-linked drafts still require review. The latest evaluation uses synthetic labels authored for the project. Independent scoring, an approved real quotation corpus, and pilot observations are pending. [Manual versus assisted pilot plan](evidence/quotation-review-pilot.md)

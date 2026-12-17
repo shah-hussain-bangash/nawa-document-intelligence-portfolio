@@ -1,0 +1,311 @@
+{
+  "run_at": "2026-12-17T23:21:48.680737+04:00",
+  "scope": "Local synthetic reproduction on the same six frozen v3 held-out images; OCR toolchain and image SHA-256 recorded.",
+  "tesseract": "5.5.0",
+  "pdftoppm": "26.05.0",
+  "omp_thread_limit": 1,
+  "ocr_language_sha256": {
+    "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ara": "e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729"
+  },
+  "results": {
+    "v7": {
+      "dataset": "quotation-scan-v3",
+      "manifest_sha256": "e958fe745f1355ffd93338a3b3728ef1cde72a87ef562c526385a1a61c4f30e7",
+      "application_revision": "dcc7e9df8817d7943aa0eaf319e433a4acbd2af0",
+      "configuration": {
+        "python": "3.12.16",
+        "pypdf": "6.10.0",
+        "os": "Linux",
+        "parser_ocr_mode": "auto",
+        "parser_ocr_languages": "eng+ara",
+        "parser_ocr_max_pages": 6,
+        "model": null,
+        "prompt": null
+      },
+      "totals": {
+        "overall": {
+          "exact": 20,
+          "incorrect": 0,
+          "abstained": 16,
+          "expected_blank": 0,
+          "missed": 16,
+          "citation_correct": 20,
+          "returned": 20,
+          "complete": 2,
+          "parser_ready": 6,
+          "rejected": 0
+        },
+        "new-fixtures": {
+          "exact": 20,
+          "incorrect": 0,
+          "abstained": 16,
+          "expected_blank": 0,
+          "missed": 16,
+          "citation_correct": 20,
+          "returned": 20,
+          "complete": 2,
+          "parser_ready": 6,
+          "rejected": 0
+        },
+        "language:en": {
+          "exact": 12,
+          "incorrect": 0,
+          "abstained": 0,
+          "expected_blank": 0,
+          "missed": 0,
+          "citation_correct": 12,
+          "returned": 12,
+          "complete": 2,
+          "parser_ready": 2,
+          "rejected": 0
+        },
+        "layout:clear-labelled-scan": {
+          "exact": 10,
+          "incorrect": 0,
+          "abstained": 8,
+          "expected_blank": 0,
+          "missed": 8,
+          "citation_correct": 10,
+          "returned": 10,
+          "complete": 1,
+          "parser_ready": 3,
+          "rejected": 0
+        },
+        "layout:faded-box-scan": {
+          "exact": 10,
+          "incorrect": 0,
+          "abstained": 8,
+          "expected_blank": 0,
+          "missed": 8,
+          "citation_correct": 10,
+          "returned": 10,
+          "complete": 1,
+          "parser_ready": 3,
+          "rejected": 0
+        },
+        "language:ar": {
+          "exact": 2,
+          "incorrect": 0,
+          "abstained": 10,
+          "expected_blank": 0,
+          "missed": 10,
+          "citation_correct": 2,
+          "returned": 2,
+          "complete": 0,
+          "parser_ready": 2,
+          "rejected": 0
+        },
+        "language:mixed": {
+          "exact": 6,
+          "incorrect": 0,
+          "abstained": 6,
+          "expected_blank": 0,
+          "missed": 6,
+          "citation_correct": 6,
+          "returned": 6,
+          "complete": 0,
+          "parser_ready": 2,
+          "rejected": 0
+        }
+      },
+      "financial_safety": {
+        "passed": true,
+        "incorrect": []
+      },
+      "fixtures": [
+        {
+          "fixture": "en-a",
+          "language": "en",
+          "sha256": "398f59cd9a03efd1d86fcffec827196474b0365d144db3c665e2ba52bb61bcdc",
+          "amount_status": "found"
+        },
+        {
+          "fixture": "en-b",
+          "language": "en",
+          "sha256": "839828014f230886b8dd2b6b702bceb61b704dd97dfb90c77c53d47740591bb4",
+          "amount_status": "found"
+        },
+        {
+          "fixture": "ar-a",
+          "language": "ar",
+          "sha256": "47e0381bd8afd6dfbdf50ccbf54a1835be4ba2f59d3c7c77bafd1e41ad9ed2d2",
+          "amount_status": "invalid"
+        },
+        {
+          "fixture": "ar-b",
+          "language": "ar",
+          "sha256": "c9068015a56c879757dca33114024c64b3055e39feedb653388a55d86483cffe",
+          "amount_status": "invalid"
+        },
+        {
+          "fixture": "mix-a",
+          "language": "mixed",
+          "sha256": "d8ca1210250a26fca71cfffbb7c7191ecb5015c8255e25cc195be2230a9ac5f1",
+          "amount_status": "invalid"
+        },
+        {
+          "fixture": "mix-b",
+          "language": "mixed",
+          "sha256": "aca42364153001d40f1710c1665a2a60be18f97d33358c4c8196591efbb142da",
+          "amount_status": "missing"
+        }
+      ]
+    },
+    "v8": {
+      "dataset": "quotation-scan-v3",
+      "manifest_sha256": "e958fe745f1355ffd93338a3b3728ef1cde72a87ef562c526385a1a61c4f30e7",
+      "application_revision": "286f5d1f5485a565a9238862f71ae8baf6135f12",
+      "configuration": {
+        "python": "3.12.16",
+        "pypdf": "6.10.0",
+        "os": "Linux",
+        "parser_ocr_mode": "auto",
+        "parser_ocr_languages": "eng+ara",
+        "parser_ocr_max_pages": 6,
+        "model": null,
+        "prompt": null
+      },
+      "totals": {
+        "overall": {
+          "exact": 18,
+          "incorrect": 0,
+          "abstained": 18,
+          "expected_blank": 0,
+          "missed": 18,
+          "citation_correct": 18,
+          "returned": 18,
+          "complete": 0,
+          "parser_ready": 6,
+          "rejected": 0
+        },
+        "new-fixtures": {
+          "exact": 18,
+          "incorrect": 0,
+          "abstained": 18,
+          "expected_blank": 0,
+          "missed": 18,
+          "citation_correct": 18,
+          "returned": 18,
+          "complete": 0,
+          "parser_ready": 6,
+          "rejected": 0
+        },
+        "language:en": {
+          "exact": 10,
+          "incorrect": 0,
+          "abstained": 2,
+          "expected_blank": 0,
+          "missed": 2,
+          "citation_correct": 10,
+          "returned": 10,
+          "complete": 0,
+          "parser_ready": 2,
+          "rejected": 0
+        },
+        "layout:clear-labelled-scan": {
+          "exact": 9,
+          "incorrect": 0,
+          "abstained": 9,
+          "expected_blank": 0,
+          "missed": 9,
+          "citation_correct": 9,
+          "returned": 9,
+          "complete": 0,
+          "parser_ready": 3,
+          "rejected": 0
+        },
+        "layout:faded-box-scan": {
+          "exact": 9,
+          "incorrect": 0,
+          "abstained": 9,
+          "expected_blank": 0,
+          "missed": 9,
+          "citation_correct": 9,
+          "returned": 9,
+          "complete": 0,
+          "parser_ready": 3,
+          "rejected": 0
+        },
+        "language:ar": {
+          "exact": 2,
+          "incorrect": 0,
+          "abstained": 10,
+          "expected_blank": 0,
+          "missed": 10,
+          "citation_correct": 2,
+          "returned": 2,
+          "complete": 0,
+          "parser_ready": 2,
+          "rejected": 0
+        },
+        "language:mixed": {
+          "exact": 6,
+          "incorrect": 0,
+          "abstained": 6,
+          "expected_blank": 0,
+          "missed": 6,
+          "citation_correct": 6,
+          "returned": 6,
+          "complete": 0,
+          "parser_ready": 2,
+          "rejected": 0
+        }
+      },
+      "financial_safety": {
+        "passed": true,
+        "incorrect": []
+      },
+      "release_gate": {
+        "passed": false,
+        "baseline_extractor": "labelled-quotation-v7",
+        "failures": [
+          "en-a: exact fell from 6 to 5",
+          "en-a: citation_correct fell from 6 to 5",
+          "en-a/amount: previously exact financial value lost",
+          "en-b: exact fell from 6 to 5",
+          "en-b: citation_correct fell from 6 to 5",
+          "en-b/amount: previously exact financial value lost"
+        ]
+      },
+      "fixtures": [
+        {
+          "fixture": "en-a",
+          "language": "en",
+          "sha256": "398f59cd9a03efd1d86fcffec827196474b0365d144db3c665e2ba52bb61bcdc",
+          "amount_status": "manual_review"
+        },
+        {
+          "fixture": "en-b",
+          "language": "en",
+          "sha256": "839828014f230886b8dd2b6b702bceb61b704dd97dfb90c77c53d47740591bb4",
+          "amount_status": "manual_review"
+        },
+        {
+          "fixture": "ar-a",
+          "language": "ar",
+          "sha256": "47e0381bd8afd6dfbdf50ccbf54a1835be4ba2f59d3c7c77bafd1e41ad9ed2d2",
+          "amount_status": "manual_review"
+        },
+        {
+          "fixture": "ar-b",
+          "language": "ar",
+          "sha256": "c9068015a56c879757dca33114024c64b3055e39feedb653388a55d86483cffe",
+          "amount_status": "manual_review"
+        },
+        {
+          "fixture": "mix-a",
+          "language": "mixed",
+          "sha256": "d8ca1210250a26fca71cfffbb7c7191ecb5015c8255e25cc195be2230a9ac5f1",
+          "amount_status": "manual_review"
+        },
+        {
+          "fixture": "mix-b",
+          "language": "mixed",
+          "sha256": "aca42364153001d40f1710c1665a2a60be18f97d33358c4c8196591efbb142da",
+          "amount_status": "manual_review"
+        }
+      ]
+    }
+  }
+}

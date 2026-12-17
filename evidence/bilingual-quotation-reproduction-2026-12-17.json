@@ -1,0 +1,177 @@
+{
+  "run_at": "2026-12-17T23:19:24.815540+04:00",
+  "kind": "Automated synthetic reproduction of an existing held-out evaluation",
+  "manifest_sha256": "2d120a7be87558477a57be55a185bad5b3b2c4a27d14b79fee8768db9e56c875",
+  "platform": "x86_64",
+  "method": "Alternating sequential processes, ten passes per revision after initial replication. Each fixture time includes fixture generation, parser and extraction. Timings exclude process startup, malformed input and application services. p95 uses nearest rank.",
+  "results": {
+    "baseline": {
+      "revision": "03c35e6e614b308f4646b1e95ea2873c27e04fa2",
+      "configuration": {
+        "python": "3.12.16",
+        "pypdf": "6.10.0",
+        "os": "Linux",
+        "parser_ocr_mode": "auto",
+        "parser_ocr_languages": "eng+ara",
+        "parser_ocr_max_pages": 6,
+        "model": null,
+        "prompt": null
+      },
+      "totals": {
+        "overall": {
+          "exact": 33,
+          "incorrect": 1,
+          "abstained": 20,
+          "expected_blank": 11,
+          "missed": 9,
+          "citation_correct": 33,
+          "returned": 34,
+          "complete": 4,
+          "parser_ready": 9,
+          "rejected": 1
+        },
+        "language:ar": {
+          "exact": 9,
+          "incorrect": 1,
+          "abstained": 8,
+          "expected_blank": 3,
+          "missed": 5,
+          "citation_correct": 9,
+          "returned": 10,
+          "complete": 1,
+          "parser_ready": 3,
+          "rejected": 0
+        },
+        "language:en": {
+          "exact": 13,
+          "incorrect": 0,
+          "abstained": 5,
+          "expected_blank": 5,
+          "missed": 0,
+          "citation_correct": 13,
+          "returned": 13,
+          "complete": 2,
+          "parser_ready": 3,
+          "rejected": 0
+        },
+        "language:mixed": {
+          "exact": 11,
+          "incorrect": 0,
+          "abstained": 7,
+          "expected_blank": 3,
+          "missed": 4,
+          "citation_correct": 11,
+          "returned": 11,
+          "complete": 1,
+          "parser_ready": 3,
+          "rejected": 0
+        },
+        "language:undetermined": {
+          "exact": 0,
+          "incorrect": 0,
+          "abstained": 0,
+          "expected_blank": 0,
+          "missed": 0,
+          "citation_correct": 0,
+          "returned": 0,
+          "complete": 0,
+          "parser_ready": 0,
+          "rejected": 1
+        }
+      },
+      "latency_ms": {
+        "observations": 90,
+        "passes": 10,
+        "median": 0.5,
+        "p95": 20.5
+      },
+      "release_gate": null
+    },
+    "candidate": {
+      "revision": "dcc7e9df8817d7943aa0eaf319e433a4acbd2af0",
+      "configuration": {
+        "python": "3.12.16",
+        "pypdf": "6.10.0",
+        "os": "Linux",
+        "parser_ocr_mode": "auto",
+        "parser_ocr_languages": "eng+ara",
+        "parser_ocr_max_pages": 6,
+        "model": null,
+        "prompt": null
+      },
+      "totals": {
+        "overall": {
+          "exact": 43,
+          "incorrect": 0,
+          "abstained": 11,
+          "expected_blank": 11,
+          "missed": 0,
+          "citation_correct": 43,
+          "returned": 43,
+          "complete": 6,
+          "parser_ready": 9,
+          "rejected": 1
+        },
+        "language:ar": {
+          "exact": 15,
+          "incorrect": 0,
+          "abstained": 3,
+          "expected_blank": 3,
+          "missed": 0,
+          "citation_correct": 15,
+          "returned": 15,
+          "complete": 2,
+          "parser_ready": 3,
+          "rejected": 0
+        },
+        "language:en": {
+          "exact": 13,
+          "incorrect": 0,
+          "abstained": 5,
+          "expected_blank": 5,
+          "missed": 0,
+          "citation_correct": 13,
+          "returned": 13,
+          "complete": 2,
+          "parser_ready": 3,
+          "rejected": 0
+        },
+        "language:mixed": {
+          "exact": 15,
+          "incorrect": 0,
+          "abstained": 3,
+          "expected_blank": 3,
+          "missed": 0,
+          "citation_correct": 15,
+          "returned": 15,
+          "complete": 2,
+          "parser_ready": 3,
+          "rejected": 0
+        },
+        "language:undetermined": {
+          "exact": 0,
+          "incorrect": 0,
+          "abstained": 0,
+          "expected_blank": 0,
+          "missed": 0,
+          "citation_correct": 0,
+          "returned": 0,
+          "complete": 0,
+          "parser_ready": 0,
+          "rejected": 1
+        }
+      },
+      "latency_ms": {
+        "observations": 90,
+        "passes": 10,
+        "median": 0.4,
+        "p95": 20.4
+      },
+      "release_gate": {
+        "passed": true,
+        "baseline_extractor": "labelled-quotation-v6",
+        "failures": []
+      }
+    }
+  }
+}

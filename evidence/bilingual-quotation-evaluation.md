@@ -48,6 +48,18 @@ The locked Windows run used Python 3.12.15 and pypdf 6.10.0. Median fixture gene
 
 No approved real quotations, independent answer checking, or reviewer timing was available for this evaluation. The [manual versus assisted pilot](quotation-review-pilot.md) remains planned.
 
+## Linux reproduction — 17 December 2026
+
+Reproduced the pinned baseline and candidate using the source files required by the evaluation, Python 3.12.16, and pypdf 6.10.0. The fixture manifest matched the published SHA-256. Exact fields and correct citations reproduced at **33 baseline → 43 candidate**. The candidate had zero incorrect values, 11 expected abstentions, and one rejected malformed file. Its per-fixture release gate passed. [Dated machine-readable results](bilingual-quotation-reproduction-2026-12-17.json)
+
+| Local fixture timing | Baseline | Candidate |
+| --- | ---: | ---: |
+| Accepted-fixture observations | 90 | 90 |
+| Median | 0.5 ms | 0.4 ms |
+| p95, nearest rank | 20.5 ms | 20.4 ms |
+
+These are ten repeated passes over the same nine accepted synthetic fixtures per revision, run in alternating order. The timing includes fixture generation, parsing and extraction. It excludes process startup and application services. The synthetic benchmark involved no model calls or metered inference. The timing is a narrow reproduction, with independent human review and operational latency still pending.
+
 ## Historical workflow screenshot
 
 ![Synthetic procurement evidence report showing two reviewed quotations and their source versions](../images/nawa-synthetic-procurement-report.png)

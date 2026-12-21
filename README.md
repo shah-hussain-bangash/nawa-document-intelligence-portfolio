@@ -12,7 +12,7 @@ NAWA helps UAE procurement analysts turn Arabic and English supplier quotations 
 2. Leave unsupported values unresolved and correct fields only when the source supports the change. Compare the quotations and inspect the pinned source versions.
 3. Use a separate reviewer role in an authorized local rehearsal to record a simulated decision. Inspect the resulting evidence report for versions, hashes, and review history.
 
-The shared demo uses synthetic data and temporary storage. The new extraction candidate is available in the local evaluation and is pending integration. If you cannot open a session in the hosted preview, use the [recorded walkthrough and reproduction](evidence/combined-portal-rehearsal.md) and the [synthetic report screenshot](images/nawa-synthetic-procurement-report.png). Use synthetic sample files in the public preview.
+The shared demo uses synthetic data and temporary storage. The [21 December local portal candidate](evidence/combined-portal-rehearsal.md#local-release-candidate-21-december-2026) is under review and has its own verification record. If you cannot open a session in the hosted preview, use the [recorded walkthrough and reproduction](evidence/combined-portal-rehearsal.md) and the [synthetic report screenshot](images/nawa-synthetic-procurement-report.png). Use synthetic sample files in the public preview.
 
 ![NAWA dashboard showing document intake, procurement cases, and the review queue](images/nawa-portal-overview.webp)
 
@@ -20,7 +20,9 @@ Historical local v0.6.6 dashboard capture, 26 November 2026.
 
 ## Measured results
 
-On a frozen ten-file synthetic holdout, the local portal candidate improved from **33 to 43 exact field values**. Incorrect outputs fell from **one to zero**. All **43 returned candidate values** matched their annotated source page and excerpt. The candidate abstained on all 11 expected unresolved fields, and both revisions rejected the malformed PDF.
+The 21 December candidate recorded **402 passing Linux tests** with one Windows-only skip. On disposable PostgreSQL, the English and Arabic browser journeys verified scanned intake, source review, reviewer assignment and revocation, independent approval, and tagged report export. A same-host restore preserved four pinned source originals and retained access restrictions. [Candidate scope and reproducible checks](evidence/combined-portal-rehearsal.md#local-release-candidate-21-december-2026)
+
+On an earlier frozen ten-file synthetic holdout, the local portal candidate improved from **33 to 43 exact field values**. Incorrect outputs fell from **one to zero**. All **43 returned candidate values** matched their annotated source page and excerpt. The candidate abstained on all 11 expected unresolved fields, and both revisions rejected the malformed PDF.
 
 The holdout covers Arabic-only and mixed-language text and English digital PDFs. It measures a deterministic extraction correction for bidirectional formatting marks. [Exact revisions, breakdowns and timing](evidence/bilingual-quotation-evaluation.md)
 
@@ -36,7 +38,7 @@ The extraction path tested here makes no model calls. Other experiments, includi
 
 ## Limits and next acceptance step
 
-OCR coverage depends on scan quality and layout. Uncertain fields need a human decision, and source-linked drafts still require review. The latest evaluation uses synthetic labels authored for the project. Independent scoring, an approved real quotation corpus, and pilot observations are pending. [Manual versus assisted pilot plan](evidence/quotation-review-pilot.md)
+OCR coverage depends on scan quality and layout. Uncertain fields need a human decision, and source-linked drafts still require review. The recorded evaluations use synthetic labels authored for the project. Independent scoring, an approved real quotation corpus, and pilot observations are pending. [Manual versus assisted pilot plan](evidence/quotation-review-pilot.md)
 
 ## Project evidence
 

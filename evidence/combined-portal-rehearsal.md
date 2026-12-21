@@ -1,5 +1,39 @@
 # NAWA combined portal rehearsal
 
+## Local release candidate, 21 December 2026
+
+NAWA helps a procurement analyst compare supplier quotations after checking the original Arabic or English page. An analyst can correct or leave fields unresolved. A separately assigned reviewer decides whether the comparison is ready for simulated approval. I built the review safeguards, source-version links, assignment and session checks, and disposable verification flows.
+
+The local reference uses a React interface and Nginx proxy, a FastAPI API, a separate ingestion worker, PostgreSQL, and an original-file volume. The report keeps the source versions used for the approval even when a newer quotation arrives. The packaged portal source was `ed97ec91c1a4149f67137cad6dc1e8f6ae8b7d10` with schema `c12500000004`. The hosted preview, Python demo, and Windows desktop application have separate release histories.
+
+| Verification | Observed result |
+| --- | --- |
+| Automated portal tests | **402 passed** on WSL Linux with one Windows-only skip. **35 Windows tests** passed in the focused assignment, retry and restore suites. |
+| Browser workflow | English and Arabic demo flows and an Arabic Keycloak flow passed on the packaged portal. The assigned reviewer could open the report and lost access after revocation. The tagged export retained original source links and version pins. |
+| Local recovery | Same-host restore took **110.438 s** including bundle checks and image loading. Four pinned original-file hashes and the approved report history matched. Cross-tenant, unassigned and signed-out access remained denied. |
+| Restore after a later revocation | The quarantined older snapshot contained a stale reviewer assignment. Clearing the restored sessions left the assignment flagged, and the workspace stayed closed. |
+| Accessibility | On the earlier packaged revision `8c135af`, both printable report languages passed 200% zoom and keyboard table scrolling. NVDA spoken cell navigation remained unverified after foreground focus changed. |
+
+### Extraction quality and trade-off
+
+The frozen offline benchmark at the earlier application revision `8c135afe7074c014c832a96e885fe99ff5ee8958` used 12 synthetic documents. It produced **45/49 exact supported fields**, **zero incorrect outputs**, and **45/45 correct returned citations**. Three OCR amounts were withheld for manual review and one faded Arabic VAT value was missed. The strict historical coverage comparison failed because it expected those three amounts as prefills. The candidate also requires source confirmation for scanned VAT, validity dates and delivery duration in the portal. The benchmark measured field output and evidence, and the browser checks measured the review workflow.
+
+### Reproduce and interpret
+
+With access to the application source, use a clean checkout at the recorded revision. From `portal/`, install the locked dependencies and start a separate loopback-only Compose project with demo identities, a fresh PostgreSQL database and a worker. Use the bundled synthetic English and Arabic scans. The browser and source-version checks rely on a separately assigned reviewer.
+
+```sh
+python -m pytest -q -rs
+python scripts/rehearse_scanned_browser.py --url http://localhost:18763 --locale both --nominate-admin
+```
+
+The hosted preview may be used for an introductory walkthrough with synthetic documents. Treat it as a separate build. The earlier entries below retain their original observations and version references.
+
+The independent real-quotation evaluation requires authorized de-identified PDFs and page-linked answers checked by a separate reviewer. The timed pilot passed scripted setup checks for four synthetic PDFs and has no recorded participant observations. Hosted CI could not start, a second-host restore is pending, and deployment is deferred. Local timings are observed test durations.
+
+## Historical integration rehearsals
+
+
 **Run date** 4 December 2026, Asia/Dubai. A disposable local Compose stack used portal source base `83de9c4eeef19d70a9063777f48a6d10aa7de896` plus the exact files from three draft pull requests. Their diffs cover 11 distinct files. All 11 local files matched their pinned GitHub revisions before the build.
 
 | Draft | Verified revision | Scope |
